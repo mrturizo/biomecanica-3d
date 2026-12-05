@@ -1,0 +1,242 @@
+# node herramientas/prueba_golpes_v09.mjs · 2026-12-04T21:42:52.969Z
+
+## Revés a dos manos · jugador diestro (tenis_reves_dos_manos) · 2 combinaciones
+### cruzado — física: OK (12 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 6,7 cm (t = 0,400 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 112,1° (t = -0,750 s) · izquierdo máx. 108,5° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 58,8° (t = 0,400 s) · izquierda máx. 40,0° (t = -0,108 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = -0,137 s) · abducción máx. 22,5° (t = -0,113 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 45,3° (t = 0,108 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 17,2 m/s (t = -0,021 s)
+  ok    Mano izquierda en el mango (dos manos, toda la animación): el brazo izquierdo llega siempre (error máx. 0,0 mm)
+  [verde  ] Línea de hombros, fin del backswing: modelo 79.47 ° · ref 79.5 ± 11.5 (r2_hombros_bs_cc)
+  [verde  ] Línea de caderas, fin del backswing: modelo 57.98 ° · ref 58 ± 8.8 (r2_caderas_bs_cc)
+  [violeta] Separación hombros − caderas al impacto: modelo -7.70 ° · ref -6.4 ± 4.3 (r2_sep_impacto)
+  [sinde  ] Bola delante del centro de la pelvis, al impacto: modelo 0.40 m · ref 0.4 (r2_impacto_delante)
+  [sinde  ] Bola al lado del centro de la pelvis, al impacto: modelo 0.70 m · ref 0.7 (r2_impacto_lado)
+  [violeta] Velocidad angular media de la pelvis (fin del backswing → impacto): modelo 328.02 °/s · ref 538.5 ± 194.8 (r2_vel_pelvis)
+  aviso objetivo de raqueta «fin_backswing» a 8.6 cm (ilustrativo)
+### paralelo — física: OK (12 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 6,7 cm (t = 0,400 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 114,0° (t = 0,400 s) · izquierdo máx. 102,1° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 58,8° (t = 0,400 s) · izquierda máx. 40,0° (t = -0,113 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = -0,113 s) · abducción máx. 23,1° (t = -0,113 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 44,7° (t = 0,117 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 14,3 m/s (t = -0,017 s)
+  ok    Mano izquierda en el mango (dos manos, toda la animación): el brazo izquierdo llega siempre (error máx. 0,0 mm)
+  [verde  ] Línea de hombros, fin del backswing: modelo 87.17 ° · ref 87.2 ± 9.5 (r2_hombros_bs_dl)
+  [verde  ] Línea de caderas, fin del backswing: modelo 68.78 ° · ref 68.8 ± 10.8 (r2_caderas_bs_dl)
+  [violeta] Separación hombros − caderas al impacto: modelo -9.00 ° · ref -6.4 ± 4.3 (r2_sep_impacto)
+  [sinde  ] Bola delante del centro de la pelvis, al impacto: modelo 0.40 m · ref 0.4 (r2_impacto_delante)
+  [sinde  ] Bola al lado del centro de la pelvis, al impacto: modelo 0.70 m · ref 0.7 (r2_impacto_lado)
+  [violeta] Velocidad angular media de la pelvis (fin del backswing → impacto): modelo 332.57 °/s · ref 538.5 ± 194.8 (r2_vel_pelvis)
+
+#### Qué cambió (un selector cada vez, desde la combinación por defecto)
+  cruzado: direccion → paralelo                        cuerpo máx  15.1 cm (mano izq., Fin del backswing) · raqueta máx  11.3 cm
+
+## Revés a una mano · jugador diestro (tenis_reves_una_mano) · 6 combinaciones
+### topspin · cruzado — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 6,5 cm (t = 0,400 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 140,0° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 50,5° (t = 0,400 s) · izquierda máx. 45,1° (t = -0,133 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 4,1° (t = -0,133 s) · abducción máx. 23,4° (t = -0,283 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 43,3° (t = -0,750 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 20,6 m/s (t = -0,012 s)
+  [verde  ] Línea de hombros, fin del backswing: modelo 117.19 ° · ref 117.2 ± 7 (r1_hombros_bs_cc)
+  [verde  ] Línea de caderas, fin del backswing: modelo 90.10 ° · ref 90.1 ± 15.8 (r1_caderas_bs_cc)
+  [violeta] Línea de hombros al impacto (Elliott 1989, otro estudio): modelo 65.80 ° · ref 54.3 (r1_hombros_imp_e89_ac)
+  [violeta] Separación hombros − caderas al impacto: modelo 11.60 ° · ref 9.2 ± 7.2 (r1_sep_impacto)
+  [sinde  ] Flexión del codo al impacto: modelo 16.00 ° · ref 16 (r1_codo_imp_top)
+  [sinde  ] Bola delante del centro de la pelvis, al impacto: modelo 0.63 m · ref 0.59 (r1_impacto_delante)
+  [sinde  ] Bola al lado del centro de la pelvis, al impacto: modelo 0.83 m · ref 0.75 (r1_impacto_lado)
+  [violeta] Velocidad angular media de la pelvis (fin del backswing → impacto): modelo 276.13 °/s · ref 280.7 ± 108.8 (r1_vel_pelvis)
+  [sinde  ] Punto de impacto (objetivo publicado): modelo 9.32 cm · ref 0 (r1_impacto_delante)
+  aviso objetivo de raqueta «fin_backswing» a 3.2 cm (ilustrativo)
+  aviso objetivo de raqueta «impacto» a 9.3 cm (punto publicado)
+### topspin · paralelo — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 6,5 cm (t = 0,400 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 140,0° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 50,5° (t = 0,400 s) · izquierda máx. 45,0° (t = -0,142 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 3,2° (t = -0,142 s) · abducción máx. 23,5° (t = -0,279 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 43,3° (t = -0,750 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 49,0 m/s (t = -0,021 s)
+  [verde  ] Línea de hombros, fin del backswing: modelo 120.90 ° · ref 120.9 ± 6.8 (r1_hombros_bs_dl)
+  [verde  ] Línea de caderas, fin del backswing: modelo 88.50 ° · ref 88.5 ± 9.4 (r1_caderas_bs_dl)
+  [violeta] Línea de hombros al impacto (Elliott 1989, otro estudio): modelo 70.60 ° · ref 64.1 (r1_hombros_imp_e89_dl)
+  [violeta] Separación hombros − caderas al impacto: modelo 12.20 ° · ref 9.2 ± 7.2 (r1_sep_impacto)
+  [sinde  ] Flexión del codo al impacto: modelo 16.00 ° · ref 16 (r1_codo_imp_top)
+  [sinde  ] Bola delante del centro de la pelvis, al impacto: modelo 0.64 m · ref 0.59 (r1_impacto_delante)
+  [sinde  ] Bola al lado del centro de la pelvis, al impacto: modelo 0.84 m · ref 0.75 (r1_impacto_lado)
+  [violeta] Velocidad angular media de la pelvis (fin del backswing → impacto): modelo 214.98 °/s · ref 280.7 ± 108.8 (r1_vel_pelvis)
+  [sinde  ] Punto de impacto (objetivo publicado): modelo 11.19 cm · ref 0 (r1_impacto_delante)
+  aviso objetivo de raqueta «fin_backswing» a 5.4 cm (ilustrativo)
+  aviso objetivo de raqueta «impacto» a 11.2 cm (punto publicado)
+### slice_bajo · cruzado — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 2,0 cm (t = -0,054 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 138,4° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 33,6° (t = -0,096 s) · izquierda máx. 40,0° (t = -0,129 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = -0,129 s) · abducción máx. 13,0° (t = -0,129 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 45,0° (t = -0,200 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 31,3 m/s (t = -0,017 s)
+  [sinde  ] Línea de hombros, fin del backswing: modelo 130.00 ° · ref 130 (r1s_hombros_bs)
+  [sinde  ] Línea de hombros al impacto: modelo 90.00 ° · ref 90 (r1s_hombros_bajo)
+  [sinde  ] Flexión del codo al impacto: modelo 10.00 ° · ref 10 (r1_codo_imp_slice)
+  [sinde  ] Ángulo húmero–tronco al impacto: modelo 56.82 ° · ref 54 (r1s_hombro3d_bajo)
+  [sinde  ] Flexión de la rodilla delantera al impacto: modelo 24.00 ° · ref 24 (r1s_rodilla_bajo)
+  [sinde  ] Altura de la bola respecto a la cadera, al impacto: modelo -0.17 m · ref -0.054 (r1s_altura_bajo)
+  [sinde  ] Velocidad de la raqueta (centro de la cabeza) al impacto: modelo 9.86 m/s · ref 20.6 (r1s_vel_bajo)
+  aviso objetivo de raqueta «impacto» a 25.0 cm (ilustrativo)
+### slice_bajo · paralelo — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 2,0 cm (t = -0,054 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 138,4° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 33,6° (t = -0,096 s) · izquierda máx. 40,0° (t = -0,129 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = -0,129 s) · abducción máx. 13,0° (t = -0,129 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 45,0° (t = -0,200 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 31,3 m/s (t = -0,017 s)
+  [sinde  ] Línea de hombros, fin del backswing: modelo 130.00 ° · ref 130 (r1s_hombros_bs)
+  [sinde  ] Línea de hombros al impacto: modelo 90.00 ° · ref 90 (r1s_hombros_bajo)
+  [sinde  ] Flexión del codo al impacto: modelo 10.00 ° · ref 10 (r1_codo_imp_slice)
+  [sinde  ] Ángulo húmero–tronco al impacto: modelo 56.82 ° · ref 54 (r1s_hombro3d_bajo)
+  [sinde  ] Flexión de la rodilla delantera al impacto: modelo 24.00 ° · ref 24 (r1s_rodilla_bajo)
+  [sinde  ] Altura de la bola respecto a la cadera, al impacto: modelo -0.17 m · ref -0.054 (r1s_altura_bajo)
+  [sinde  ] Velocidad de la raqueta (centro de la cabeza) al impacto: modelo 9.86 m/s · ref 20.6 (r1s_vel_bajo)
+  aviso objetivo de raqueta «impacto» a 25.0 cm (ilustrativo)
+  aviso Cortado paralelo: Elliott y Christmass no separan cruzado y paralelo, el cuerpo no cambia (solo la dirección de la bola).
+### slice_alto · cruzado — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 2,0 cm (t = 0,096 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 137,1° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 36,2° (t = -0,133 s) · izquierda máx. 41,0° (t = -0,063 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = 0,000 s) · abducción máx. 8,8° (t = -0,129 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 45,3° (t = -0,083 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 43,1 m/s (t = -0,012 s)
+  [sinde  ] Línea de hombros, fin del backswing: modelo 130.00 ° · ref 130 (r1s_hombros_bs)
+  [sinde  ] Línea de hombros al impacto: modelo 110.00 ° · ref 110 (r1s_hombros_alto)
+  [sinde  ] Flexión del codo al impacto: modelo 10.00 ° · ref 10 (r1_codo_imp_slice)
+  [sinde  ] Ángulo húmero–tronco al impacto: modelo 65.88 ° · ref 60 (r1s_hombro3d_alto)
+  [sinde  ] Flexión de la rodilla delantera al impacto: modelo 5.13 ° · ref 5 (r1s_rodilla_alto)
+  [sinde  ] Altura de la bola respecto a la cadera, al impacto: modelo 0.28 m · ref 0.416 (r1s_altura_alto)
+  [sinde  ] Velocidad de la raqueta (centro de la cabeza) al impacto: modelo 12.34 m/s · ref 19.5 (r1s_vel_alto)
+  aviso objetivo de raqueta «impacto» a 41.3 cm (ilustrativo)
+### slice_alto · paralelo — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 2,0 cm (t = 0,096 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -0,750 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 137,1° (t = -0,450 s) · izquierdo máx. 100,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 36,2° (t = -0,133 s) · izquierda máx. 41,0° (t = -0,063 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = 0,000 s) · abducción máx. 8,8° (t = -0,129 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 45°, ilustrativo): máx. 45,3° (t = -0,083 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 43,1 m/s (t = -0,012 s)
+  [sinde  ] Línea de hombros, fin del backswing: modelo 130.00 ° · ref 130 (r1s_hombros_bs)
+  [sinde  ] Línea de hombros al impacto: modelo 110.00 ° · ref 110 (r1s_hombros_alto)
+  [sinde  ] Flexión del codo al impacto: modelo 10.00 ° · ref 10 (r1_codo_imp_slice)
+  [sinde  ] Ángulo húmero–tronco al impacto: modelo 65.88 ° · ref 60 (r1s_hombro3d_alto)
+  [sinde  ] Flexión de la rodilla delantera al impacto: modelo 5.13 ° · ref 5 (r1s_rodilla_alto)
+  [sinde  ] Altura de la bola respecto a la cadera, al impacto: modelo 0.28 m · ref 0.416 (r1s_altura_alto)
+  [sinde  ] Velocidad de la raqueta (centro de la cabeza) al impacto: modelo 12.34 m/s · ref 19.5 (r1s_vel_alto)
+  aviso objetivo de raqueta «impacto» a 41.3 cm (ilustrativo)
+  aviso Cortado paralelo: Elliott y Christmass no separan cruzado y paralelo, el cuerpo no cambia (solo la dirección de la bola).
+
+#### Qué cambió (un selector cada vez, desde la combinación por defecto)
+  topspin · cruzado: efecto → slice_bajo               cuerpo máx  41.0 cm (muñeca der., Fin de la terminación) · raqueta máx 111.4 cm
+  topspin · cruzado: efecto → slice_alto               cuerpo máx  56.2 cm (mano izq., Impacto) · raqueta máx 113.9 cm
+  topspin · cruzado: direccion → paralelo              cuerpo máx  46.7 cm (muñeca der., Pre-impacto) · raqueta máx  99.9 cm
+  slice_bajo · cruzado: direccion → paralelo           cuerpo máx   0.0 cm (-, -) · raqueta máx   0.0 cm  ← el cuerpo NO cambia (la fuente no lo midió; solo cambia la bola)
+  slice_alto · cruzado: direccion → paralelo           cuerpo máx   0.0 cm (-, -) · raqueta máx   0.0 cm  ← el cuerpo NO cambia (la fuente no lo midió; solo cambia la bola)
+
+## Saque plano · jugador diestro (sin salto) (tenis_saque) · 2 combinaciones
+### foot_back — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 6,2 cm (t = -0,321 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -1,600 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 104,0° (t = -0,092 s) · izquierdo máx. 90,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 65,7° (t = 0,196 s) · izquierda máx. 65,5° (t = -0,321 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = 0,550 s) · abducción máx. 17,3° (t = 0,550 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 60°, ilustrativo): máx. 60,2° (t = 0,550 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 31,7 m/s (t = -0,017 s)
+  [verde  ] Línea de hombros sobre la horizontal al contacto (definición interpretada): modelo 48.01 ° · ref 48 ± 7 (s_imp_tilt)
+  [verde  ] Flexión de la rodilla delantera al contacto (sin salto): modelo 24.00 ° · ref 24 ± 14 (s_imp_rodilla)
+  [verde  ] Flexión del codo al contacto: modelo 20.00 ° · ref 20 ± 4 (s_imp_codo)
+  [verde  ] Flexión del codo en la MER: modelo 104.00 ° · ref 104 ± 12 (s_mer_codo)
+  [sinde  ] Ángulo húmero–tronco al contacto (≈ abducción): modelo 101.00 ° · ref 101 (s_imp_abd)
+  [verde  ] Flexión de la rodilla delantera en la carga: modelo 65.50 ° · ref 65.5 ± 12.6 (s_carga_rodilla_fb)
+  [violeta] Rodilla trasera: flexión en la carga (comparar con su rango de extensión): modelo 62.03 ° · ref 44.8 ± 8.3 (s_carga_rod_tras_fb)
+  [violeta] Pico de velocidad de giro de la línea de hombros: modelo 479.40 °/s · ref 870 (s_vel_torso)
+  [violeta] Pico de velocidad de giro de la línea de caderas: modelo 284.96 °/s · ref 440 (s_vel_pelvis)
+  [violeta] Instante del pico de giro de hombros: modelo -41.67 ms · ref -58 (s_t_torso)
+  [gris   ] Velocidad de la raqueta (centro de la cabeza) al contacto: modelo 10.21 m/s · ref — (s_vel_raqueta)
+  aviso objetivo de raqueta «impacto» a 48.8 cm (ilustrativo)
+  aviso objetivo de raqueta «terminacion_media» a 61.5 cm (ilustrativo)
+  aviso objetivo de raqueta «fin_terminacion» a 31.6 cm (ilustrativo)
+### foot_up — física: OK (11 comprobaciones)
+  ok    Pierna derecha llega a su pie (IK, toda la animación): llega en todos los cuadros
+  ok    Pie izquierdo en su marca, sin flotar (toda la animación): la pierna llega en todos los cuadros (desplazamiento máx. 0,0 mm)
+  ok    Pie derecho plantado (sin arrastre ni giro): metatarsianos 0,0 mm
+  ok    Centro de la pelvis dentro de la base de apoyo (margen 2 cm, todos los cuadros): distancia mínima al borde 5,8 cm (t = 0,017 s)
+  ok    Nada atraviesa el suelo (cuerpo y raqueta): punto más bajo 1,5 cm (talon_der, t = -1,600 s)
+  ok    Raqueta y antebrazos sin atravesar tronco, pelvis, cabeza ni muslos: sin penetración (máx. 0,0 mm, tolerancia 5 mm)
+  ok    Codos dentro de su rango (flexión ≤ 144,6°, hiperextensión ≤ 0,8°; Soucie 2011): derecho máx. 104,0° (t = -0,092 s) · izquierdo máx. 90,0° · hiperextensión der. 0,0°
+  ok    Rodillas dentro de su rango (flexión ≤ 137,7°; Soucie 2011): derecha máx. 53,6° (t = -0,321 s) · izquierda máx. 54,1° (t = -0,321 s)
+  ok    Cadera derecha dentro de su rango pasivo (extensión ≤ 35°, abducción ≤ 55°; Roaas y Andersson 1982): extensión máx. 0,0° (t = -1,600 s) · abducción máx. 2,3° (t = -0,258 s)
+  ok    Rodilla derecha alineada con su pie (torsión ≤ 60°, ilustrativo): máx. 59,0° (t = 0,550 s)
+  ok    Sin saltos de la raqueta (velocidad del centro de la cabeza ≤ 70 m/s en toda la animación; tope ilustrativo): máx. 32,0 m/s (t = -0,017 s)
+  [verde  ] Línea de hombros sobre la horizontal al contacto (definición interpretada): modelo 48.01 ° · ref 48 ± 7 (s_imp_tilt)
+  [verde  ] Flexión de la rodilla delantera al contacto (sin salto): modelo 24.00 ° · ref 24 ± 14 (s_imp_rodilla)
+  [verde  ] Flexión del codo al contacto: modelo 20.00 ° · ref 20 ± 4 (s_imp_codo)
+  [verde  ] Flexión del codo en la MER: modelo 104.00 ° · ref 104 ± 12 (s_mer_codo)
+  [sinde  ] Ángulo húmero–tronco al contacto (≈ abducción): modelo 101.00 ° · ref 101 (s_imp_abd)
+  [verde  ] Flexión de la rodilla delantera en la carga: modelo 54.10 ° · ref 54.1 ± 11.7 (s_carga_rodilla_fu)
+  [violeta] Rodilla trasera: flexión en la carga (comparar con su rango de extensión): modelo 53.56 ° · ref 59.4 ± 6.6 (s_carga_rod_tras_fu)
+  [violeta] Pico de velocidad de giro de la línea de hombros: modelo 479.40 °/s · ref 870 (s_vel_torso)
+  [violeta] Pico de velocidad de giro de la línea de caderas: modelo 284.96 °/s · ref 440 (s_vel_pelvis)
+  [violeta] Instante del pico de giro de hombros: modelo -41.67 ms · ref -58 (s_t_torso)
+  [gris   ] Velocidad de la raqueta (centro de la cabeza) al contacto: modelo 10.29 m/s · ref — (s_vel_raqueta)
+  aviso objetivo de raqueta «impacto» a 41.5 cm (ilustrativo)
+  aviso objetivo de raqueta «terminacion_media» a 55.1 cm (ilustrativo)
+  aviso objetivo de raqueta «fin_terminacion» a 24.8 cm (ilustrativo)
+
+#### Qué cambió (un selector cada vez, desde la combinación por defecto)
+  foot_back: estancia → foot_up                        cuerpo máx  33.1 cm (pie der., Posición inicial) · raqueta máx  24.1 cm
+
+RESUMEN: 10 combinaciones · fallos físicos: 0 · 4.7 s
+RESULTADO: OK

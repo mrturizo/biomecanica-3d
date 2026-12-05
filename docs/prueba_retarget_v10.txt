@@ -1,0 +1,40 @@
+# node herramientas/prueba_retarget_v10.mjs · 2026-12-04T22:43:10.932Z
+
+OK   tenis_drive · cámara atras: 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_drive · cámara atras · zurdo (espejo): 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_drive · cámara lateral_derecha: 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_drive · cámara lateral_derecha · zurdo (espejo): 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_drive · cámara frente: 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_drive · cámara frente · zurdo (espejo): 41 cuadros · escala 1.000 · error mediana 0.71 cm · p90 0.87 cm · máx 0.89 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 2.2 · rodilla_izq 6.1 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara atras: 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara atras · zurdo (espejo): 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara lateral_derecha: 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara lateral_derecha · zurdo (espejo): 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara frente: 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_reves_dos_manos · cámara frente · zurdo (espejo): 35 cuadros · escala 1.000 · error mediana 0.84 cm · p90 0.93 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 6.2 · rodilla_izq 5.7 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara atras: 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara atras · zurdo (espejo): 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara lateral_derecha: 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara lateral_derecha · zurdo (espejo): 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara frente: 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+OK   tenis_saque · cámara frente · zurdo (espejo): 65 cuadros · escala 1.000 · error mediana 0.60 cm · p90 0.86 cm · máx 0.94 cm
+      máx por punto (cm): hombro_der 0.0 · hombro_izq 0.0 · codo_der 0.0 · codo_izq 0.0 · muneca_der 0.0 · muneca_izq 0.0 · cadera_der 0.0 · cadera_izq 0.0 · rodilla_der 3.4 · rodilla_izq 4.9 · tobillo_der 1.5 · tobillo_izq 1.5
+
+RESULTADO: OK (criterio: mediana < 3 cm y máximo < 8 cm en poses del propio modelo; con video real el error es mayor)

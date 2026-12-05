@@ -1,0 +1,42 @@
+combinaciones con rojo o duras que fallan:
+  topspin neutra_ataque cruzado pedro: rodI_fin_backswing=61 rodI_impacto=13
+  topspin neutra_ataque cruzado elliott89: rodI_fin_backswing=61 rodI_impacto=13
+  topspin neutra_ataque cruzado eastern: rodI_fin_backswing=61 rodI_impacto=13
+  topspin neutra_ataque cruzado western: altura=54 rodI_fin_backswing=61 rodI_impacto=13
+  topspin neutra_ataque paralelo pedro: rodI_impacto=14
+  topspin neutra_ataque paralelo elliott89: rodI_impacto=14
+  topspin neutra_ataque paralelo eastern: rodI_impacto=14
+  topspin neutra_ataque paralelo western: altura=54 rodI_impacto=14
+  topspin abierta_ataque cruzado western: altura=54
+  topspin abierta_ataque paralelo western: altura=54
+  plano neutra_ataque cruzado pedro: rodI_fin_backswing=61 rodI_impacto=13
+  plano neutra_ataque cruzado elliott89: rodI_fin_backswing=61 rodI_impacto=13
+  plano neutra_ataque cruzado eastern: rodI_fin_backswing=61 rodI_impacto=13
+  plano neutra_ataque cruzado western: altura=54 rodI_fin_backswing=61 rodI_impacto=13
+  plano neutra_ataque paralelo pedro: rodI_impacto=14
+  plano neutra_ataque paralelo elliott89: rodI_impacto=14
+  plano neutra_ataque paralelo eastern: rodI_impacto=14
+  plano neutra_ataque paralelo western: altura=54 rodI_impacto=14
+  plano abierta_ataque cruzado western: altura=54
+  plano abierta_ataque paralelo western: altura=54
+  slice neutra_ataque cruzado western: altura=54
+  slice neutra_ataque paralelo western: altura=54
+  slice abierta_ataque cruzado western: altura=54
+  slice abierta_ataque paralelo western: altura=54
+  globo neutra_ataque cruzado pedro: rodI_fin_backswing=61 rodI_impacto=13
+  globo neutra_ataque cruzado elliott89: DURAS FALLAN [[70,60.7]] rodI_fin_backswing=61 rodI_impacto=13
+  globo neutra_ataque cruzado eastern: rodI_fin_backswing=61 rodI_impacto=13
+  globo neutra_ataque cruzado western: altura=54 rodI_fin_backswing=61 rodI_impacto=13
+  globo neutra_ataque paralelo pedro: rodI_impacto=14
+  globo neutra_ataque paralelo elliott89: DURAS FALLAN [[70,66.2]] rodI_impacto=14
+  globo neutra_ataque paralelo eastern: rodI_impacto=14
+  globo neutra_ataque paralelo western: altura=54 rodI_impacto=14
+  globo abierta_ataque cruzado western: altura=54
+  globo abierta_ataque paralelo western: altura=54
+combinaciones: 96 · 42 ms por combinación
+duras que fallan: 2 · pierna que no llega: 0
+ROJOS (comprobaciones): 52 {"rodI_fin_backswing":12,"rodI_impacto":24,"altura":16}
+COMPARACIONES (insignias): 192 {"lateral":96,"altura":32,"ancho":64}
+ROJOS (filas de ángulos en cuadros clave): 36 {"rodilla_izq@fin_backswing":12,"rodilla_izq@impacto":24}
+COMPARACIONES (filas de ángulos): 1024 {"cadera_der_flex@fin_backswing":64,"rodilla_der@fin_backswing":64,"cadera_der_flex@impacto":64,"rodilla_der@impacto":64,"hombros_linea@fin_backswing":48,"separacion@fin_backswing":48,"hombro_flex@fin_backswing":48,"hombro_abd@fin_backswing":48,"hombro_rot@fin_backswing":48,"codo_flex@fin_backswing":48,"pronacion@fin_backswing":48,"muneca_ext@fin_backswing":48,"hombros_linea@impacto":48,"separacion@impacto":48,"pelvis_linea@impacto":48,"hombro_flex@impacto":48,"hombro_abd@impacto":48,"hombro_rot@impacto":48,"pronacion@impacto":48,"muneca_ext@impacto":48}
+verdes: 44 {"delante":16,"altura":16,"rodI_fin_backswing":12} · ámbar: 696

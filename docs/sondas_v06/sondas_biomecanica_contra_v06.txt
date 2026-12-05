@@ -1,0 +1,46 @@
+== sonda5 (de Biomecánica, sin cambios, contra la v0.6)
+neutra_ataque tBs -0.24 despl cadera_der 0.232 vmax 2.02 despl pelvis 0.156 alt pelvis 0.79 0.81 rodD BS→imp 58,57,52,43,36,36,36,36,36
+abierta_ataque tBs -0.24 despl cadera_der 0.105 vmax 0.94 despl pelvis 0.114 alt pelvis 0.75 0.78 rodD BS→imp 70,70,67,60,49,38,27,27,27
+abierta_defensiva tBs -0.24 despl cadera_der 0.171 vmax 1.83 despl pelvis 0.204 alt pelvis 0.66 0.63 rodD BS→imp 85,85,85,76,63,50,35,30,30
+== sonda6 (de Biomecánica, sin cambios, contra la v0.6)
+neutra_ataque inicio@-0.9 giro_unidad@-0.6 fin_backswing@-0.24 swing_medio@-0.1 pre_impacto@-0.035 impacto@0 terminacion_media@0.18 fin_terminacion@0.45
+-0.240:pel -0.14/0.79/-0.21 cadD -0.17/0.79/-0.29 tobD -0.25/0.07/-0.50
+-0.210:pel -0.15/0.79/-0.21 cadD -0.19/0.79/-0.29 tobD -0.26/0.08/-0.52
+-0.180:pel -0.17/0.80/-0.20 cadD -0.23/0.80/-0.27 tobD -0.28/0.08/-0.55
+-0.150:pel -0.20/0.80/-0.20 cadD -0.28/0.80/-0.24 tobD -0.32/0.08/-0.59
+-0.120:pel -0.22/0.80/-0.20 cadD -0.31/0.80/-0.22 tobD -0.36/0.08/-0.61
+-0.090:pel -0.25/0.80/-0.21 cadD -0.34/0.80/-0.21 tobD -0.38/0.09/-0.61
+-0.060:pel -0.27/0.80/-0.21 cadD -0.36/0.80/-0.20 tobD -0.41/0.09/-0.61
+-0.030:pel -0.29/0.80/-0.21 cadD -0.38/0.80/-0.20 tobD -0.41/0.10/-0.61
+0.000:pel -0.30/0.81/-0.21 cadD -0.39/0.81/-0.21 tobD -0.39/0.10/-0.61
+abierta_ataque inicio@-0.9 giro_unidad@-0.6 fin_backswing@-0.24 swing_medio@-0.1 pre_impacto@-0.035 impacto@0 terminacion_media@0.18 fin_terminacion@0.45
+-0.240:pel -0.16/0.75/-0.20 cadD -0.19/0.75/-0.29 tobD -0.38/0.07/-0.30
+-0.210:pel -0.15/0.75/-0.20 cadD -0.19/0.75/-0.28 tobD -0.38/0.08/-0.32
+-0.180:pel -0.14/0.76/-0.20 cadD -0.20/0.76/-0.27 tobD -0.40/0.08/-0.37
+-0.150:pel -0.12/0.76/-0.20 cadD -0.20/0.76/-0.25 tobD -0.44/0.08/-0.42
+-0.120:pel -0.10/0.76/-0.21 cadD -0.19/0.76/-0.23 tobD -0.49/0.08/-0.45
+-0.090:pel -0.08/0.77/-0.21 cadD -0.17/0.77/-0.21 tobD -0.52/0.08/-0.46
+-0.060:pel -0.06/0.77/-0.20 cadD -0.15/0.77/-0.20 tobD -0.55/0.08/-0.46
+-0.030:pel -0.05/0.76/-0.20 cadD -0.14/0.76/-0.19 tobD -0.55/0.08/-0.46
+0.000:pel -0.04/0.78/-0.20 cadD -0.13/0.78/-0.20 tobD -0.53/0.09/-0.46
+abierta_defensiva inicio@-0.9 giro_unidad@-0.6 fin_backswing@-0.24 swing_medio@-0.1 pre_impacto@-0.035 impacto@0 terminacion_media@0.18 fin_terminacion@0.45
+-0.240:pel -0.27/0.66/-0.16 cadD -0.30/0.66/-0.25 tobD -0.55/0.07/-0.25
+-0.210:pel -0.24/0.65/-0.19 cadD -0.28/0.65/-0.27 tobD -0.53/0.08/-0.29
+-0.180:pel -0.22/0.65/-0.19 cadD -0.28/0.65/-0.26 tobD -0.53/0.08/-0.38
+-0.150:pel -0.20/0.65/-0.19 cadD -0.28/0.65/-0.23 tobD -0.58/0.08/-0.46
+-0.120:pel -0.18/0.64/-0.19 cadD -0.27/0.64/-0.21 tobD -0.64/0.08/-0.50
+-0.090:pel -0.15/0.64/-0.18 cadD -0.24/0.64/-0.19 tobD -0.67/0.08/-0.51
+-0.060:pel -0.11/0.64/-0.17 cadD -0.20/0.64/-0.16 tobD -0.69/0.08/-0.51
+-0.030:pel -0.08/0.61/-0.16 cadD -0.17/0.61/-0.15 tobD -0.70/0.08/-0.51
+0.000:pel -0.07/0.63/-0.16 cadD -0.16/0.63/-0.16 tobD -0.68/0.08/-0.51
+== sonda7 (de Biomecánica, sin cambios, contra la v0.6)
+cadera_der cadera_izq rodilla_der tobillo_der centro_pelvis talon_der pie_der rodilla_izq tobillo_izq talon_izq pie_izq cuello hombro_der hombro_izq centro_cabeza nariz ojo_der ojo_izq ojo_der_int ojo_der_ext ojo_izq_int ojo_izq_ext oreja_der oreja_izq boca_der boca_izq codo_der muneca_der indice_der menique_der pulgar_der codo_izq muneca_izq indice_izq menique_izq pulgar_izq
+-0.24 talon_der -0.203/0.015/-0.516 | pie_der -0.430/0.020/-0.439 rodD undefined pelvis_y undefined
+-0.15 talon_der -0.286/0.022/-0.628 | pie_der -0.426/0.020/-0.435 rodD undefined pelvis_y undefined
+-0.09 talon_der -0.374/0.031/-0.666 | pie_der -0.423/0.020/-0.433 rodD undefined pelvis_y undefined
+0 talon_der -0.382/0.047/-0.665 | pie_der -0.422/0.020/-0.433 rodD undefined pelvis_y undefined
+talon_der pelvis_yaw tronco_yaw tronco_flex tronco_incl pelvis_tilt cadera_der_flex cadera_der_abd cadera_der_rot rodilla_der_flex hombro_der_flex hombro_der_abd hombro_der_rot codo_der_flex antebrazo_pron muneca_der_ext muneca_der_desv hombro_izq_flex hombro_izq_abd codo_izq_flex raqueta_cara
+pies {"der":[-0.25,0,-0.5],"izq":[-0.1,0,0.12],"pivDer":[-0.4206129652416116,0,-0.4426308785890474]}
+-0.6 pel -0.159/0.843/-0.283 pieI -0.035/0.020/0.299 talI -0.117/0.015/0.073 pieD -0.429/0.020/-0.438 cuello -0.284/1.326/-0.249
+-0.24 pel -0.141/0.794/-0.210 pieI -0.035/0.020/0.299 talI -0.117/0.015/0.073 pieD -0.430/0.020/-0.439 cuello -0.053/1.282/-0.276
+0 pel -0.297/0.813/-0.212 pieI -0.035/0.020/0.299 talI -0.117/0.015/0.073 pieD -0.422/0.020/-0.433 cuello -0.429/1.287/-0.121

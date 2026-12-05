@@ -1,0 +1,103 @@
+{
+ "escenario": "enlace",
+ "arg": "https://www.youtube.com/watch?v=QAcBgVZheDo",
+ "errores_consola": [],
+ "servidor": "Servidor local listo · enlaces con yt-dlp 2026.11.23",
+ "descarga": {
+  "id": "67b1cb0c8fde",
+  "estado": "listo",
+  "progreso": 100,
+  "video": "/videos_temporales/67b1cb0c8fde.mp4",
+  "titulo": "Dimitrov Slow Motion Forehand",
+  "autor": "Find Your Game",
+  "duracion": 20,
+  "alto": 480,
+  "fps": 30,
+  "codec": "avc1.4D401F"
+ },
+ "error_descarga": null,
+ "estado_video": "Dimitrov Slow Motion Forehand (YouTube · Find Your Game) · 19,97 s · 790×480",
+ "peticiones_fallidas": [
+  "http://localhost:8786/modelos/pose_landmarker_full.task · net::ERR_ABORTED"
+ ],
+ "segundos_deteccion": 190.3,
+ "resumen": {
+  "inventados": [],
+  "cuadros": 271,
+  "total": 271,
+  "escala": 1.1772887342484648,
+  "errorMediana": 0.10208511130403541,
+  "errorP90": 0.1275101798091055,
+  "errorAngMediana": 2.601266383715264,
+  "errorAngP90": 11.206377473797426,
+  "errorAngPorSegmento": {
+   "hombro_der→codo_der": 0,
+   "codo_der→muneca_der": 0,
+   "hombro_izq→codo_izq": 0,
+   "codo_izq→muneca_izq": 0,
+   "cadera_der→rodilla_der": 4.1045180250282876,
+   "rodilla_der→tobillo_der": 5.747037372346177,
+   "cadera_izq→rodilla_izq": 6.0734778851363815,
+   "rodilla_izq→tobillo_izq": 6.608488895611601,
+   "hombro_der→hombro_izq": 2.914849702274372,
+   "cadera_der→cadera_izq": 6.918554763415654
+  },
+  "golpes": [
+   {
+    "t": 6.066666666666666,
+    "v": 0.9143130472954695
+   },
+   {
+    "t": 7.7,
+    "v": 1.3491164523670642
+   },
+   {
+    "t": 10.2,
+    "v": 0.9353803360662277
+   },
+   {
+    "t": 11.033333333333333,
+    "v": 1.9503899457716576
+   },
+   {
+    "t": 12.7,
+    "v": 1.1696675549174151
+   },
+   {
+    "t": 13.533333333333333,
+    "v": 0.8771708357204994
+   }
+  ],
+  "segundos": 189.37410000000148,
+  "delegado": "GPU"
+ },
+ "error_deteccion": null,
+ "calidad": "Pose en 271/271 cuadros (100 %) · 30 cuadros/s · GPU\nEscala al modelo ×1,177 · ajuste modelo↔puntos: dirección de los segmentos mediana 2,6°, p90 11,2°; posición mediana 10,2 cm (incluye que MediaPipe da hombros y caderas más anchos que el modelo)\n9 de 33 puntos con cuadros rellenados (visibilidad < 0,3). El ajuste mide cuánto se separa el modelo de los puntos de MediaPipe, NO la exactitud frente a la realidad.",
+ "golpe_capturado": {
+  "t": 11.033333333333333,
+  "v": 1.9503899457716576
+ },
+ "capturas": [
+  "dimitrov_maniqui_lateral_t8.00.png",
+  "dimitrov_maniqui_lateral_t10.00.png",
+  "dimitrov_maniqui_lateral_t11.00.png",
+  "dimitrov_maniqui_lateral_t12.50.png",
+  "dimitrov_maniqui_frontal_t10.00.png",
+  "dimitrov_maniqui_frontal_t11.00.png",
+  "dimitrov_jugador_lateral_t10.00.png",
+  "dimitrov_jugador_lateral_t11.00.png",
+  "dimitrov_anatomia_lateral_t10.00.png",
+  "dimitrov_anatomia_lateral_t11.00.png"
+ ],
+ "play_t": 11.5018,
+ "suavizado_0": {
+  "cm_mediana": 10.184813928985257,
+  "grados_mediana": 2.6537045776894748,
+  "grados_p90": 11.176464863320266
+ },
+ "suavizado_3": {
+  "cm_mediana": 10.260303663169337,
+  "grados_mediana": 2.6206825070393984,
+  "grados_p90": 11.18936415079385
+ }
+}

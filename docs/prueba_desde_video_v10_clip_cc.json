@@ -1,0 +1,73 @@
+{
+ "escenario": "archivo",
+ "arg": "/workspace/proyectos/biomecanica_3d/datos/video/evd_derecha_ejemplo.webm",
+ "errores_consola": [],
+ "servidor": "Servidor local listo · enlaces con yt-dlp 2026.11.23",
+ "peticiones_fallidas": [
+  "http://localhost:8786/modelos/pose_landmarker_full.task · net::ERR_ABORTED"
+ ],
+ "segundos_deteccion": 65.4,
+ "resumen": {
+  "inventados": [],
+  "cuadros": 96,
+  "total": 96,
+  "escala": 1.21622009832084,
+  "errorMediana": 0.08352481012126715,
+  "errorP90": 0.1018704859164453,
+  "errorAngMediana": 2.752604194727027,
+  "errorAngP90": 12.571617091952676,
+  "errorAngPorSegmento": {
+   "hombro_der→codo_der": 0,
+   "codo_der→muneca_der": 0,
+   "hombro_izq→codo_izq": 0,
+   "codo_izq→muneca_izq": 0,
+   "cadera_der→rodilla_der": 5.428965676600814,
+   "rodilla_der→tobillo_der": 4.4733327106899266,
+   "cadera_izq→rodilla_izq": 7.2435304274869425,
+   "rodilla_izq→tobillo_izq": 6.501564054386089,
+   "hombro_der→hombro_izq": 5.545472156351858,
+   "cadera_der→cadera_izq": 2.9903167537104087
+  },
+  "golpes": [
+   {
+    "t": 3,
+    "v": 1.9313346530031201
+   },
+   {
+    "t": 4.933333333333334,
+    "v": 1.9855571558034475
+   }
+  ],
+  "segundos": 64.58089999999851,
+  "delegado": "GPU"
+ },
+ "error_deteccion": null,
+ "calidad": "Pose en 96/96 cuadros (100 %) · 30 cuadros/s · GPU\nEscala al modelo ×1,216 · ajuste modelo↔puntos: dirección de los segmentos mediana 2,8°, p90 12,6°; posición mediana 8,4 cm (incluye que MediaPipe da hombros y caderas más anchos que el modelo)\n1 de 33 puntos con cuadros rellenados (visibilidad < 0,3). El ajuste mide cuánto se separa el modelo de los puntos de MediaPipe, NO la exactitud frente a la realidad.",
+ "golpe_capturado": {
+  "t": 4.933333333333334,
+  "v": 1.9855571558034475
+ },
+ "capturas": [
+  "clip_cc_maniqui_lateral_t4.48.png",
+  "clip_cc_maniqui_lateral_t4.73.png",
+  "clip_cc_maniqui_lateral_t4.93.png",
+  "clip_cc_maniqui_lateral_t5.13.png",
+  "clip_cc_maniqui_frontal_t4.73.png",
+  "clip_cc_maniqui_frontal_t4.93.png",
+  "clip_cc_jugador_lateral_t4.73.png",
+  "clip_cc_jugador_lateral_t4.93.png",
+  "clip_cc_anatomia_lateral_t4.73.png",
+  "clip_cc_anatomia_lateral_t4.93.png"
+ ],
+ "play_t": 5.4355,
+ "suavizado_0": {
+  "cm_mediana": 8.321453868203976,
+  "grados_mediana": 2.7850122318921913,
+  "grados_p90": 12.555405235589694
+ },
+ "suavizado_3": {
+  "cm_mediana": 8.448243917857175,
+  "grados_mediana": 2.818278977886416,
+  "grados_p90": 12.663266821161248
+ }
+}

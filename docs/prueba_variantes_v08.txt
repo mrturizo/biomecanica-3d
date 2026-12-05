@@ -1,0 +1,54 @@
+# node herramientas/prueba_variantes.mjs · 2026-12-01T04:56:58.222Z
+Desplazamiento entre la combinación base y la que cambia UN selector (cm, máximo sobre los 8 cuadros clave).
+cuerpo = articulaciones sin cara ni dedos · raqueta = centro de la cabeza · pendiente = de la raqueta al impacto (objetivo)
+
+## base: topspin · neutra_ataque · cruzado · pedro
+  efecto → plano                 cuerpo media   0.3 · máx  26.2 (muñeca der., Justo antes del impacto) · todo máx  28.1 (mano der.) · raqueta máx  33.6 (Justo antes del impacto) · pendiente 40.1° → 19.9°
+  efecto → globo                 cuerpo media   0.6 · máx  38.7 (muñeca der., Justo antes del impacto) · todo máx  41.7 (mano der.) · raqueta máx  62.2 (Justo antes del impacto) · pendiente 40.1° → 70.0°
+  efecto → slice                 cuerpo media   1.2 · máx  31.8 (muñeca der., Aceleración (swing hacia delante)) · todo máx  34.0 (mano der.) · raqueta máx  68.6 (Fin de la terminación) · pendiente 40.1° → -19.5°
+  direccion → paralelo           cuerpo media  10.6 · máx  22.3 (mano izq., Aceleración (swing hacia delante)) · todo máx  23.1 (menique izq) · raqueta máx  16.2 (Aceleración (swing hacia delante)) · pendiente 40.1° → 40.0°
+  empunadura → elliott89         cuerpo media   1.3 · máx  31.0 (muñeca der., Impacto) · todo máx  39.2 (mano der.) · raqueta máx  86.8 (Impacto) · pendiente 40.1° → 39.9°
+  empunadura → eastern           cuerpo media   0.2 · máx  16.5 (muñeca der., Justo antes del impacto) · todo máx  17.8 (mano der.) · raqueta máx  21.4 (Justo antes del impacto) · pendiente 40.1° → 40.0°
+  empunadura → western           cuerpo media   0.1 · máx   6.6 (muñeca der., Justo antes del impacto) · todo máx   8.1 (mano der.) · raqueta máx  17.3 (Impacto) · pendiente 40.1° → 40.1°
+
+## base: topspin · abierta_ataque · cruzado · pedro
+  efecto → plano                 cuerpo media   0.3 · máx  32.5 (muñeca der., Justo antes del impacto) · todo máx  36.7 (mano der.) · raqueta máx  53.6 (Justo antes del impacto) · pendiente 40.0° → 20.0°
+  efecto → globo                 cuerpo media   0.5 · máx  29.4 (muñeca der., Justo antes del impacto) · todo máx  31.4 (mano der.) · raqueta máx  38.6 (Justo antes del impacto) · pendiente 40.0° → 69.9°
+  efecto → slice                 cuerpo media   1.3 · máx  32.5 (muñeca der., Justo antes del impacto) · todo máx  34.5 (mano der.) · raqueta máx  68.6 (Fin de la terminación) · pendiente 40.0° → -19.5°
+  direccion → paralelo           cuerpo media   0.0 · máx   0.0 (-, -) · todo máx   0.0 (-) · raqueta máx   0.0 (undefined) · pendiente 40.0° → 40.0°
+  empunadura → elliott89         cuerpo media   0.9 · máx  31.1 (muñeca der., Impacto) · todo máx  39.1 (mano der.) · raqueta máx  86.5 (Impacto) · pendiente 40.0° → 39.9°
+  empunadura → eastern           cuerpo media   0.1 · máx   7.4 (muñeca der., Impacto) · todo máx  11.5 (mano der.) · raqueta máx  39.9 (Justo antes del impacto) · pendiente 40.0° → 40.1°
+  empunadura → western           cuerpo media   0.2 · máx  19.8 (muñeca der., Justo antes del impacto) · todo máx  23.5 (mano der.) · raqueta máx  40.5 (Justo antes del impacto) · pendiente 40.0° → 40.0°
+
+## base: topspin · abierta_defensiva · cruzado · pedro
+  efecto → plano                 cuerpo media   0.1 · máx  13.2 (muñeca der., Justo antes del impacto) · todo máx  18.7 (mano der.) · raqueta máx  42.0 (Justo antes del impacto) · pendiente 40.0° → 20.0°
+  efecto → globo                 cuerpo media   0.5 · máx  23.0 (muñeca der., Impacto) · todo máx  26.1 (mano der.) · raqueta máx  40.5 (Impacto) · pendiente 40.0° → 68.3°
+  efecto → slice                 cuerpo media   1.9 · máx  91.4 (muñeca der., Justo antes del impacto) · todo máx 101.8 (mano der.) · raqueta máx 155.8 (Justo antes del impacto) · pendiente 40.0° → -17.8°
+  direccion → paralelo           cuerpo media   0.0 · máx   0.0 (-, -) · todo máx   0.0 (-) · raqueta máx   0.0 (undefined) · pendiente 40.0° → 40.0°
+  empunadura → elliott89         cuerpo media   0.7 · máx  19.6 (mano izq., Impacto) · todo máx  22.5 (menique izq) · raqueta máx  46.3 (Justo antes del impacto) · pendiente 40.0° → 40.0°
+  empunadura → eastern           cuerpo media   0.3 · máx  21.4 (muñeca der., Impacto) · todo máx  23.1 (mano der.) · raqueta máx  29.1 (Impacto) · pendiente 40.0° → 40.0°
+  empunadura → western           cuerpo media   0.1 · máx   6.6 (muñeca der., Justo antes del impacto) · todo máx   8.3 (mano der.) · raqueta máx  20.0 (Justo antes del impacto) · pendiente 40.0° → 40.0°
+
+## estancias entre sí (topspin · cruzado · pedro)
+  neutra_ataque → abierta_ataque           cuerpo media  20.5 · máx  62.4 (tobillo izq., Posición de espera) · raqueta máx  23.2
+  neutra_ataque → abierta_defensiva        cuerpo media  22.8 · máx  52.1 (muñeca der., Impacto) · raqueta máx  97.6
+  abierta_ataque → abierta_defensiva       cuerpo media  16.2 · máx  45.6 (muñeca der., Impacto) · raqueta máx  90.9
+
+## comprobaciones
+OK    estancia neutra_ataque → abierta_ataque: el cuerpo cambia > 5 cm (62.4 cm)
+OK    estancia neutra_ataque → abierta_defensiva: el cuerpo cambia > 5 cm (52.1 cm)
+OK    estancia abierta_ataque → abierta_defensiva: el cuerpo cambia > 5 cm (45.6 cm)
+OK    paralelo en ANS: la marca del pie izquierdo se adelanta 17.0 cm (objetivo 17 cm, Elliott 1989b); el cuerpo se mueve hasta 22.3 cm (mano izq., Aceleración (swing hacia delante))
+OK    paralelo en abierta_ataque: cuerpo igual (0.0 cm) — esperado: Elliott 1989b solo midió ANS; cambia solo la bola (ilustrativo)
+OK    paralelo en abierta_defensiva: cuerpo igual (0.0 cm) — esperado: Elliott 1989b solo midió ANS; cambia solo la bola (ilustrativo)
+OK    efecto plano en neutra_ataque: la raqueta cambia (33.6 cm) y la pendiente 40.1° → 19.9°
+OK    efecto globo en neutra_ataque: la raqueta cambia (62.2 cm) y la pendiente 40.1° → 70.0°
+OK    efecto slice en neutra_ataque: la raqueta cambia (68.6 cm) y la pendiente 40.1° → -19.5°
+OK    efecto plano en abierta_ataque: la raqueta cambia (53.6 cm) y la pendiente 40.0° → 20.0°
+OK    efecto globo en abierta_ataque: la raqueta cambia (38.6 cm) y la pendiente 40.0° → 69.9°
+OK    efecto slice en abierta_ataque: la raqueta cambia (68.6 cm) y la pendiente 40.0° → -19.5°
+OK    efecto plano en abierta_defensiva: la raqueta cambia (42.0 cm) y la pendiente 40.0° → 20.0°
+OK    efecto globo en abierta_defensiva: la raqueta cambia (40.5 cm) y la pendiente 40.0° → 68.3°
+OK    efecto slice en abierta_defensiva: la raqueta cambia (155.8 cm) y la pendiente 40.0° → -17.8°
+
+RESULTADO: OK

@@ -1,0 +1,9 @@
+{
+ "escenario": "instagram",
+ "arg": "https://www.instagram.com/p/AAAAAAAAAAA/",
+ "errores_consola": [],
+ "servidor": "Servidor local listo · enlaces con yt-dlp 2026.11.23",
+ "descarga": null,
+ "error_descarga": "Instagram no entregó este video sin iniciar sesión, o la publicación es privada o no existe (pasa con muchas publicaciones y reels). Esta app no usa tu cuenta ni tus cookies. Guarda el video en tu equipo y ábrelo con «Archivo local». Detalle: ERROR: [Instagram] AAAAAAAAAAA: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is no",
+ "estado_video": "Instagram no entregó este video sin iniciar sesión, o la publicación es privada o no existe (pasa con muchas publicaciones y reels). Esta app no usa tu cuenta ni tus cookies. Guarda el video en tu equipo y ábrelo con «Archivo local». Detalle: ERROR: [Instagram] AAAAAAAAAAA: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is no"
+}

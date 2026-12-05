@@ -1,0 +1,1129 @@
+{
+ "formato": "bio3d-anatomia/1",
+ "licencia": "BodyParts3D, © The Database Center for Life Science (DBCLS), licencia CC BY-SA 2.1 Japón (https://creativecommons.org/licenses/by-sa/2.1/jp/deed.es). Mallas 4.0 con reducción de polígonos del 99 %, simplificadas otra vez y reordenadas por segmento. Fuente: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+ "altura_modelo_m": 1.7067,
+ "vertices": 498305,
+ "triangulos": 792368,
+ "grupos": [
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "vias_aereas",
+   "lado": null,
+   "nv": 6063,
+   "nf": 9948,
+   "piezas": [
+    "Inferior lingular bronchial tree",
+    "Lateral segmental bronchial tree",
+    "Left anterior basal segmental bronchial tree",
+    "Left anterior segmental bronchial tree",
+    "Left apical segmental bronchial tree",
+    "Left lateral basal segmental bronchial tree",
+    "Left main bronchus",
+    "Left medial basal segmental bronchial tree",
+    "Left posterior basal segmental bronchial tree",
+    "Left posterior segmental bronchial tree",
+    "Left superior segmental bronchial tree",
+    "Medial segmental bronchial tree",
+    "Right anterior basal segmental bronchial tree",
+    "Right anterior segmental bronchial tree",
+    "Right apical segmental bronchial tree",
+    "Right lateral basal segmental bronchial tree",
+    "Right main bronchus proper",
+    "Right medial basal segmental bronchial tree",
+    "Right posterior basal segmental bronchial tree",
+    "Right posterior segmental bronchial tree",
+    "Right superior segmental bronchial tree",
+    "Superior lingular bronchial tree",
+    "Trachea"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 22142,
+   "nf": 28836,
+   "piezas": [
+    "Ascending part of left trapezius",
+    "Descending part of left trapezius",
+    "Left infraspinatus muscle",
+    "Left levator scapulae",
+    "Left pectoralis minor",
+    "Left psoas major",
+    "Left rhomboid major",
+    "Left rhomboid minor",
+    "Left sternocleidomastoid",
+    "Left supraspinatus",
+    "Left teres major",
+    "Left teres minor",
+    "Transverse part of left trapezius"
+   ]
+  },
+  {
+   "seg": "pie_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 5687,
+   "nf": 9087,
+   "piezas": [
+    "Distal phalanx of right big toe",
+    "Distal phalanx of right fourth toe",
+    "Distal phalanx of right little toe",
+    "Distal phalanx of right second toe",
+    "Distal phalanx of right third toe",
+    "Middle phalanx of right fourth toe",
+    "Middle phalanx of right little toe",
+    "Middle phalanx of right second toe",
+    "Middle phalanx of right third toe",
+    "Navicular bone of right foot",
+    "Proximal phalanx of right big toe",
+    "Proximal phalanx of right fourth toe",
+    "Proximal phalanx of right little toe",
+    "Proximal phalanx of right second toe",
+    "Proximal phalanx of right third toe",
+    "Right calcaneus",
+    "Right cuboid bone",
+    "Right cuneiform cartilage",
+    "Right fifth metatarsal bone",
+    "Right first metatarsal bone",
+    "Right fourth metatarsal bone",
+    "Right intermediate cuneiform bone",
+    "Right lateral cuneiform bone",
+    "Right medial cuneiform bone",
+    "Right second metatarsal bone",
+    "Right talus",
+    "Right third metatarsal bone"
+   ]
+  },
+  {
+   "seg": "cabeza",
+   "tipo": "organo",
+   "clave": "cerebro",
+   "lado": null,
+   "nv": 41581,
+   "nf": 72155,
+   "piezas": [
+    "Anterior part of left superior temporal gyrus",
+    "Anterior part of right superior temporal gyrus",
+    "Cerebellum",
+    "Left angular gyrus",
+    "Left cingulate gyrus",
+    "Left fusiform gyrus",
+    "Left inferior frontal gyrus",
+    "Left inferior temporal gyrus",
+    "Left middle frontal gyrus",
+    "Left middle temporal gyrus",
+    "Left occipital lobe",
+    "Left parahippocampal gyrus",
+    "Left postcentral gyrus",
+    "Left precentral gyrus",
+    "Left superior frontal gyrus",
+    "Left superior parietal lobule",
+    "Left supramarginal gyrus",
+    "Orbital gyrus",
+    "Posterior part of left superior temporal gyrus",
+    "Posterior part of right superior temporal gyrus",
+    "Right angular gyrus",
+    "Right cingulate gyrus",
+    "Right fusiform gyrus",
+    "Right inferior frontal gyrus",
+    "Right inferior temporal gyrus",
+    "Right middle frontal gyrus",
+    "Right middle temporal gyrus",
+    "Right occipital lobe",
+    "Right parahippocampal gyrus",
+    "Right postcentral gyrus",
+    "Right precentral gyrus",
+    "Right superior frontal gyrus",
+    "Right superior parietal lobule",
+    "Right supramarginal gyrus",
+    "White matter of left cerebral hemisphere",
+    "White matter of right cerebral hemisphere"
+   ]
+  },
+  {
+   "seg": "mano_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 3923,
+   "nf": 5950,
+   "piezas": [
+    "Distal phalanx of right index finger",
+    "Distal phalanx of right little finger",
+    "Distal phalanx of right middle finger",
+    "Distal phalanx of right ring finger",
+    "Distal phalanx of right thumb",
+    "Middle phalanx of right index finger",
+    "Middle phalanx of right little finger",
+    "Middle phalanx of right middle finger",
+    "Middle phalanx of right ring finger",
+    "Proximal phalanx of right index finger",
+    "Proximal phalanx of right little finger",
+    "Proximal phalanx of right middle finger",
+    "Proximal phalanx of right ring finger",
+    "Proximal phalanx of right thumb",
+    "Right capitate",
+    "Right fifth metacarpal bone",
+    "Right first metacarpal bone",
+    "Right fourth metacarpal bone",
+    "Right hamate",
+    "Right lunate",
+    "Right pisiform",
+    "Right scaphoid",
+    "Right second metacarpal bone",
+    "Right third metacarpal bone",
+    "Right trapezium",
+    "Right trapezoid"
+   ]
+  },
+  {
+   "seg": "pelvis",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 9520,
+   "nf": 17311,
+   "piezas": [
+    "Fifth lumbar vertebra",
+    "First lumbar vertebra",
+    "Fourth lumbar vertebra",
+    "Left hip bone",
+    "Right hip bone",
+    "Sacrum",
+    "Second lumbar vertebra",
+    "Third lumbar vertebra"
+   ]
+  },
+  {
+   "seg": "cabeza",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 34838,
+   "nf": 57484,
+   "piezas": [
+    "Frontal bone",
+    "Hyoid bone",
+    "Left lacrimal bone",
+    "Left maxilla",
+    "Left nasal bone",
+    "Left palatine bone",
+    "Left parietal bone",
+    "Left temporal bone",
+    "Left zygomatic bone",
+    "Mandible",
+    "Occipital bone",
+    "Right lacrimal bone",
+    "Right maxilla",
+    "Right nasal bone",
+    "Right palatine bone",
+    "Right parietal bone",
+    "Right temporal bone",
+    "Right zygomatic bone",
+    "Sphenoid bone",
+    "Vomer"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 86139,
+   "nf": 161822,
+   "piezas": [
+    "Atlas",
+    "Axis",
+    "Body of sternum",
+    "Eighth thoracic vertebra",
+    "Eleventh thoracic vertebra",
+    "Fifth cervical vertebra",
+    "Fifth thoracic vertebra",
+    "First thoracic vertebra",
+    "Fourth cervical vertebra",
+    "Fourth thoracic vertebra",
+    "Left clavicle",
+    "Left eighth rib",
+    "Left eleventh rib",
+    "Left fifth costal cartilage",
+    "Left fifth rib",
+    "Left first costal cartilage",
+    "Left first rib",
+    "Left fourth costal cartilage",
+    "Left fourth rib",
+    "Left ninth rib",
+    "Left scapula",
+    "Left second costal cartilage",
+    "Left second rib",
+    "Left seventh costal cartilage",
+    "Left seventh rib",
+    "Left sixth costal cartilage",
+    "Left sixth rib",
+    "Left tenth rib",
+    "Left third costal cartilage",
+    "Left third rib",
+    "Left twelfth rib",
+    "Manubrium",
+    "Ninth thoracic vertebra",
+    "Right clavicle",
+    "Right eighth rib",
+    "Right eleventh rib",
+    "Right fifth costal cartilage",
+    "Right fifth rib",
+    "Right first costal cartilage",
+    "Right first rib",
+    "Right fourth costal cartilage",
+    "Right fourth rib",
+    "Right ninth rib",
+    "Right scapula",
+    "Right second costal cartilage",
+    "Right second rib",
+    "Right seventh costal cartilage",
+    "Right seventh rib",
+    "Right sixth costal cartilage",
+    "Right sixth rib",
+    "Right tenth rib",
+    "Right third costal cartilage",
+    "Right third rib",
+    "Right twelfth rib",
+    "Second thoracic vertebra",
+    "Sesamoid bone of left foot",
+    "Sesamoid bone of right foot",
+    "Seventh cervical vertebra",
+    "Seventh thoracic vertebra",
+    "Sixth cervical vertebra",
+    "Sixth thoracic vertebra",
+    "Tenth thoracic vertebra",
+    "Third cervical vertebra",
+    "Third thoracic vertebra",
+    "Twelfth thoracic vertebra",
+    "Xiphoid process"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "intestino",
+   "lado": null,
+   "nv": 4804,
+   "nf": 8348,
+   "piezas": [
+    "Ascending colon",
+    "Descending colon",
+    "Distal part of ileum",
+    "Distal part of jejunum",
+    "Duodenum",
+    "Middle part of ileum",
+    "Middle part of jejunum",
+    "Proximal part of ileum",
+    "Proximal part of jejunum",
+    "Rectum",
+    "Transverse colon",
+    "Transverse mesocolon"
+   ]
+  },
+  {
+   "seg": "mano_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 3789,
+   "nf": 6190,
+   "piezas": [
+    "Distal phalanx of left index finger",
+    "Distal phalanx of left little finger",
+    "Distal phalanx of left middle finger",
+    "Distal phalanx of left ring finger",
+    "Distal phalanx of left thumb",
+    "Left capitate",
+    "Left fifth metacarpal bone",
+    "Left first metacarpal bone",
+    "Left fourth metacarpal bone",
+    "Left hamate",
+    "Left lunate",
+    "Left pisiform",
+    "Left scaphoid",
+    "Left second metacarpal bone",
+    "Left third metacarpal bone",
+    "Left trapezium",
+    "Left trapezoid",
+    "Middle phalanx of left index finger",
+    "Middle phalanx of left little finger",
+    "Middle phalanx of left middle finger",
+    "Middle phalanx of left ring finger",
+    "Proximal phalanx of left index finger",
+    "Proximal phalanx of left little finger",
+    "Proximal phalanx of left middle finger",
+    "Proximal phalanx of left ring finger",
+    "Proximal phalanx of left thumb"
+   ]
+  },
+  {
+   "seg": "pierna_der",
+   "tipo": "musculo",
+   "clave": "triceps_sural",
+   "lado": "der",
+   "nv": 3177,
+   "nf": 5088,
+   "piezas": [
+    "Lateral head of right gastrocnemius",
+    "Medial head of right gastrocnemius",
+    "Right soleus"
+   ]
+  },
+  {
+   "seg": "pierna_der",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 2599,
+   "nf": 2865,
+   "piezas": [
+    "Right fibularis longus",
+    "Right tibialis anterior"
+   ]
+  },
+  {
+   "seg": "antebrazo_der",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 4648,
+   "nf": 5808,
+   "piezas": [
+    "Humeral head of right pronator teres",
+    "Right brachioradialis",
+    "Right extensor digitorum",
+    "Right flexor digitorum superficialis",
+    "Ulnar head of right pronator teres"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "erector_espinal",
+   "lado": "der",
+   "nv": 20296,
+   "nf": 24927,
+   "piezas": [
+    "Right iliocostalis cervicis",
+    "Right iliocostalis lumborum",
+    "Right iliocostalis thoracis",
+    "Right interspinalis thoracis",
+    "Right longissimus thoracis",
+    "Right semispinalis thoracis",
+    "Right spinalis thoracis"
+   ]
+  },
+  {
+   "seg": "pie_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 5543,
+   "nf": 9299,
+   "piezas": [
+    "Distal phalanx of left big toe",
+    "Distal phalanx of left fourth toe",
+    "Distal phalanx of left little toe",
+    "Distal phalanx of left second toe",
+    "Distal phalanx of left third toe",
+    "Left calcaneus",
+    "Left cuboid bone",
+    "Left cuneiform cartilage",
+    "Left fifth metatarsal bone",
+    "Left first metatarsal bone",
+    "Left fourth metatarsal bone",
+    "Left intermediate cuneiform bone",
+    "Left lateral cuneiform bone",
+    "Left medial cuneiform bone",
+    "Left second metatarsal bone",
+    "Left talus",
+    "Left third metatarsal bone",
+    "Middle phalanx of left fourth toe",
+    "Middle phalanx of left little toe",
+    "Middle phalanx of left second toe",
+    "Middle phalanx of left third toe",
+    "Navicular bone of left foot",
+    "Proximal phalanx of left big toe",
+    "Proximal phalanx of left fourth toe",
+    "Proximal phalanx of left little toe",
+    "Proximal phalanx of left second toe",
+    "Proximal phalanx of left third toe"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "musculo",
+   "clave": "biceps",
+   "lado": "der",
+   "nv": 1375,
+   "nf": 1476,
+   "piezas": [
+    "Long head of right biceps brachii",
+    "Short head of right biceps brachii"
+   ]
+  },
+  {
+   "seg": "pierna_izq",
+   "tipo": "musculo",
+   "clave": "triceps_sural",
+   "lado": "izq",
+   "nv": 3143,
+   "nf": 5089,
+   "piezas": [
+    "Lateral head of left gastrocnemius",
+    "Left soleus",
+    "Medial head of left gastrocnemius"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 22384,
+   "nf": 28889,
+   "piezas": [
+    "Ascending part of right trapezius",
+    "Descending part of right trapezius",
+    "Right infraspinatus muscle",
+    "Right levator scapulae",
+    "Right pectoralis minor",
+    "Right psoas major",
+    "Right rhomboid major",
+    "Right rhomboid minor",
+    "Right sternocleidomastoid",
+    "Right supraspinatus",
+    "Right teres major",
+    "Right teres minor",
+    "Transverse part of right trapezius"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "musculo",
+   "clave": "biceps",
+   "lado": "izq",
+   "nv": 1347,
+   "nf": 1475,
+   "piezas": [
+    "Long head of left biceps brachii",
+    "Short head of left biceps brachii"
+   ]
+  },
+  {
+   "seg": "muslo_der",
+   "tipo": "musculo",
+   "clave": "gluteo_isquios",
+   "lado": "der",
+   "nv": 3910,
+   "nf": 6368,
+   "piezas": [
+    "Long head of right biceps femoris",
+    "Right semimembranosus",
+    "Right semitendinosus",
+    "Short head of right biceps femoris"
+   ]
+  },
+  {
+   "seg": "muslo_izq",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 2273,
+   "nf": 2975,
+   "piezas": [
+    "Left gracilis",
+    "Left sartorius"
+   ]
+  },
+  {
+   "seg": "pierna_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 803,
+   "nf": 1547,
+   "piezas": [
+    "Left fibula",
+    "Left tibia"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "erector_espinal",
+   "lado": "izq",
+   "nv": 20374,
+   "nf": 24927,
+   "piezas": [
+    "Left iliocostalis cervicis",
+    "Left iliocostalis lumborum",
+    "Left iliocostalis thoracis",
+    "Left interspinalis thoracis",
+    "Left longissimus thoracis",
+    "Left semispinalis thoracis",
+    "Left spinalis thoracis"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "musculo",
+   "clave": "deltoides_medio",
+   "lado": "izq",
+   "nv": 2814,
+   "nf": 2429,
+   "piezas": [
+    "Acromial part of left deltoid",
+    "Clavicular part of left deltoid",
+    "Spinal part of left deltoid"
+   ]
+  },
+  {
+   "seg": "muslo_izq",
+   "tipo": "musculo",
+   "clave": "gluteo_isquios",
+   "lado": "izq",
+   "nv": 3880,
+   "nf": 6371,
+   "piezas": [
+    "Left semimembranosus",
+    "Left semitendinosus",
+    "Long head of left biceps femoris",
+    "Short head of left biceps femoris"
+   ]
+  },
+  {
+   "seg": "muslo_izq",
+   "tipo": "musculo",
+   "clave": "cuadriceps",
+   "lado": "izq",
+   "nv": 5999,
+   "nf": 9529,
+   "piezas": [
+    "Left rectus femoris",
+    "Left vastus intermedius",
+    "Left vastus lateralis",
+    "Left vastus medialis"
+   ]
+  },
+  {
+   "seg": "muslo_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 959,
+   "nf": 1873,
+   "piezas": [
+    "Right femur",
+    "Right patella"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "pectoral_mayor",
+   "lado": "der",
+   "nv": 3906,
+   "nf": 4721,
+   "piezas": [
+    "Abdominal part of right pectoralis major",
+    "Clavicular part of right pectoralis major",
+    "Sternocostal part of right pectoralis major"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "diafragma",
+   "lado": null,
+   "nv": 14261,
+   "nf": 27408,
+   "piezas": [
+    "Diaphragm"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "musculo",
+   "clave": "triceps",
+   "lado": "der",
+   "nv": 1590,
+   "nf": 2258,
+   "piezas": [
+    "Lateral head of right triceps brachii",
+    "Long head of right triceps brachii",
+    "Medial head of right triceps brachii"
+   ]
+  },
+  {
+   "seg": "antebrazo_izq",
+   "tipo": "musculo",
+   "clave": "extensores_muneca",
+   "lado": "izq",
+   "nv": 3250,
+   "nf": 3040,
+   "piezas": [
+    "Left extensor carpi radialis brevis",
+    "Left extensor carpi radialis longus",
+    "Left extensor carpi ulnaris"
+   ]
+  },
+  {
+   "seg": "pelvis",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 2392,
+   "nf": 2796,
+   "piezas": [
+    "Left gluteus medius",
+    "Left iliacus"
+   ]
+  },
+  {
+   "seg": "antebrazo_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 473,
+   "nf": 799,
+   "piezas": [
+    "Left radius",
+    "Left ulna"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "rinones",
+   "lado": null,
+   "nv": 1066,
+   "nf": 2115,
+   "piezas": [
+    "Left kidney",
+    "Right kidney"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "estomago",
+   "lado": null,
+   "nv": 365,
+   "nf": 723,
+   "piezas": [
+    "Stomach"
+   ]
+  },
+  {
+   "seg": "muslo_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 990,
+   "nf": 1931,
+   "piezas": [
+    "Left femur",
+    "Left patella"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 1291,
+   "nf": 2081,
+   "piezas": [
+    "Right humerus"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "corazon",
+   "lado": null,
+   "nv": 14342,
+   "nf": 25105,
+   "piezas": [
+    "Wall of left atrium",
+    "Wall of right atrium",
+    "Wall of ventricle"
+   ]
+  },
+  {
+   "seg": "antebrazo_der",
+   "tipo": "musculo",
+   "clave": "extensores_muneca",
+   "lado": "der",
+   "nv": 3247,
+   "nf": 3038,
+   "piezas": [
+    "Right extensor carpi radialis brevis",
+    "Right extensor carpi radialis longus",
+    "Right extensor carpi ulnaris"
+   ]
+  },
+  {
+   "seg": "muslo_der",
+   "tipo": "musculo",
+   "clave": "cuadriceps",
+   "lado": "der",
+   "nv": 5977,
+   "nf": 9530,
+   "piezas": [
+    "Right rectus femoris",
+    "Right vastus intermedius",
+    "Right vastus lateralis",
+    "Right vastus medialis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "pectoral_mayor",
+   "lado": "izq",
+   "nv": 3913,
+   "nf": 4720,
+   "piezas": [
+    "Abdominal part of left pectoralis major",
+    "Clavicular part of left pectoralis major",
+    "Sternocostal part of left pectoralis major"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "musculo",
+   "clave": "braquial",
+   "lado": "der",
+   "nv": 599,
+   "nf": 784,
+   "piezas": [
+    "Right brachialis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "higado_parcial",
+   "lado": null,
+   "nv": 1008,
+   "nf": 2007,
+   "piezas": [
+    "Caudate lobe of liver"
+   ]
+  },
+  {
+   "seg": "pelvis",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 2393,
+   "nf": 2795,
+   "piezas": [
+    "Right gluteus medius",
+    "Right iliacus"
+   ]
+  },
+  {
+   "seg": "antebrazo_izq",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 7303,
+   "nf": 9334,
+   "piezas": [
+    "Humeral head of left pronator teres",
+    "Left brachioradialis",
+    "Left extensor digitorum",
+    "Left flexor digitorum superficialis",
+    "Ulnar head of left pronator teres"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "musculo",
+   "clave": "triceps",
+   "lado": "izq",
+   "nv": 1583,
+   "nf": 2260,
+   "piezas": [
+    "Lateral head of left triceps brachii",
+    "Long head of left triceps brachii",
+    "Medial head of left triceps brachii"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "oblicuo_externo",
+   "lado": "der",
+   "nv": 29628,
+   "nf": 50320,
+   "piezas": [
+    "Right external oblique"
+   ]
+  },
+  {
+   "seg": "antebrazo_der",
+   "tipo": "musculo",
+   "clave": "flexor_radial_carpo",
+   "lado": "der",
+   "nv": 403,
+   "nf": 516,
+   "piezas": [
+    "Right flexor carpi radialis"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "musculo",
+   "clave": "deltoides_medio",
+   "lado": "der",
+   "nv": 2763,
+   "nf": 2429,
+   "piezas": [
+    "Acromial part of right deltoid",
+    "Clavicular part of right deltoid",
+    "Spinal part of right deltoid"
+   ]
+  },
+  {
+   "seg": "antebrazo_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 491,
+   "nf": 827,
+   "piezas": [
+    "Right radius",
+    "Right ulna"
+   ]
+  },
+  {
+   "seg": "pierna_izq",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 2587,
+   "nf": 2864,
+   "piezas": [
+    "Left fibularis longus",
+    "Left tibialis anterior"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "serrato_anterior",
+   "lado": "der",
+   "nv": 13311,
+   "nf": 22144,
+   "piezas": [
+    "Right serratus anterior"
+   ]
+  },
+  {
+   "seg": "antebrazo_izq",
+   "tipo": "musculo",
+   "clave": "flexor_radial_carpo",
+   "lado": "izq",
+   "nv": 399,
+   "nf": 515,
+   "piezas": [
+    "Left flexor carpi radialis"
+   ]
+  },
+  {
+   "seg": "brazo_der",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 230,
+   "nf": 199,
+   "piezas": [
+    "Right coracobrachialis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "vejiga",
+   "lado": null,
+   "nv": 127,
+   "nf": 226,
+   "piezas": [
+    "Urinary bladder"
+   ]
+  },
+  {
+   "seg": "pierna_der",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 797,
+   "nf": 1542,
+   "piezas": [
+    "Right fibula",
+    "Right tibia"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "subescapular",
+   "lado": "der",
+   "nv": 1537,
+   "nf": 941,
+   "piezas": [
+    "Right subscapularis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "esofago",
+   "lado": null,
+   "nv": 132,
+   "nf": 230,
+   "piezas": [
+    "Esophagus"
+   ]
+  },
+  {
+   "seg": "pelvis",
+   "tipo": "musculo",
+   "clave": "gluteo_isquios",
+   "lado": "der",
+   "nv": 1014,
+   "nf": 1069,
+   "piezas": [
+    "Right gluteus maximus"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "serrato_anterior",
+   "lado": "izq",
+   "nv": 13315,
+   "nf": 22145,
+   "piezas": [
+    "Left serratus anterior"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "subescapular",
+   "lado": "izq",
+   "nv": 1531,
+   "nf": 941,
+   "piezas": [
+    "Left subscapularis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "bazo",
+   "lado": null,
+   "nv": 274,
+   "nf": 532,
+   "piezas": [
+    "Spleen"
+   ]
+  },
+  {
+   "seg": "pelvis",
+   "tipo": "musculo",
+   "clave": "gluteo_isquios",
+   "lado": "izq",
+   "nv": 990,
+   "nf": 1068,
+   "piezas": [
+    "Left gluteus maximus"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "izq",
+   "nv": 231,
+   "nf": 199,
+   "piezas": [
+    "Left coracobrachialis"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "musculo",
+   "clave": "braquial",
+   "lado": "izq",
+   "nv": 590,
+   "nf": 784,
+   "piezas": [
+    "Left brachialis"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "musculo",
+   "clave": "oblicuo_externo",
+   "lado": "izq",
+   "nv": 29603,
+   "nf": 50321,
+   "piezas": [
+    "Left external oblique"
+   ]
+  },
+  {
+   "seg": "torax",
+   "tipo": "organo",
+   "clave": "pancreas",
+   "lado": null,
+   "nv": 983,
+   "nf": 1956,
+   "piezas": [
+    "Pancreas"
+   ]
+  },
+  {
+   "seg": "brazo_izq",
+   "tipo": "hueso",
+   "clave": "hueso",
+   "lado": null,
+   "nv": 1127,
+   "nf": 2113,
+   "piezas": [
+    "Left humerus"
+   ]
+  },
+  {
+   "seg": "muslo_der",
+   "tipo": "musculo",
+   "clave": "otro",
+   "lado": "der",
+   "nv": 2283,
+   "nf": 2976,
+   "piezas": [
+    "Right gracilis",
+    "Right sartorius"
+   ]
+  }
+ ],
+ "faltan_en_bodyparts3d_4_0": [
+  "pulmones (solo árbol bronquial y tráquea)",
+  "hígado completo (solo lóbulo caudado)",
+  "dorsal ancho",
+  "recto abdominal",
+  "piel"
+ ]
+}

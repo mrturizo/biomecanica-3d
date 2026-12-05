@@ -1,0 +1,11 @@
+info: sintetico.webm · 4.00 s · 320×240 | controles nativos (sin sincronizar): True
+impacto marcado: 2.0 | sincronizado: True
+marcar → t=0: t=+0.0000 video=2.0000 esperado=2.0000 OK
+cuadro atrás: t=-0.0083 video=1.9917 esperado=1.9917 OK
+salto a Backswing: t=-0.2400 video=1.7600 esperado=1.7600 OK
+escala 2 + cuadro adelante: t=-0.2317 video=1.5367 esperado=1.5367 OK
+en play: video corriendo True rate 0.25
+pausa tras play: t=-0.1775 video=1.8240 esperado=1.8225 OK
+panel oculto al apagar la capa: True
+ERRORES: 0 []
+RESULTADO: OK

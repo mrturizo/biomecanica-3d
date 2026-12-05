@@ -1,0 +1,3384 @@
+{
+ "formato": "bio3d-golpe/1",
+ "id": "tenis_drive_diestro",
+ "deporte": "tenis",
+ "nombre": "Drive (derecha) · jugador diestro",
+ "lado": "derecho",
+ "unidades": {
+  "angulos": "grados",
+  "tiempo": "segundos respecto al impacto",
+  "longitudes": "metros"
+ },
+ "convenciones": {
+  "ejes": "Y arriba; +Z hacia la red; la línea de fondo es el eje X; el jugador diestro tiene su derecha hacia −X cuando mira la red.",
+  "yaw": "tronco_yaw y pelvis_yaw = alineación de la línea de hombros / caderas respecto a la línea de fondo, convención de Pedro 2022 (0° = paralela, de frente a la red; negativo = girado hacia atrás).",
+  "valores": "Cada valor es [número, origen, nota?]. origen = id de fila de la tabla de referencia, 'ilustrativo' (sin dato verificado) o 'derivado'."
+ },
+ "tabla_referencia": "datos/referencias/tenis_drive_refs.json",
+ "t_inicio": -0.9,
+ "t_fin": 0.45,
+ "fases": [
+  {
+   "id": "preparacion",
+   "nombre": "Preparación",
+   "t0": -0.9,
+   "t1": -0.6,
+   "color": "#4fc3f7",
+   "kf": "inicio",
+   "col_musculos": 0,
+   "explicacion": "Estás en posición de espera, con las rodillas flexionadas y el peso en la parte delantera de los pies. Apenas lees que la bola viene a tu derecha, giras hombros y caderas juntos (el 'giro de unidad') y llevas la raqueta atrás con ayuda de la mano izquierda.",
+   "organos": [
+    "Ojos y corteza visual: leen la dirección, la velocidad y el efecto de la bola.",
+    "Sistema vestibular (oído interno) y cerebelo: mantienen el equilibrio mientras giras.",
+    "Corteza motora y ganglios basales: eligen y preparan el patrón del golpe."
+   ]
+  },
+  {
+   "id": "backswing",
+   "nombre": "Backswing",
+   "t0": -0.6,
+   "t1": -0.235,
+   "color": "#81c784",
+   "kf": "fin_backswing",
+   "col_musculos": 0,
+   "explicacion": "Terminas de girar: los hombros quedan casi perpendiculares a la línea de fondo y más girados que las caderas. Esa diferencia (separación hombros–pelvis) 'carga' el tronco como un resorte. La pierna derecha se flexiona y recibe el peso; el codo queda flexionado y el hombro en rotación externa.",
+   "organos": [
+    "Husos musculares de oblicuos, pectoral y hombro: detectan el estiramiento y preparan el ciclo estiramiento-acortamiento.",
+    "Articulaciones de cadera y rodilla derechas: reciben la carga del apoyo.",
+    "Cerebelo: ajusta el momento exacto de empezar el swing según la bola."
+   ]
+  },
+  {
+   "id": "swing",
+   "nombre": "Swing (aceleración)",
+   "t0": -0.235,
+   "t1": -0.02,
+   "color": "#ffb74d",
+   "kf": "swing_medio",
+   "col_musculos": 1,
+   "explicacion": "Empujas el suelo con la pierna derecha y la energía sube en cadena: primero la cadera, luego el tronco, el hombro, el codo, la muñeca y por último la raqueta, cada una un poco después de la anterior. La muñeca queda atrás (extendida) y la raqueta 'se retrasa' antes de soltarse hacia la bola.",
+   "organos": [
+    "Corazón y pulmones: sostienen esfuerzos explosivos repetidos durante el punto.",
+    "Médula espinal y nervios periféricos: encadenan la activación de las piernas hasta el antebrazo en milisegundos.",
+    "Tendones del hombro y del codo: almacenan y devuelven energía elástica."
+   ]
+  },
+  {
+   "id": "impacto",
+   "nombre": "Impacto",
+   "t0": -0.02,
+   "t1": 0.03,
+   "color": "#e57373",
+   "kf": "impacto",
+   "col_musculos": 1,
+   "explicacion": "La raqueta golpea la bola delante del cuerpo, con los hombros casi paralelos a la red y el codo algo flexionado. La pendiente con la que llega la raqueta (de abajo hacia arriba en el topspin, de arriba hacia abajo en el slice) y la inclinación de la cara definen el efecto.",
+   "organos": [
+    "Músculos extensores de la muñeca y su tendón en el codo (epicóndilo lateral): absorben la vibración del choque.",
+    "Ojos: la cabeza se queda quieta mirando el punto de impacto.",
+    "Receptores de la mano: sienten el golpe y ajustan el agarre."
+   ]
+  },
+  {
+   "id": "terminacion",
+   "nombre": "Terminación",
+   "t0": 0.03,
+   "t1": 0.45,
+   "color": "#ba68c8",
+   "kf": "fin_terminacion",
+   "col_musculos": 2,
+   "explicacion": "La raqueta sigue su camino y rodea el cuerpo hasta el hombro contrario. Aquí los músculos frenan el brazo con suavidad: el húmero termina elevado ≈90° respecto al tronco y el codo flexionado ≈90° (heurística «3 × 90°» que cita Reid 2013; es elevación del húmero, no flexión de hombro). Una buena terminación protege el hombro y el codo.",
+   "organos": [
+    "Manguito rotador y músculos de la espalda: frenan el brazo (trabajo excéntrico).",
+    "Sistema vestibular: recupera el equilibrio para volver a la posición de espera.",
+    "Corazón: la frecuencia sube en los puntos largos; la recuperación entre puntos depende de tu forma física."
+   ]
+  }
+ ],
+ "keyframes": [
+  {
+   "id": "inicio",
+   "nombre": "Posición de espera",
+   "t": -0.9,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "pelvis_yaw": [
+     -10,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     -10,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     12,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     30,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     12,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     0,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     35,
+     "ilustrativo",
+     "rodilla en preparación: ilustrativo (20–46°)"
+    ],
+    "hombro_der_flex": [
+     35,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     15,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     35,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     85,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     20,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     10,
+     "ilustrativo"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     40,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     10,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     85,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "giro_unidad",
+   "nombre": "Giro de unidad (unit turn)",
+   "t": -0.6,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "pelvis_yaw": [
+     -55,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     -75,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     15,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     40,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     18,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     5,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     45,
+     "ilustrativo",
+     "rodilla en preparación: ilustrativo (20–46°)"
+    ],
+    "hombro_der_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     35,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     -20,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     75,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     55,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     10,
+     "ilustrativo"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     75,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     15,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     30,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "fin_backswing",
+   "nombre": "Fin del backswing",
+   "t": -0.24,
+   "nota_tiempo": "t = −0,24 s: la alineación máxima de caderas y hombros ocurre ≈0,24 y ≈0,23 s antes del impacto (Landlinger 2010a, élite).",
+   "refs_tiempo": [
+    "cadera_alineacion_max_elite",
+    "hombros_alineacion_max_elite"
+   ],
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     -92.2,
+     "hombros_alineacion_fin_backswing_imu"
+    ],
+    "pelvis_yaw": [
+     -70.1,
+     "derivado",
+     "hombros (−92,2) + separación (22,1), Pedro 2022, misma convención"
+    ],
+    "tronco_flex": [
+     0,
+     "ilustrativo",
+     "v0.7: grado de libertad ilustrativo que elige el optimizador (6.ª revisión). El «≈10° atrás» de Elliott 1989b es la inclinación en el plano sagital de la PISTA (fila tronco_inclinacion_e89), no la flexión propia del tronco: se compara con el ángulo geométrico «inclinación sagital de pista»"
+    ],
+    "tronco_incl": [
+     8,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     56,
+     "ilustrativo",
+     "valor inicial; el optimizador Σz² lo elige (ángulo tronco–muslo de Elliott 1989b Gm en ANS)"
+    ],
+    "cadera_der_abd": [
+     25.0,
+     "cadera_der_abduccion_max_ans"
+    ],
+    "cadera_der_rot": [
+     1.0,
+     "cadera_der_rot_externa_max_ans"
+    ],
+    "rodilla_der_flex": [
+     54.5,
+     "rodilla_tras_bs_flexion_e89",
+     "valor inicial: Elliott 1989b grupo Gm (54,5 ± 8,6); el optimizador Σz² lo mueve dentro de ±1 DE"
+    ],
+    "hombro_der_flex": [
+     12.9,
+     "hombro_flexion_fin_backswing"
+    ],
+    "hombro_der_abd": [
+     45.1,
+     "hombro_abduccion_fin_backswing",
+     "signo invertido para el modelo (en la tabla la abducción es negativa)"
+    ],
+    "hombro_der_rot": [
+     -54.5,
+     "hombro_rotacion_fin_backswing"
+    ],
+    "codo_der_flex": [
+     59.7,
+     "codo_flexion_fin_backswing"
+    ],
+    "antebrazo_pron": [
+     72.8,
+     "codo_pronacion_fin_backswing"
+    ],
+    "muneca_der_ext": [
+     18.4,
+     "muneca_flexext_fin_backswing",
+     "signo invertido para el modelo (en la tabla la extensión es negativa)"
+    ],
+    "muneca_der_desv": [
+     4.8,
+     "muneca_abduccion_fin_backswing"
+    ],
+    "hombro_izq_flex": [
+     85,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     10,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "swing_medio",
+   "nombre": "Aceleración (swing hacia delante)",
+   "t": -0.1,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     -50,
+     "ilustrativo"
+    ],
+    "pelvis_yaw": [
+     -5,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     -4,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     10,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     42,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     14,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     8,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     52,
+     "ilustrativo"
+    ],
+    "hombro_der_flex": [
+     5,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     30,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     -50,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     75,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     20,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     30,
+     "ilustrativo",
+     "la extensión de muñeca es máxima ≈0,055 s antes del impacto (Landlinger 2010a); la magnitud aquí es ilustrativa"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     60,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     25,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     60,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "pre_impacto",
+   "nombre": "Justo antes del impacto",
+   "t": -0.035,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     0,
+     "ilustrativo"
+    ],
+    "pelvis_yaw": [
+     8,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     3,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     16,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     32,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     7,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     10,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     48,
+     "ilustrativo"
+    ],
+    "hombro_der_flex": [
+     42,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     50,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     -90,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     68,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     35,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     36,
+     "ilustrativo"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     40,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     30,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     80,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   },
+   "nota": "La altura del brazo en este cuadro se ajusta sola para que la raqueta llegue al impacto con la pendiente publicada para cada efecto."
+  },
+  {
+   "id": "impacto",
+   "nombre": "Impacto",
+   "t": 0.0,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     19.3,
+     "hombros_alineacion_impacto_imu"
+    ],
+    "pelvis_yaw": [
+     2.8,
+     "derivado",
+     "hombros (19,3) + separación (−16,5) con la misma convención del fin del backswing → pelvis ≈2,8°. (Pedro 2022, doi:10.3390/s22031283; dirección confirmada por Pedro 2026, doi:10.3390/s26072244). Revisado por Biomecánica el 30-11-2026"
+    ],
+    "tronco_flex": [
+     5,
+     "ilustrativo",
+     "4–6° hacia delante (Elliott 1989b, tronco_inclinacion_e89); el signo no es claro → ámbar"
+    ],
+    "tronco_incl": [
+     18,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     28,
+     "ilustrativo",
+     "valor inicial; el optimizador Σz² lo elige (ángulo tronco–muslo de Elliott 1989b Gm en ANS)"
+    ],
+    "cadera_der_abd": [
+     4.5,
+     "pedro2026_cadera_der_curvas",
+     "punto medio de ≈0–9° (Pedro 2026, lectura de figura, confianza baja-media)"
+    ],
+    "cadera_der_rot": [
+     12,
+     "pedro2026_cadera_der_curvas",
+     "≈12° de rotación externa (Pedro 2026, lectura de figura, confianza baja-media)"
+    ],
+    "rodilla_der_flex": [
+     45.4,
+     "rodilla_tras_imp_flexion_e89",
+     "valor inicial: Elliott 1989b grupo Gm (45,4 ± 10,3); el optimizador Σz² lo mueve dentro de ±1 DE"
+    ],
+    "hombro_der_flex": [
+     54.7,
+     "hombro_flexion_impacto"
+    ],
+    "hombro_der_abd": [
+     47.9,
+     "hombro_abduccion_impacto",
+     "signo invertido para el modelo (en la tabla la abducción es negativa)"
+    ],
+    "hombro_der_rot": [
+     -84.9,
+     "hombro_rotacion_impacto"
+    ],
+    "codo_der_flex": [
+     66.3,
+     "codo_flexion_impacto"
+    ],
+    "antebrazo_pron": [
+     28.3,
+     "codo_pronacion_impacto"
+    ],
+    "muneca_der_ext": [
+     30.4,
+     "muneca_flexext_impacto",
+     "signo invertido para el modelo (en la tabla la extensión es negativa)"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo",
+     "sin dato verificado al impacto (Pedro 2022 solo da el fin del backswing)"
+    ],
+    "hombro_izq_flex": [
+     30,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     35,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     90,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo",
+     "casi perpendicular a la pista (Reid 2013, cualitativo)"
+    ]
+   }
+  },
+  {
+   "id": "terminacion_media",
+   "nombre": "Terminación (desaceleración)",
+   "t": 0.18,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     60,
+     "ilustrativo"
+    ],
+    "pelvis_yaw": [
+     55,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     12,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     25,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     8,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     12,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     36,
+     "ilustrativo",
+     "rodilla en terminación: ilustrativo (20–46°)"
+    ],
+    "hombro_der_flex": [
+     95,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     35,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     -20,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     80,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     60,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     10,
+     "ilustrativo"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     20,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     30,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     100,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "fin_terminacion",
+   "nombre": "Fin de la terminación",
+   "t": 0.45,
+   "pose": {
+    "talon_der": [
+     0,
+     "ilustrativo",
+     "talón apoyado"
+    ],
+    "tronco_yaw": [
+     80,
+     "ilustrativo",
+     "sin dato verificado del tronco en la terminación"
+    ],
+    "pelvis_yaw": [
+     65,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     10,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     -4,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     8,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     20,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     15,
+     "ilustrativo"
+    ],
+    "rodilla_der_flex": [
+     30,
+     "ilustrativo",
+     "rodilla en terminación: ilustrativo (20–46°)"
+    ],
+    "hombro_der_flex": [
+     80,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     45,
+     "ilustrativo",
+     "se ajusta solo para que la elevación del húmero sea ≈90° (Reid 2013, 3×90)"
+    ],
+    "hombro_der_rot": [
+     10,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     90,
+     "terminacion_3x90",
+     "≈90° (Reid 2013, regla de los 3×90)"
+    ],
+    "antebrazo_pron": [
+     70,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     0,
+     "ilustrativo",
+     "muñeca: 'variable' según Reid 2013"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "hombro_izq_abd": [
+     20,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     110,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "efecto": [
+   {
+    "id": "topspin",
+    "nombre": "Topspin",
+    "por_defecto": true,
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": 40.0,
+      "ref": "raqueta_trayectoria_impacto_topspin",
+      "insignia": "≈40° en Reid 2013, sin DE; empuñadura y codo no informados"
+     }
+    ],
+    "poses": {
+     "impacto": {
+      "raqueta_cara": [
+       7.4,
+       "raqueta_cara_impacto_topspin",
+       "cara cerrada (Elliott & Marsh 1989, golpe de aproximación)"
+      ]
+     }
+    },
+    "bola": {
+     "salida_grados": [
+      12,
+      "ilustrativo"
+     ],
+     "efecto": "liftado",
+     "rpm": [
+      2500,
+      "ilustrativo"
+     ]
+    },
+    "punto_impacto": {
+     "ref": "punto_impacto_delante_pie",
+     "m": 0.26,
+     "min": -0.32,
+     "max": 0.26,
+     "ref2": {
+      "fuente": "caprioli2024",
+      "m": -0.0942,
+      "de": 0.23,
+      "texto": "−0,09 ± 0,23 m respecto a la punta del pie izquierdo en drives parados de aficionados (Caprioli 2024)"
+     },
+     "texto": "ventana −0,32 a +0,26 m: de −0,09 − 0,23 (Caprioli 2024, drive parado de aficionados) a 0,26 m (Elliott y Marsh 1989, approach al paralelo en carrera)"
+    }
+   },
+   {
+    "id": "plano",
+    "nombre": "Plano",
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": 20.0,
+      "ref": "raqueta_trayectoria_impacto_plano",
+      "insignia": "≈20° en Reid 2013, sin DE; empuñadura y codo no informados"
+     }
+    ],
+    "poses": {
+     "impacto": {
+      "raqueta_cara": [
+       0,
+       "ilustrativo",
+       "casi perpendicular a la pista (Reid 2013, cualitativo)"
+      ]
+     }
+    },
+    "bola": {
+     "salida_grados": [
+      6,
+      "ilustrativo"
+     ],
+     "efecto": "poco efecto",
+     "rpm": [
+      1000,
+      "ilustrativo"
+     ]
+    }
+   },
+   {
+    "id": "globo",
+    "nombre": "Globo con topspin",
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": 70.0,
+      "ref": "raqueta_trayectoria_impacto_globo_con_topspin",
+      "insignia": "≈70° en Takahashi 1996 vía Reid 2013, sin DE; empuñadura y codo no informados"
+     }
+    ],
+    "poses": {
+     "impacto": {
+      "raqueta_cara": [
+       -10,
+       "ilustrativo",
+       "cara algo abierta: ilustrativo"
+      ]
+     },
+     "terminacion_media": {
+      "hombro_der_flex": [
+       120,
+       "ilustrativo"
+      ]
+     }
+    },
+    "bola": {
+     "salida_grados": [
+      35,
+      "ilustrativo"
+     ],
+     "efecto": "liftado",
+     "rpm": [
+      2500,
+      "ilustrativo"
+     ]
+    }
+   },
+   {
+    "id": "slice",
+    "nombre": "Slice (cortado)",
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": -19.5,
+      "ref": "raqueta_trayectoria_slice_approach",
+      "insignia": "−19,5° en Elliott y Marsh 1989 (approach), sin DE"
+     }
+    ],
+    "poses": {
+     "impacto": {
+      "raqueta_cara": [
+       6.3,
+       "raqueta_cara_impacto_slice",
+       "cara abierta 6,3° (Elliott & Marsh 1989); en el modelo abierta = negativo"
+      ]
+     },
+     "fin_backswing": {
+      "hombro_der_abd": [
+       70,
+       "ilustrativo",
+       "en el slice la raqueta se prepara alta: ilustrativo"
+      ],
+      "codo_der_flex": [
+       95,
+       "ilustrativo"
+      ],
+      "muneca_der_ext": [
+       5,
+       "ilustrativo"
+      ]
+     },
+     "swing_medio": {
+      "hombro_der_abd": [
+       70,
+       "ilustrativo"
+      ],
+      "hombro_der_rot": [
+       -60,
+       "ilustrativo"
+      ],
+      "muneca_der_ext": [
+       10,
+       "ilustrativo"
+      ]
+     },
+     "terminacion_media": {
+      "hombro_der_flex": [
+       70,
+       "ilustrativo"
+      ],
+      "hombro_der_abd": [
+       45,
+       "ilustrativo"
+      ]
+     },
+     "fin_terminacion": {
+      "hombro_der_flex": [
+       60,
+       "ilustrativo",
+       "terminación del slice: sin dato verificado"
+      ],
+      "codo_der_flex": [
+       40,
+       "ilustrativo"
+      ]
+     }
+    },
+    "bola": {
+     "salida_grados": [
+      4,
+      "ilustrativo"
+     ],
+     "efecto": "cortado",
+     "rpm": [
+      1500,
+      "ilustrativo"
+     ]
+    },
+    "aviso": "Sin EMG propio del slice: los niveles musculares son los del drive.",
+    "punto_impacto": {
+     "ref": "punto_impacto_delante_pie",
+     "m": 0.05,
+     "min": -0.32,
+     "max": 0.26,
+     "nota": "0,05 m delante del pie adelantado en el slice de aproximación (Elliott & Marsh 1989)",
+     "texto": "ventana −0,32 a +0,26 m (la del drive; sin dato propio del slice parado)"
+    }
+   }
+  ],
+  "estancia": [
+   {
+    "id": "neutra_ataque",
+    "nombre": "De ataque · estancia neutra (ANS)",
+    "por_defecto": true,
+    "pies": {
+     "der": [
+      [
+       -0.25,
+       0,
+       -0.5
+      ],
+      "ilustrativo"
+     ],
+     "izq": [
+      [
+       -0.1,
+       0,
+       0.12
+      ],
+      "ilustrativo",
+      "pie izquierdo DELANTE del derecho (pies alineados en perpendicular a la red, como define la neutra Caprioli 2025); desfase lateral 15 cm, dentro de 0–15 cm ilustrativo (3.ª revisión de Biomecánica)"
+     ]
+    },
+    "poses": {
+     "fin_backswing": {
+      "cadera_der_abd": [
+       25.0,
+       "cadera_der_abduccion_max_ans"
+      ],
+      "cadera_der_rot": [
+       1.0,
+       "cadera_der_rot_externa_max_ans"
+      ]
+     }
+    },
+    "conjunto_activo": {
+     "nombre": "Pedro 2022 (tren superior) + Elliott 1989b grupo Gm (piernas y cadera)",
+     "estudio_piernas": "elliott1989b",
+     "grupo": "Gm",
+     "objetivos": [
+      {
+       "id": "rodD_bs",
+       "nombre": "Rodilla derecha · fin del backswing",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "media": 54.5,
+       "de": 8.6,
+       "fila": "rodilla_tras_bs_flexion_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "rodD_imp",
+       "nombre": "Rodilla derecha · impacto",
+       "kf": "impacto",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "media": 45.4,
+       "de": 10.3,
+       "fila": "rodilla_tras_imp_flexion_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "cad_bs",
+       "nombre": "Cadera derecha tronco–muslo · fin del backswing",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "flex_cadera_der",
+       "dof": "cadera_der_flex",
+       "media": 55.7,
+       "de": 10.9,
+       "fila": "cadera_der_tronco_muslo_bs_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "cad_imp",
+       "nombre": "Cadera derecha tronco–muslo · impacto",
+       "kf": "impacto",
+       "tipo": "geom",
+       "geom": "flex_cadera_der",
+       "dof": "cadera_der_flex",
+       "media": 25.9,
+       "de": 10.3,
+       "fila": "cadera_der_tronco_muslo_imp_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "rodI_bs",
+       "nombre": "Rodilla izquierda · fin del backswing (IK)",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "flex_rodilla_izq",
+       "media": 41.9,
+       "de": 15.5,
+       "fila": "rodilla_del_bs_flexion_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "rodI_imp",
+       "nombre": "Rodilla izquierda · impacto (IK)",
+       "kf": "impacto",
+       "tipo": "geom",
+       "geom": "flex_rodilla_izq",
+       "media": 28.2,
+       "de": 9.2,
+       "fila": "rodilla_del_imp_flexion_e89",
+       "poblacion": "elliott1989b_gm"
+      },
+      {
+       "id": "trs_bs",
+       "nombre": "Inclinación del tronco en el plano sagital de la pista · fin del backswing",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "incl_sagital_pista",
+       "media": -9.7,
+       "de": 5.7,
+       "fila": "tronco_inclinacion_e89",
+       "poblacion": "elliott1989b_gm",
+       "nota": "Elliott 1989b Gm: -9.7 ± 5.7° (2D en el plano sagital de la PISTA: vector caderas→hombros proyectado en el plano vertical de la dirección del golpe)"
+      }
+     ],
+     "comparacion_efecto": [
+      "slice"
+     ],
+     "texto_comparacion": "Elliott 1989b es drive con topspin parado: en el slice sus filas guían la pose pero se muestran como insignia violeta (otro protocolo)."
+    },
+    "martin_apoyo": [
+     {
+      "id": "m20_flexion_max",
+      "nombre": "Flexión de cadera · máx. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_max_ans",
+      "tipo": "max",
+      "clave": "cadera_der_flex",
+      "media": 53.0,
+      "de": 9.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_flexion_min",
+      "nombre": "Flexión de cadera · mín. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_min_ans",
+      "tipo": "min",
+      "clave": "cadera_der_flex",
+      "media": 10.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_flexoext",
+      "nombre": "Flexo-extensión de cadera · rango (ANS, ventana de apoyo)",
+      "fila": "cadera_der_rango_flexoext_ans",
+      "tipo": "rango",
+      "clave": "cadera_der_flex",
+      "media": 43.0,
+      "de": 7.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_max",
+      "nombre": "Abducción de cadera · máx. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_max_ans",
+      "tipo": "max",
+      "clave": "cadera_der_abd",
+      "media": 25.0,
+      "de": 5.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_min",
+      "nombre": "Abducción de cadera · mín. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_min_ans",
+      "tipo": "min",
+      "clave": "cadera_der_abd",
+      "media": -7.0,
+      "de": 7.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_abd",
+      "nombre": "Ad-abducción de cadera · rango (ANS, ventana de apoyo)",
+      "fila": "cadera_der_rango_abd_ans",
+      "tipo": "rango",
+      "clave": "cadera_der_abd",
+      "media": 32.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_max",
+      "nombre": "Rotación externa de cadera · máx. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_max_ans",
+      "tipo": "max",
+      "clave": "cadera_der_rot",
+      "media": 1.0,
+      "de": 22.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_min",
+      "nombre": "Rotación externa de cadera · mín. (ANS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_min_ans",
+      "tipo": "min",
+      "clave": "cadera_der_rot",
+      "media": -19.0,
+      "de": 19.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_rot",
+      "nombre": "Rotación de cadera · rango (ANS, ventana de apoyo)",
+      "fila": "cadera_der_rango_rot_ans",
+      "tipo": "rango",
+      "clave": "cadera_der_rot",
+      "media": 20.0,
+      "de": 7.0,
+      "poblacion": "martin2020"
+     }
+    ],
+    "apertura_pie": [
+     30,
+     "ilustrativo",
+     "dirección ILUSTRATIVA del pie derecho: grados respecto a la dirección de la FK en el fin del backswing (+ = punta girada hacia la red, MENOS rotación externa de cadera). Elegida con herramientas/elegir_apertura_pie.mjs (barrido −10…60° cada 5°; resultado en docs/apertura_pie_v07.txt): mínimo Σz² de las 9 filas de Martin 2020 de esta estancia en la ventana de apoyo, variante por defecto (Σz² 7,1; en ANS las filas de Martin son solo comparación)"
+    ],
+    "frs": {
+     "vertical": 25.4,
+     "lateral": 12.0,
+     "anterior": 7.1
+    },
+    "ancho": {
+     "sin_dato": true,
+     "texto": "estancia neutra: sin dato verificado (se muestra solo el valor del modelo)"
+    },
+    "lateral": {
+     "ref": "impacto_distancia_lateral_banda_rendimiento",
+     "min": 79.3,
+     "max": 120.3,
+     "escala": 1.0289,
+     "poblacion": "caprioli2025",
+     "texto": "banda de los golpes de mejor rendimiento en estancia NEUTRA, aficionados (79,3–120,3 cm × 1,78/1,73)"
+    },
+    "altura": {
+     "objetivo_min": 6,
+     "poblacion": "reid2013",
+     "comparacion_max": 51,
+     "poblacion_max": "winter_martin",
+     "texto": "≥ +6 cm (Semi-Western/Western, Elliott 1989 vía Reid 2013, sin DE): objetivo",
+     "texto_max": "≈ +51 cm = hombro − trocánter (Winter 2009) en el protocolo de ataque de Martin 2020: aproximación de Biomecánica, no un máximo de Western → solo insignia",
+     "refs": [
+      "altura_impacto_eastern",
+      "impacto_altura_protocolo_martin2020",
+      "alturas_antropometricas_winter"
+     ]
+    }
+   },
+   {
+    "id": "abierta_ataque",
+    "nombre": "Abierto de ataque (AOS)",
+    "pies": {
+     "der": [
+      [
+       -0.38,
+       0,
+       -0.3
+      ],
+      "ilustrativo"
+     ],
+     "izq": [
+      [
+       0.362,
+       0,
+       -0.3
+      ],
+      "ilustrativo",
+      "pies paralelos a la línea de fondo, separados 74,2 cm (objetivo blando, Choi y Kim 2005)"
+     ]
+    },
+    "poses": {
+     "fin_backswing": {
+      "cadera_der_flex": [
+       58.0,
+       "cadera_der_flexion_max_aos",
+       "valor inicial: flexión máxima de cadera en el apoyo AOS (Martin 2020); el optimizador Σz² la mueve dentro de ±1 DE"
+      ],
+      "cadera_der_abd": [
+       18.0,
+       "cadera_der_abduccion_max_aos"
+      ],
+      "cadera_der_rot": [
+       10.0,
+       "cadera_der_rot_externa_max_aos"
+      ],
+      "rodilla_der_flex": [
+       70.0,
+       "rodilla_flexion_max",
+       "valor inicial: máximo AOS de Martin 2021 (70 ± 6)"
+      ]
+     },
+     "impacto": {
+      "rodilla_der_flex": [
+       45,
+       "ilustrativo",
+       "sin dato al impacto (Martin 2021 solo da mínimo y máximo del apoyo): valor inicial ilustrativo"
+      ]
+     }
+    },
+    "conjunto_activo": {
+     "nombre": "Pedro 2022 (tren superior) + Martin 2020/2021 estancia AOS",
+     "estudio_piernas": "martin2021",
+     "grupo": "AOS",
+     "aviso": "Martin 2020/2021 usan carrera previa y bola de espuma fija: no se comparan con Elliott 1989b (drive parado).",
+     "objetivos": [
+      {
+       "id": "rodD_max",
+       "nombre": "Rodilla derecha · máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "media": 70.0,
+       "de": 6.0,
+       "tope": 76.0,
+       "max_animacion": true,
+       "fila": "rodilla_flexion_max",
+       "poblacion": "martin2021",
+       "nota": "Martin 2021, tabla 2: máximo del apoyo AOS 70 ± 6°; se optimiza en el fin del backswing y se compara con el máximo de la ventana de apoyo (inicio → impacto); nunca por encima de media + 1 DE = 76°"
+      },
+      {
+       "id": "cad_max",
+       "nombre": "Cadera derecha · flexión máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "efectivo",
+       "clave": "cadera_der_flex",
+       "dof": "cadera_der_flex",
+       "media": 58.0,
+       "de": 9.0,
+       "tope": 67.0,
+       "max_animacion": true,
+       "fila": "cadera_der_flexion_max_aos",
+       "poblacion": "martin2020",
+       "nota": "Martin 2020: flexión máxima de cadera AOS 58 ± 9°; nunca por encima de 67°"
+      },
+      {
+       "id": "cad_abd",
+       "nombre": "Cadera derecha · abducción máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "efectivo",
+       "clave": "cadera_der_abd",
+       "dof": "cadera_der_abd",
+       "media": 18.0,
+       "de": 7.0,
+       "tope": 25.0,
+       "tope_blando": true,
+       "max_animacion": true,
+       "fila": "cadera_der_abduccion_max_aos",
+       "poblacion": "martin2020",
+       "nota": "Martin 2020: abducción máxima de cadera AOS 18 ± 7°; por encima de 25° el optimizador lo penaliza (blando: no es tope duro)"
+      },
+      {
+       "id": "rodD_imp",
+       "nombre": "Rodilla derecha · impacto (entre mínimo y máximo del apoyo)",
+       "kf": "impacto",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "rango": [
+        27.0,
+        70.0
+       ],
+       "limite": [
+        27.0,
+        76.0
+       ],
+       "sin_de": true,
+       "fila": "rodilla_der_flexion_min_martin2021",
+       "poblacion": "martin2021",
+       "nota": "Martin 2021 no da valor al impacto: verde dentro del rango publicado entre el mínimo (27 ± 7) y el máximo (70 ± 6) del apoyo, ámbar fuera; nunca por encima de 76°"
+      },
+      {
+       "id": "cad_imp",
+       "nombre": "Cadera derecha · impacto (pelvis–muslo)",
+       "kf": "impacto",
+       "tipo": "efectivo",
+       "clave": "cadera_der_flex",
+       "dof": "cadera_der_flex",
+       "sin_de": true,
+       "poblacion": null,
+       "nota": "sin dato verificado al impacto en las abiertas: resultado de la IK con la pelvis optimizada"
+      }
+     ]
+    },
+    "martin_apoyo": [
+     {
+      "id": "m20_flexion_max",
+      "nombre": "Flexión de cadera · máx. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_max_aos",
+      "tipo": "max",
+      "clave": "cadera_der_flex",
+      "media": 58.0,
+      "de": 9.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_flexion_min",
+      "nombre": "Flexión de cadera · mín. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_min_aos",
+      "tipo": "min",
+      "clave": "cadera_der_flex",
+      "media": 11.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_flexoext",
+      "nombre": "Flexo-extensión de cadera · rango (AOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_flexoext_aos",
+      "tipo": "rango",
+      "clave": "cadera_der_flex",
+      "media": 47.0,
+      "de": 12.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_max",
+      "nombre": "Abducción de cadera · máx. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_max_aos",
+      "tipo": "max",
+      "clave": "cadera_der_abd",
+      "media": 18.0,
+      "de": 7.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_min",
+      "nombre": "Abducción de cadera · mín. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_min_aos",
+      "tipo": "min",
+      "clave": "cadera_der_abd",
+      "media": 6.0,
+      "de": 5.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_abd",
+      "nombre": "Ad-abducción de cadera · rango (AOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_abd_aos",
+      "tipo": "rango",
+      "clave": "cadera_der_abd",
+      "media": 12.0,
+      "de": 4.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_max",
+      "nombre": "Rotación externa de cadera · máx. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_max_aos",
+      "tipo": "max",
+      "clave": "cadera_der_rot",
+      "media": 10.0,
+      "de": 20.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_min",
+      "nombre": "Rotación externa de cadera · mín. (AOS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_min_aos",
+      "tipo": "min",
+      "clave": "cadera_der_rot",
+      "media": -19.0,
+      "de": 15.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_rot",
+      "nombre": "Rotación de cadera · rango (AOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_rot_aos",
+      "tipo": "rango",
+      "clave": "cadera_der_rot",
+      "media": 29.0,
+      "de": 13.0,
+      "poblacion": "martin2020"
+     }
+    ],
+    "apertura_pie": [
+     25,
+     "ilustrativo",
+     "dirección ILUSTRATIVA del pie derecho: grados respecto a la dirección de la FK en el fin del backswing (+ = punta girada hacia la red, MENOS rotación externa de cadera). Elegida con herramientas/elegir_apertura_pie.mjs (barrido −10…60° cada 5°; resultado en docs/apertura_pie_v07.txt): mínimo Σz² de las 9 filas de Martin 2020 de esta estancia en la ventana de apoyo, variante por defecto (Σz² 10,6)"
+    ],
+    "frs": {
+     "vertical": 28.4,
+     "lateral": 15.8,
+     "anterior": 7.0
+    },
+    "ancho": {
+     "cm": 74.2,
+     "de": 11.2,
+     "ref": "ancho_estancia_abierta",
+     "poblacion": "choi2005",
+     "texto": "estancia abierta 74,2 ± 11,2 cm (Choi y Kim 2005, solo resumen: sin n ni punto de medida)"
+    },
+    "lateral": {
+     "ref": "impacto_distancia_lateral",
+     "cm": 128.7,
+     "de": 18.8,
+     "observado": [
+      78.8,
+      160.6
+     ],
+     "poblacion": "caprioli2025",
+     "texto": "estancia abierta 128,7 ± 18,8 cm, rango observado 78,8–160,6 cm, aficionados (Caprioli 2025)"
+    },
+    "altura": {
+     "objetivo_min": 6,
+     "poblacion": "reid2013",
+     "comparacion_max": 51,
+     "poblacion_max": "winter_martin",
+     "texto": "≥ +6 cm (Semi-Western/Western, Elliott 1989 vía Reid 2013, sin DE): objetivo",
+     "texto_max": "≈ +51 cm = hombro − trocánter (Winter 2009) en el protocolo de ataque de Martin 2020: aproximación de Biomecánica, no un máximo de Western → solo insignia",
+     "refs": [
+      "altura_impacto_eastern",
+      "impacto_altura_protocolo_martin2020",
+      "alturas_antropometricas_winter"
+     ]
+    }
+   },
+   {
+    "id": "abierta_defensiva",
+    "nombre": "Defensivo · estancia abierta (DOS)",
+    "pies": {
+     "der": [
+      [
+       -0.55,
+       0,
+       -0.25
+      ],
+      "ilustrativo"
+     ],
+     "izq": [
+      [
+       0.192,
+       0,
+       -0.25
+      ],
+      "ilustrativo",
+      "pies paralelos a la línea de fondo, separados 74,2 cm (objetivo blando, Choi y Kim 2005; sin dato propio del defensivo)"
+     ]
+    },
+    "poses": {
+     "fin_backswing": {
+      "cadera_der_flex": [
+       68.0,
+       "cadera_der_flexion_max_dos",
+       "valor inicial: flexión máxima de cadera en el apoyo DOS (Martin 2020); el optimizador Σz² la mueve dentro de ±1 DE"
+      ],
+      "cadera_der_abd": [
+       34.0,
+       "cadera_der_abduccion_max_dos"
+      ],
+      "cadera_der_rot": [
+       24.0,
+       "cadera_der_rot_externa_max_dos"
+      ],
+      "rodilla_der_flex": [
+       86.0,
+       "rodilla_flexion_max",
+       "valor inicial: máximo DOS de Martin 2021 (86 ± 7)"
+      ]
+     },
+     "impacto": {
+      "hombro_der_abd": [
+       42,
+       "ilustrativo",
+       "tren superior en el defensivo: sin dato verificado (tabla, fila defensivo_tren_superior)"
+      ],
+      "rodilla_der_flex": [
+       45,
+       "ilustrativo",
+       "sin dato al impacto (Martin 2021 solo da mínimo y máximo del apoyo): valor inicial ilustrativo"
+      ]
+     }
+    },
+    "conjunto_activo": {
+     "nombre": "Pedro 2022 (tren superior) + Martin 2020/2021 estancia DOS",
+     "estudio_piernas": "martin2021",
+     "grupo": "DOS",
+     "aviso": "Martin 2020/2021 usan carrera previa y bola de espuma fija: no se comparan con Elliott 1989b (drive parado).",
+     "objetivos": [
+      {
+       "id": "rodD_max",
+       "nombre": "Rodilla derecha · máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "media": 86.0,
+       "de": 7.0,
+       "tope": 93.0,
+       "max_animacion": true,
+       "fila": "rodilla_flexion_max",
+       "poblacion": "martin2021",
+       "nota": "Martin 2021, tabla 2: máximo del apoyo DOS 86 ± 7°; se optimiza en el fin del backswing y se compara con el máximo de la ventana de apoyo (inicio → impacto); nunca por encima de media + 1 DE = 93°"
+      },
+      {
+       "id": "cad_max",
+       "nombre": "Cadera derecha · flexión máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "efectivo",
+       "clave": "cadera_der_flex",
+       "dof": "cadera_der_flex",
+       "media": 68.0,
+       "de": 8.0,
+       "tope": 76.0,
+       "max_animacion": true,
+       "fila": "cadera_der_flexion_max_dos",
+       "poblacion": "martin2020",
+       "nota": "Martin 2020: flexión máxima de cadera DOS 68 ± 8°; nunca por encima de 76°"
+      },
+      {
+       "id": "cad_abd",
+       "nombre": "Cadera derecha · abducción máx. en la ventana de apoyo",
+       "kf": "fin_backswing",
+       "tipo": "efectivo",
+       "clave": "cadera_der_abd",
+       "dof": "cadera_der_abd",
+       "media": 34.0,
+       "de": 7.0,
+       "tope": 41.0,
+       "tope_blando": true,
+       "max_animacion": true,
+       "fila": "cadera_der_abduccion_max_dos",
+       "poblacion": "martin2020",
+       "nota": "Martin 2020: abducción máxima de cadera DOS 34 ± 7°; por encima de 41° el optimizador lo penaliza (blando: no es tope duro)"
+      },
+      {
+       "id": "rodD_imp",
+       "nombre": "Rodilla derecha · impacto (entre mínimo y máximo del apoyo)",
+       "kf": "impacto",
+       "tipo": "geom",
+       "geom": "flex_rodilla_der",
+       "dof": "rodilla_der_flex",
+       "rango": [
+        30.0,
+        86.0
+       ],
+       "limite": [
+        30.0,
+        93.0
+       ],
+       "sin_de": true,
+       "fila": "rodilla_der_flexion_min_martin2021",
+       "poblacion": "martin2021",
+       "nota": "Martin 2021 no da valor al impacto: verde dentro del rango publicado entre el mínimo (30 ± 9) y el máximo (86 ± 7) del apoyo, ámbar fuera; nunca por encima de 93°"
+      },
+      {
+       "id": "cad_imp",
+       "nombre": "Cadera derecha · impacto (pelvis–muslo)",
+       "kf": "impacto",
+       "tipo": "efectivo",
+       "clave": "cadera_der_flex",
+       "dof": "cadera_der_flex",
+       "sin_de": true,
+       "poblacion": null,
+       "nota": "sin dato verificado al impacto en las abiertas: resultado de la IK con la pelvis optimizada"
+      }
+     ]
+    },
+    "martin_apoyo": [
+     {
+      "id": "m20_flexion_max",
+      "nombre": "Flexión de cadera · máx. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_max_dos",
+      "tipo": "max",
+      "clave": "cadera_der_flex",
+      "media": 68.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_flexion_min",
+      "nombre": "Flexión de cadera · mín. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_flexion_min_dos",
+      "tipo": "min",
+      "clave": "cadera_der_flex",
+      "media": 21.0,
+      "de": 10.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_flexoext",
+      "nombre": "Flexo-extensión de cadera · rango (DOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_flexoext_dos",
+      "tipo": "rango",
+      "clave": "cadera_der_flex",
+      "media": 47.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_max",
+      "nombre": "Abducción de cadera · máx. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_max_dos",
+      "tipo": "max",
+      "clave": "cadera_der_abd",
+      "media": 34.0,
+      "de": 7.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_abduccion_min",
+      "nombre": "Abducción de cadera · mín. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_abduccion_min_dos",
+      "tipo": "min",
+      "clave": "cadera_der_abd",
+      "media": 10.0,
+      "de": 8.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_abd",
+      "nombre": "Ad-abducción de cadera · rango (DOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_abd_dos",
+      "tipo": "rango",
+      "clave": "cadera_der_abd",
+      "media": 24.0,
+      "de": 6.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_max",
+      "nombre": "Rotación externa de cadera · máx. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_max_dos",
+      "tipo": "max",
+      "clave": "cadera_der_rot",
+      "media": 24.0,
+      "de": 14.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rot_externa_min",
+      "nombre": "Rotación externa de cadera · mín. (DOS, ventana de apoyo)",
+      "fila": "cadera_der_rot_externa_min_dos",
+      "tipo": "min",
+      "clave": "cadera_der_rot",
+      "media": -17.0,
+      "de": 12.0,
+      "poblacion": "martin2020"
+     },
+     {
+      "id": "m20_rango_rot",
+      "nombre": "Rotación de cadera · rango (DOS, ventana de apoyo)",
+      "fila": "cadera_der_rango_rot_dos",
+      "tipo": "rango",
+      "clave": "cadera_der_rot",
+      "media": 41.0,
+      "de": 13.0,
+      "poblacion": "martin2020"
+     }
+    ],
+    "apertura_pie": [
+     55,
+     "ilustrativo",
+     "dirección ILUSTRATIVA del pie derecho: grados respecto a la dirección de la FK en el fin del backswing (+ = punta girada hacia la red, MENOS rotación externa de cadera). Elegida con herramientas/elegir_apertura_pie.mjs (barrido −10…60° cada 5°; resultado en docs/apertura_pie_v07.txt): mínimo Σz² de las 9 filas de Martin 2020 de esta estancia en la ventana de apoyo, variante por defecto (Σz² 7,8)"
+    ],
+    "frs": {
+     "vertical": 32.9,
+     "lateral": 21.1,
+     "anterior": 5.8
+    },
+    "ancho": {
+     "cm": 74.2,
+     "de": 11.2,
+     "ref": "ancho_estancia_abierta",
+     "poblacion": "choi2005",
+     "texto": "estancia abierta 74,2 ± 11,2 cm (Choi y Kim 2005, solo resumen; sin dato propio del defensivo)"
+    },
+    "lateral": {
+     "ref": "impacto_distancia_lateral",
+     "cm": 128.7,
+     "de": 18.8,
+     "observado": [
+      78.8,
+      160.6
+     ],
+     "poblacion": "caprioli2025",
+     "texto": "estancia abierta 128,7 ± 18,8 cm, rango observado 78,8–160,6 cm, aficionados (Caprioli 2025)"
+    },
+    "altura": {
+     "min": -10,
+     "max": 10,
+     "ilustrativo": true,
+     "ajustar": {
+      "kf": "impacto",
+      "dof": "hombro_der_abd"
+     },
+     "texto": "defensivo: bola a la altura del bolsillo derecho (Martin 2020) → ventana ilustrativa −10 a +10 cm",
+     "refs": [
+      "impacto_altura_protocolo_martin2020"
+     ]
+    },
+    "sin_objetivo_rodilla_izq": true,
+    "aviso": "Tren superior del defensivo: sin dato verificado. Sin EMG propio del defensivo. Con fuente: abducción y rotación de cadera máximas en el apoyo y fuerza del suelo (Martin 2020)."
+   }
+  ],
+  "direccion": [
+   {
+    "id": "cruzado",
+    "nombre": "Cruzado",
+    "por_defecto": true,
+    "pie_izq_dz": 0.0,
+    "bola_dir_grados": [
+     10,
+     "ilustrativo"
+    ]
+   },
+   {
+    "id": "paralelo",
+    "nombre": "Paralelo",
+    "pie_izq_dz": 0.17,
+    "solo_estancia": [
+     "neutra_ataque"
+    ],
+    "ref_extra": "impacto_delante_pie_cruzado_vs_paralelo",
+    "nota": "Paralelo: el impacto va 17 cm más atrás respecto al pie delantero que en el cruzado (Elliott 1989b; ±5 cm ilustrativo). En el modelo se logra adelantando 17 cm la marca del pie izquierdo; los +14 cm respecto al hombro no se modelan (mismos ángulos de Pedro 2022, que son del cruzado).",
+    "bola_dir_grados": [
+     0,
+     "ilustrativo"
+    ]
+   }
+  ],
+  "empunadura": [
+   {
+    "id": "pedro",
+    "nombre": "Según Pedro 2022 (élite, IMU)",
+    "por_defecto": true,
+    "poses": {}
+   },
+   {
+    "id": "elliott89",
+    "nombre": "Tren superior según Elliott 1989b (grupo Gm)",
+    "poses_solo_efecto": [
+     "topspin",
+     "plano"
+    ],
+    "aviso_poses_solo_efecto": "Elliott 1989b solo midió drives con topspin: en el globo y el slice sus filas del brazo se muestran en violeta (comparación) y no fijan la pose; el brazo queda libre para la pendiente de la raqueta (6.ª revisión).",
+    "poses": {
+     "fin_backswing": {
+      "codo_der_flex": [
+       58.0,
+       "e89_codo_bs",
+       "Elliott 1989b Gm: 58,0 ± 8,6° (180 − ángulo incluido)"
+      ],
+      "muneca_der_ext": [
+       33.3,
+       "e89_muneca_bs",
+       "valor inicial: Elliott 1989b Gm 33,3 ± 5,7° (180 − incluido posterior); se ajusta para que el ángulo geométrico valga eso"
+      ]
+     },
+     "impacto": {
+      "codo_der_flex": [
+       41.3,
+       "e89_codo_impacto",
+       "Elliott 1989b Gm: 41,3 ± 6,9° (2,42 ± 0,12 rad)"
+      ],
+      "muneca_der_ext": [
+       21.9,
+       "e89_muneca_impacto",
+       "valor inicial: Elliott 1989b Gm 21,9 ± 5,2°; se ajusta para que el ángulo geométrico valga eso"
+      ],
+      "tronco_yaw": [
+       -6.9,
+       "hombros_alineacion_impacto_cine",
+       "Elliott 1989b grupo Gm: −6,9 ± 4,0° (aún cerrados)"
+      ]
+     }
+    },
+    "de_refs": {
+     "codo_der_flex": 6.9,
+     "tronco_yaw": 4.0
+    },
+    "tren_superior": "elliott1989b_gm",
+    "nota_tronco": "Elliott 1989b, tabla 2: alineación de hombros 1,78 ± 0,13 rad en el fin del backswing (convención no aclarada: no se usa) y 0,12 ± 0,07 rad al impacto (= −6,9 ± 4,0°, sí se usa); tronco 1,74 ± 0,10 / 1,68 ± 0,15 rad (referencia no explicada: solo nota)",
+    "altura": {
+     "objetivo_aprox": 0,
+     "poblacion": "elliott1989b",
+     "texto": "≈ altura de la cadera: condición del protocolo de Elliott 1989b, sin DE → objetivo/insignia",
+     "refs": [
+      "e89_codo_impacto"
+     ]
+    }
+   },
+   {
+    "id": "eastern",
+    "nombre": "Eastern (codo más extendido)",
+    "poses": {
+     "impacto": {
+      "codo_der_flex": [
+       50.0,
+       "codo_angulo_incluido_impacto_eastern",
+       "ángulo incluido ≈130° → flexión ≈50°"
+      ]
+     }
+    },
+    "altura": {
+     "objetivo_aprox": -4,
+     "poblacion": "reid2013",
+     "texto": "Eastern −4 cm (Elliott 1989 vía Reid 2013, sin DE ni n) → objetivo/insignia",
+     "refs": [
+      "altura_impacto_eastern"
+     ]
+    }
+   },
+   {
+    "id": "western",
+    "nombre": "Western (codo más flexionado)",
+    "poses": {
+     "impacto": {
+      "codo_der_flex": [
+       80.0,
+       "codo_angulo_incluido_impacto_western",
+       "ángulo incluido ≈100° → flexión ≈80°"
+      ]
+     }
+    },
+    "altura": {
+     "objetivo_min": 6,
+     "poblacion": "reid2013",
+     "comparacion_max": 51,
+     "poblacion_max": "winter_martin",
+     "texto": "≥ +6 cm (Semi-Western/Western, Elliott 1989 vía Reid 2013, sin DE): objetivo",
+     "texto_max": "≈ +51 cm = hombro − trocánter (Winter 2009) en el protocolo de ataque de Martin 2020: aproximación de Biomecánica, no un máximo de Western → solo insignia",
+     "refs": [
+      "altura_impacto_eastern",
+      "impacto_altura_protocolo_martin2020",
+      "alturas_antropometricas_winter"
+     ]
+    }
+   }
+  ]
+ },
+ "musculos": {
+  "niveles_texto": {
+   "1": "baja",
+   "1.5": "baja-moderada",
+   "2": "moderada",
+   "2.5": "moderada-alta",
+   "3": "alta",
+   "-1": "sin EMG (inferido)",
+   "null": "sin dato"
+  },
+  "nota": "Niveles cualitativos tomados del texto de los estudios EMG (no son %CVM). Ryu 1988 doi:10.1177/036354658801600509; Morris 1989 doi:10.1177/036354658901700215; Rota 2012 doi:10.1016/j.jelekin.2011.12.004; Rota 2014 doi:10.1016/j.jelekin.2013.10.007; Knudson & Blackwell 2000 doi:10.1055/s-2000-3776; Seeley 2011 doi:10.1080/14763141.2011.629305",
+  "lista": [
+   {
+    "id": "subescapular",
+    "nombre": "Subescapular",
+    "fuente": "Ryu 1988",
+    "niveles": [
+     null,
+     3,
+     null
+    ]
+   },
+   {
+    "id": "pectoral_mayor",
+    "nombre": "Pectoral mayor",
+    "fuente": "Ryu 1988; Rota 2014",
+    "niveles": [
+     null,
+     3,
+     null
+    ]
+   },
+   {
+    "id": "serrato_anterior",
+    "nombre": "Serrato anterior",
+    "fuente": "Ryu 1988",
+    "niveles": [
+     null,
+     3,
+     null
+    ]
+   },
+   {
+    "id": "dorsal_ancho",
+    "nombre": "Dorsal ancho",
+    "fuente": "Rota 2012",
+    "niveles": [
+     null,
+     2.5,
+     null
+    ]
+   },
+   {
+    "id": "deltoides_medio",
+    "nombre": "Deltoides medio",
+    "fuente": "Rota 2012",
+    "niveles": [
+     null,
+     2,
+     null
+    ]
+   },
+   {
+    "id": "biceps",
+    "nombre": "Bíceps braquial",
+    "fuente": "Ryu 1988; Morris 1989",
+    "niveles": [
+     1,
+     3,
+     2
+    ]
+   },
+   {
+    "id": "braquial",
+    "nombre": "Braquial",
+    "fuente": "Morris 1989",
+    "niveles": [
+     1,
+     3,
+     1
+    ]
+   },
+   {
+    "id": "triceps",
+    "nombre": "Tríceps braquial",
+    "fuente": "Rota 2012",
+    "niveles": [
+     null,
+     2,
+     null
+    ]
+   },
+   {
+    "id": "extensores_muneca",
+    "nombre": "Extensores de muñeca",
+    "fuente": "Morris 1989; Rota 2014",
+    "niveles": [
+     1,
+     3,
+     1
+    ]
+   },
+   {
+    "id": "flexor_radial_carpo",
+    "nombre": "Flexor radial del carpo",
+    "fuente": "Rota 2012; Rota 2014",
+    "niveles": [
+     null,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "erector_espinal",
+    "nombre": "Erector espinal",
+    "fuente": "Knudson & Blackwell 2000",
+    "niveles": [
+     null,
+     3,
+     3
+    ]
+   },
+   {
+    "id": "oblicuo_externo",
+    "nombre": "Oblicuo externo",
+    "fuente": "Knudson & Blackwell 2000; Rota 2012",
+    "niveles": [
+     null,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "recto_abdominal",
+    "nombre": "Recto abdominal",
+    "fuente": "Knudson & Blackwell 2000",
+    "niveles": [
+     null,
+     1.5,
+     1.5
+    ]
+   },
+   {
+    "id": "gluteo_isquios",
+    "nombre": "Glúteo mayor / isquiotibiales",
+    "fuente": "inferido: Seeley 2011 (extensión de cadera)",
+    "niveles": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   {
+    "id": "cuadriceps",
+    "nombre": "Cuádriceps",
+    "fuente": "inferido: Seeley 2011 (extensión de rodilla)",
+    "niveles": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   {
+    "id": "triceps_sural",
+    "nombre": "Tríceps sural (gemelos y sóleo)",
+    "fuente": "inferido: Seeley 2011 (flexión plantar)",
+    "niveles": [
+     -1,
+     -1,
+     -1
+    ]
+   }
+  ]
+ },
+ "cadena_cinetica": {
+  "fuente": "Landlinger J et al. 2010, J Sports Sci Med 9(4):643-651 (PMC3761808), élite, media cruzado/paralelo",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/",
+  "picos_velocidad_lineal": [
+   {
+    "segmento": "cadera",
+    "articulacion": "cadera_der",
+    "valor": 1.5,
+    "unidad": "m/s",
+    "t_ms": -97
+   },
+   {
+    "segmento": "hombro",
+    "articulacion": "hombro_der",
+    "valor": 3.0,
+    "unidad": "m/s",
+    "t_ms": -45
+   },
+   {
+    "segmento": "codo",
+    "articulacion": "codo_der",
+    "valor": 6.3,
+    "unidad": "m/s",
+    "t_ms": -39
+   },
+   {
+    "segmento": "muñeca",
+    "articulacion": "muneca_der",
+    "valor": 11.0,
+    "unidad": "m/s",
+    "t_ms": -37
+   },
+   {
+    "segmento": "raqueta (horizontal)",
+    "articulacion": "raqueta",
+    "valor": 33.1,
+    "unidad": "m/s",
+    "t_ms": -2
+   }
+  ],
+  "eventos": [
+   {
+    "nombre": "Pelvis: velocidad angular máxima",
+    "valor": "540 °/s",
+    "t_ms": -75,
+    "de_ms": 8
+   },
+   {
+    "nombre": "Extensión de la pierna trasera",
+    "valor": "−230 °/s",
+    "t_ms": -69,
+    "de_ms": 36
+   },
+   {
+    "nombre": "Tronco: velocidad angular máxima",
+    "valor": "745 °/s",
+    "t_ms": -57,
+    "de_ms": 4
+   },
+   {
+    "nombre": "Muñeca: extensión máxima",
+    "valor": "88,7 ± 10,2° (convención Landlinger)",
+    "t_ms": -55,
+    "de_ms": 11
+   },
+   {
+    "nombre": "Raqueta: velocidad horizontal máxima",
+    "valor": "33,1 m/s",
+    "t_ms": -2,
+    "de_ms": 0.5
+   },
+   {
+    "nombre": "Rotación interna del hombro: pico (después del impacto)",
+    "valor": "794 °/s",
+    "t_ms": 24,
+    "de_ms": 11
+   },
+   {
+    "nombre": "Extensión de codo: pico (después del impacto)",
+    "valor": "278 °/s",
+    "t_ms": 35,
+    "de_ms": 33
+   },
+   {
+    "nombre": "Raqueta: velocidad vertical máxima",
+    "valor": "18,7 m/s",
+    "t_ms": 39,
+    "de_ms": 6
+   }
+  ],
+  "contribuciones": {
+   "fuente": "Pedro B et al. 2022, Sensors 22:1283, tabla 2 (doi:10.3390/s22031283)",
+   "items": [
+    [
+     "Flexión horizontal del brazo",
+     48.1
+    ],
+    [
+     "Extensión de codo",
+     17.3
+    ],
+    [
+     "Rotación interna del húmero",
+     15.6
+    ],
+    [
+     "Velocidad lineal del hombro",
+     10.4
+    ],
+    [
+     "Mano (flexión palmar + cubital)",
+     10.6
+    ],
+    [
+     "Pronación",
+     -2.0
+    ]
+   ]
+  },
+  "nota_forma": "Los tiempos y valores de los picos son datos medios; la forma de la curva de activación en pantalla es ilustrativa (campana)."
+ },
+ "fuerzas": {
+  "frs_fuente": "Martin C et al. 2020, Orthop J Sports Med 8(12):2325967120966297 (PMC7734511), pie derecho, golpe máximo a bola de espuma fija",
+  "doi": "https://doi.org/10.1177/2325967120966297",
+  "conversion": "× peso corporal = N/kg ÷ 9,81 (conversión de la página)",
+  "nota": "Se conocen los picos, no la curva en el tiempo: la forma de la flecha en el tiempo es ilustrativa; la dirección del componente lateral (hacia la izquierda del jugador) es una suposición."
+ },
+ "angulos": [
+  {
+   "id": "hombros_linea",
+   "en_3d": true,
+   "nombre": "Línea de hombros vs. línea de fondo",
+   "dof": "tronco_yaw",
+   "geom": "yaw_hombros",
+   "articulacion": "hombro_izq",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "hombros_alineacion_fin_backswing_imu",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "hombros_alineacion_impacto_cine",
+     "valor": -6.9,
+     "de": 4.0,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "nota": "Elliott 1989b grupo Gm (empuñadura Elliott = tren superior de Elliott Gm; solo drives con topspin: en globo y cortado, insignia violeta)"
+    },
+    {
+     "evento": "impacto",
+     "fila": "hombros_alineacion_impacto_imu",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "extras": [
+    "hombros_alineacion_impacto_cine"
+   ],
+   "rango_texto": "Rango publicado al impacto: de 7–9° aún cerrados (Elliott 1989b, doi:10.1123/ijsb.5.3.350) a +8,5° inside-out y +19,3° cruzado (Pedro 2022, doi:10.3390/s22031283).",
+   "conv": "0° = hombros paralelos a la línea de fondo (de frente a la red); negativo = girado hacia atrás (Pedro 2022)"
+  },
+  {
+   "id": "separacion",
+   "en_3d": true,
+   "nombre": "Separación hombros–pelvis",
+   "dof": "separacion",
+   "geom": "separacion",
+   "articulacion": "cadera_izq",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "separacion_fin_backswing_imu",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "separacion_impacto_imu",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "positivo = hombros más girados atrás que la pelvis (carga). Pelvis al impacto = 19,3 − 16,5 = 2,8° abierta (Pedro 2022). Rango general 20–30° (Takahashi vía Reid 2013)",
+   "extra": [
+    "separacion_fin_backswing_takahashi"
+   ]
+  },
+  {
+   "id": "pelvis_linea",
+   "nombre": "Línea de caderas (pelvis) vs. línea de fondo",
+   "dof": "pelvis_yaw",
+   "geom": null,
+   "articulacion": "cadera_izq",
+   "refs": [
+    {
+     "evento": "impacto",
+     "fila": "pelvis_alineacion_impacto_derivada",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "misma convención que los hombros (Pedro 2022); +2,8° = ligeramente abierta"
+  },
+  {
+   "id": "tronco_sag_pista",
+   "en_3d": true,
+   "nombre": "Inclinación del tronco, plano sagital de la pista (+ hacia la red / − atrás)",
+   "dof": "@geom",
+   "dof_origen": "tronco_flex",
+   "geom": "incl_sagital_pista",
+   "articulacion": "cuello",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "tronco_inclinacion_e89",
+     "valor": -9.7,
+     "de": 5.7,
+     "grupo": "Gm",
+     "solo_estancia": [
+      "neutra_ataque"
+     ],
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ],
+     "nota": "Elliott 1989b Gm, 2D en el plano sagital de la pista"
+    },
+    {
+     "evento": "impacto",
+     "fila": "tronco_inclinacion_e89",
+     "valor": 6.3,
+     "rango": [
+      1.3,
+      11.3
+     ],
+     "ilustrativa": true,
+     "signo_dudoso": true,
+     "nota": "≈6° hacia delante (Gm), sin DE y con signo dudoso: ámbar (6.ª revisión); ±5° ilustrativo"
+    }
+   ],
+   "conv": "vector punto medio de caderas → punto medio de hombros, proyectado en el plano vertical que contiene la dirección del golpe, desde la vertical (Elliott 1989b, 2D)"
+  },
+  {
+   "id": "tronco_lat_pista",
+   "nombre": "Inclinación lateral del tronco, plano frontal de la pista (+ hacia la izquierda)",
+   "dof": "@geom",
+   "dof_origen": "tronco_incl",
+   "geom": "incl_lateral_pista",
+   "articulacion": "cuello",
+   "refs": [],
+   "conv": "sin dato verificado; límite ILUSTRATIVO ±15° en toda la animación (6.ª revisión, sin fuente): en el fin del backswing lo respeta el optimizador; en los demás cuadros clave se reduce la inclinación lateral propia del tronco si hace falta · gris"
+  },
+  {
+   "id": "tronco_flex_propia",
+   "nombre": "Flexión propia del tronco (DOF del modelo, ilustrativo)",
+   "dof": "tronco_flex",
+   "geom": null,
+   "articulacion": "cuello",
+   "refs": [],
+   "conv": "flexión del tronco en su propio plano sagital: grado de libertad ilustrativo; en el fin del backswing lo elige el optimizador"
+  },
+  {
+   "id": "cadera_der_flex",
+   "en_3d": true,
+   "nombre": "Cadera derecha: ángulo tronco–muslo",
+   "dof": "@geom",
+   "dof_origen": "cadera_der_flex",
+   "geom": "flex_cadera_der",
+   "articulacion": "cadera_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "cadera_der_tronco_muslo_bs_e89",
+     "valor": 55.7,
+     "de": 10.9,
+     "grupo": "Gm",
+     "solo_estancia": [
+      "neutra_ataque"
+     ],
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "cadera_der_tronco_muslo_imp_e89",
+     "valor": 25.9,
+     "de": 10.3,
+     "grupo": "Gm",
+     "solo_estancia": [
+      "neutra_ataque"
+     ],
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "ángulo entre el muslo y la línea del tronco (Elliott 1989b, topspin parado, grupo Gm). En ANS lo elige el optimizador Σz² dentro de ±1 DE; en las abiertas Elliott no vale y solo se compara (insignia violeta)"
+  },
+  {
+   "id": "cadera_der_max_apoyo",
+   "nombre": "Flexión de cadera derecha, pelvis–muslo (máx. del apoyo, Martin 2020)",
+   "dof": "cadera_der_flex",
+   "geom": null,
+   "articulacion": "cadera_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila_por_estancia": {
+      "neutra_ataque": "cadera_der_flexion_max_ans",
+      "abierta_ataque": "cadera_der_flexion_max_aos",
+      "abierta_defensiva": "cadera_der_flexion_max_dos"
+     },
+     "comp_si": {
+      "estancia": [
+       "neutra_ataque"
+      ]
+     },
+     "max_animacion": true
+    }
+   ],
+   "conv": "flexión pelvis–muslo del modelo frente al máximo del apoyo de Martin 2020 (otra definición que el tronco–muslo de Elliott). En ANS: insignia violeta (otro estudio); en AOS y DOS es fila del conjunto activo (z, tope = media + 1 DE)"
+  },
+  {
+   "id": "cadera_der_abd",
+   "nombre": "Abducción de cadera derecha",
+   "dof": "cadera_der_abd",
+   "geom": null,
+   "articulacion": "cadera_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "@estancia:cadera_der_abd",
+     "comp_si": {
+      "estancia": [
+       "neutra_ataque"
+      ]
+     },
+     "max_animacion": true
+    },
+    {
+     "evento": "impacto",
+     "fila": "pedro2026_cadera_der_curvas",
+     "valor": 4.5,
+     "rango": [
+      0,
+      9
+     ],
+     "nota": "≈0–9° (lectura de figura, confianza baja-media)"
+    }
+   ],
+   "conv": "abducción positiva (Martin 2020 máx. en el apoyo; Pedro 2026 al impacto)"
+  },
+  {
+   "id": "cadera_der_rot",
+   "nombre": "Rotación de cadera derecha (+ externa)",
+   "dof": "cadera_der_rot",
+   "geom": null,
+   "articulacion": "cadera_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "@estancia:cadera_der_rot",
+     "comp_si": {
+      "estancia": [
+       "neutra_ataque"
+      ]
+     }
+    },
+    {
+     "evento": "impacto",
+     "fila": "pedro2026_cadera_der_curvas",
+     "valor": 12,
+     "rango": [
+      9,
+      15
+     ],
+     "nota": "≈12° externa (lectura de figura ±3°, confianza baja-media)"
+    }
+   ],
+   "conv": "en el modelo externa = positivo; en Pedro 2026 externa = negativo (≈ −12°): signo convertido"
+  },
+  {
+   "id": "rodilla_der",
+   "en_3d": true,
+   "nombre": "Flexión de rodilla derecha",
+   "dof": "rodilla_der_flex",
+   "geom": "flex_rodilla_der",
+   "articulacion": "rodilla_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "rodilla_tras_bs_flexion_e89",
+     "valor": 54.5,
+     "de": 8.6,
+     "grupo": "Gm",
+     "si": {
+      "estancia": [
+       "neutra_ataque"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "rodilla_tras_imp_flexion_e89",
+     "valor": 45.4,
+     "de": 10.3,
+     "grupo": "Gm",
+     "si": {
+      "estancia": [
+       "neutra_ataque"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "rodilla_flexion_max",
+     "valor": 70.0,
+     "de": 6.0,
+     "grupo": "AOS",
+     "si": {
+      "estancia": [
+       "abierta_ataque"
+      ]
+     },
+     "max_animacion": true,
+     "nota": "máximo del apoyo AOS (Martin 2021, tabla 2) frente al máximo de toda la animación"
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "rodilla_flexion_max",
+     "valor": 86.0,
+     "de": 7.0,
+     "grupo": "DOS",
+     "si": {
+      "estancia": [
+       "abierta_defensiva"
+      ]
+     },
+     "max_animacion": true,
+     "nota": "máximo del apoyo DOS (Martin 2021, tabla 2) frente al máximo de toda la animación"
+    },
+    {
+     "evento": "impacto",
+     "fila": "rodilla_der_flexion_min_martin2021",
+     "valor": 27.0,
+     "rango": [
+      27.0,
+      70.0
+     ],
+     "ilustrativa": true,
+     "si": {
+      "estancia": [
+       "abierta_ataque"
+      ]
+     },
+     "nota": "sin valor al impacto: entre el mínimo y el máximo del apoyo AOS (Martin 2021)"
+    },
+    {
+     "evento": "impacto",
+     "fila": "rodilla_der_flexion_min_martin2021",
+     "valor": 30.0,
+     "rango": [
+      30.0,
+      86.0
+     ],
+     "ilustrativa": true,
+     "si": {
+      "estancia": [
+       "abierta_defensiva"
+      ]
+     },
+     "nota": "sin valor al impacto: entre el mínimo y el máximo del apoyo DOS (Martin 2021)"
+    }
+   ],
+   "extras": [
+    "pedro2026_rodilla_der_curva",
+    "rodilla_flexion_max"
+   ],
+   "conv": "flexión = 180° − ángulo incluido (Elliott 1989b). Rango al impacto 20–47°: ≈20° en alto rendimiento (Pedro 2026) a 47° (Elliott 1989b). En preparación y terminación: ilustrativo"
+  },
+  {
+   "id": "rodilla_izq",
+   "nombre": "Flexión de rodilla izquierda (objetivo de la IK)",
+   "dof": "@geom",
+   "dof_origen": "@ik",
+   "geom": "flex_rodilla_izq",
+   "articulacion": "rodilla_izq",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "rodilla_del_bs_flexion_e89",
+     "valor": 41.9,
+     "de": 15.5,
+     "grupo": "Gm",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ],
+     "excluir": {
+      "estancia": [
+       "abierta_ataque",
+       "abierta_defensiva"
+      ]
+     }
+    },
+    {
+     "evento": "impacto",
+     "fila": "rodilla_del_imp_flexion_e89",
+     "valor": 28.2,
+     "de": 9.2,
+     "grupo": "Gm",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ],
+     "excluir": {
+      "estancia": [
+       "abierta_ataque",
+       "abierta_defensiva"
+      ]
+     }
+    }
+   ],
+   "conv": "IK hacia la marca del pie izquierdo (fija). Su z (Elliott 1989b Gm) entra en el Σz² del optimizador, que mueve rodilla y cadera derechas y el talón, nunca el pie. ANS: z; slice: insignia violeta; AOS y DOS: sin dato verificado"
+  },
+  {
+   "id": "tobillo_der",
+   "nombre": "Tobillo derecho (dorsiflexión)",
+   "dof": "@geom",
+   "origen_fijo": "ilustrativo",
+   "geom": "dorsiflex_tobillo_der",
+   "articulacion": "tobillo_der",
+   "refs": [],
+   "conv": "ÁMBAR: derivado por la IK con el pie apoyado en el suelo; sin dato verificado"
+  },
+  {
+   "id": "hombro_flex",
+   "en_3d": true,
+   "nombre": "Flexión de hombro derecho",
+   "dof": "hombro_der_flex",
+   "geom": "flex_hombro_der",
+   "articulacion": "hombro_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "hombro_flexion_fin_backswing",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "hombro_flexion_impacto",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "flexión positiva (Pedro 2022)"
+  },
+  {
+   "id": "elev_humero",
+   "nombre": "Elevación del húmero (terminación, «3 × 90°»)",
+   "dof": "@geom",
+   "dof_origen": "hombro_der_abd",
+   "geom": "elev_humero_der",
+   "articulacion": "hombro_der",
+   "refs": [
+    {
+     "evento": "fin_terminacion",
+     "fila": "terminacion_3x90",
+     "valor": 90
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "e89_hombro_bs",
+     "valor": 45.8,
+     "de": 6.3,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "e89_hombro_impacto",
+     "valor": 47.6,
+     "de": 8.0,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "comp_si": {
+      "estancia": [
+       "abierta_defensiva"
+      ]
+     }
+    }
+   ],
+   "conv": "ángulo entre el húmero y la línea del tronco (= «ángulo directo» tronco–brazo de Elliott 1989b). El «3 × 90°» de Reid 2013 es de abducción/elevación del húmero, no de flexión; heurística cualitativa sin media ± DE"
+  },
+  {
+   "id": "hombro_abd",
+   "nombre": "Abducción de hombro derecho",
+   "dof": "hombro_der_abd",
+   "geom": "abd_hombro_der",
+   "articulacion": "hombro_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "hombro_abduccion_fin_backswing",
+     "signo": -1,
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "hombro_abduccion_impacto",
+     "signo": -1,
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ],
+      "estancia": [
+       "abierta_defensiva"
+      ]
+     },
+     "nota_comp": "en el defensivo la abducción al impacto es ilustrativa (se baja el brazo para la bola a la altura del bolsillo, Martin 2020): Pedro 2022 es de ataque → comparación",
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "en el modelo abducción = positivo; en la tabla (Pedro 2022) es negativo: signo convertido"
+  },
+  {
+   "id": "hombro_rot",
+   "nombre": "Rotación de hombro (+interna / −externa)",
+   "dof": "hombro_der_rot",
+   "geom": null,
+   "articulacion": "hombro_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "hombro_rotacion_fin_backswing",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "hombro_rotacion_impacto",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "rotación axial: no se mide con una cámara 2D"
+  },
+  {
+   "id": "codo_flex",
+   "en_3d": true,
+   "nombre": "Flexión de codo derecho",
+   "dof": "codo_der_flex",
+   "geom": "flex_codo_der",
+   "articulacion": "codo_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "codo_flexion_fin_backswing",
+     "no_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "e89_codo_bs",
+     "valor": 58.0,
+     "de": 8.6,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "usar_geom": "flex_codo_der"
+    },
+    {
+     "evento": "impacto",
+     "fila": "@empunadura:codo_der_flex",
+     "no_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     }
+    },
+    {
+     "evento": "impacto",
+     "fila": "e89_codo_impacto",
+     "valor": 41.3,
+     "de": 6.9,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "usar_geom": "flex_codo_der"
+    },
+    {
+     "evento": "fin_terminacion",
+     "fila": "terminacion_3x90",
+     "valor": 90
+    }
+   ],
+   "extras": [
+    "codo_flexion_impacto",
+    "codo_flexion_fin_backswing",
+    "e89_codo_bs",
+    "e89_codo_impacto"
+   ],
+   "rango_texto": "Codo al impacto, dos fuentes: ≈40° (Elliott 1989b: 41,3 y 40,2; Pedro 2026 coincide, lectura de figura) frente a 66,3 ± 18,9° (Pedro 2022). Elige la fuente en «Empuñadura».",
+   "conv": "flexión = 180° − ángulo incluido (hombro-codo-muñeca)"
+  },
+  {
+   "id": "pronacion",
+   "nombre": "Pronación del antebrazo",
+   "dof": "antebrazo_pron",
+   "geom": null,
+   "articulacion": "codo_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "codo_pronacion_fin_backswing",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "codo_pronacion_impacto",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "rotación axial: no se mide con una cámara 2D"
+  },
+  {
+   "id": "muneca_ext",
+   "en_3d": true,
+   "nombre": "Muñeca: flexión (+) / extensión (−)",
+   "dof": "muneca_der_ext",
+   "signo_modelo": -1,
+   "geom": "ext_muneca_der",
+   "articulacion": "muneca_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "muneca_flexext_fin_backswing",
+     "no_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "impacto",
+     "fila": "muneca_flexext_impacto",
+     "no_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "e89_muneca_bs",
+     "valor": -33.3,
+     "de": 5.7,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "usar_geom": "ext_muneca_der",
+     "geom_signo": -1,
+     "etiqueta": "ángulo incluido 3D (Elliott)",
+     "nota": "Elliott 1989b Gm convertido a la convención de Pedro 2022: extensión = −(180 − ángulo incluido posterior); el ángulo incluido 3D mezcla extensión y desviación"
+    },
+    {
+     "evento": "impacto",
+     "fila": "e89_muneca_impacto",
+     "valor": -21.9,
+     "de": 5.2,
+     "grupo": "Gm",
+     "si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano"
+     ],
+     "usar_geom": "ext_muneca_der",
+     "geom_signo": -1,
+     "etiqueta": "ángulo incluido 3D (Elliott)",
+     "nota": "Elliott 1989b Gm convertido a la convención de Pedro 2022: extensión = −(180 − ángulo incluido posterior)"
+    }
+   ],
+   "extras": [
+    "e89_muneca_bs",
+    "e89_muneca_impacto"
+   ],
+   "conv": "convención de Pedro 2022: flexión +, extensión − (v0.7, 6.ª revisión). Con la empuñadura Elliott la etiqueta y la z son las del ángulo incluido 3D convertido: −(180 − incluido posterior)"
+  },
+  {
+   "id": "muneca_desv",
+   "nombre": "Desviación de muñeca (+ radial / − cubital)",
+   "dof": "muneca_der_desv",
+   "geom": null,
+   "articulacion": "muneca_der",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "muneca_abduccion_fin_backswing",
+     "comp_si": {
+      "empunadura": [
+       "elliott89"
+      ]
+     },
+     "solo_efecto": [
+      "topspin",
+      "plano",
+      "globo"
+     ]
+    }
+   ],
+   "conv": "abducción (desviación radial) positiva (Pedro 2022). Al impacto: sin dato verificado; en el pre-impacto (sin dato) puede moverse para la pendiente de la raqueta (tope ilustrativo ±20°)"
+  },
+  {
+   "id": "trayectoria_raqueta",
+   "en_3d": true,
+   "nombre": "Pendiente de la raqueta al llegar al impacto",
+   "dof": "@trayectoria",
+   "geom": null,
+   "articulacion": "raqueta",
+   "refs": [
+    {
+     "evento": "impacto",
+     "fila": "@efecto:trayectoria"
+    }
+   ],
+   "conv": "ángulo de la velocidad de la cabeza de la raqueta respecto a la horizontal, justo antes del impacto"
+  },
+  {
+   "id": "cara_raqueta",
+   "nombre": "Inclinación de la cara de la raqueta",
+   "dof": "raqueta_cara",
+   "geom": null,
+   "articulacion": "raqueta",
+   "refs": [
+    {
+     "evento": "impacto",
+     "fila": "@efecto:cara"
+    }
+   ],
+   "conv": "+ cerrada / − abierta"
+  }
+ ],
+ "objetivos_ik": {
+  "rodilla_izq": {
+   "texto": "Elliott 1989b grupo Gm: 41,9 ± 15,5° (fin del backswing) y 28,2 ± 9,2° (impacto); entra con su z en el Σz² del optimizador (no es tolerancia dura)",
+   "no_aplica": {
+    "estancia": [
+     "abierta_ataque",
+     "abierta_defensiva"
+    ]
+   },
+   "comparacion_efecto": [
+    "slice"
+   ],
+   "nota": "Elliott 1989b es drive con topspin parado: z en ANS; en el slice, insignia violeta; en las abiertas, sin dato verificado."
+  }
+ },
+ "talon_pelvis": {
+  "talon_grados": [
+   3,
+   8
+  ],
+  "pivote_m": 0.18,
+  "texto_talon": "Elevación del talón derecho girando sobre los metatarsianos (≈0,18 m delante del tobillo; la punta queda fija): dirección con fuente (flexión plantar antes del impacto: Seeley 2011, doi:10.1080/14763141.2011.629305; Choi y Kim 2005, doi:10.5103/kjsb.2005.15.3.161); los grados (3–8°) son ilustrativos. v0.7: del inicio al impacto el pie solo gira lo que deja el tobillo ≤ 3 cm (sin barrer el suelo); el giro del talón es ilustrativo (sin fuente).",
+  "texto_pelvis": "v0.6: el avance 0,05–0,16 m se retiró (Biomecánica: salía de la velocidad del centro articular de la cadera, que incluye el giro de la pelvis). Queda: velocidad pico de la cadera derecha como insignia violeta (Landlinger 2010a 1,4–1,5 m/s; Pedro 2026 ≈0,5 m/s) y comprobación cualitativa de que la pelvis no retrocede respecto a la red.",
+  "refs": [
+   "cadera_vel_lineal_pico_landlinger",
+   "cadera_vel_lineal_pedro2026"
+  ],
+  "reparto": {
+   "fin_backswing": 0,
+   "swing_medio": 0.45,
+   "pre_impacto": 0.85,
+   "impacto": 1,
+   "terminacion_media": 1,
+   "fin_terminacion": 1
+  }
+ },
+ "tronco_e89_bs": {
+  "media": -9.7,
+  "de": 5.7,
+  "fila": "tronco_inclinacion_e89",
+  "poblacion": "elliott1989b_gm",
+  "texto": "inclinación del tronco en el plano sagital de la PISTA (2D) en el fin del backswing"
+ },
+ "apoyo": {
+  "alcance_pierna_m": 0.855,
+  "paso_estrechar_m": 0.01,
+  "margen_base_m": 0.02,
+  "limite_estrechar_m": 0.112,
+  "antepie_m": 0.03,
+  "tobillo_der_max_m": 0.03,
+  "torsion_rodilla_pie_max": 30,
+  "tronco_lateral_max": 15,
+  "tronco_flex_rango": [
+   -20,
+   30
+  ],
+  "roaas": {
+   "ext_max": 35.0,
+   "abd_max": 55.0,
+   "fila": "cadera_rom_pasivo_roaas1982"
+  },
+  "texto": "Restricciones duras, solo físicas: centro de la pelvis dentro de la base de apoyo de los dos pies (margen ilustrativo 2 cm) en todos los cuadros; las dos piernas llegan a sus pies por IK; pie derecho plantado con la bola del pie fija; del inicio al impacto el tobillo derecho se mueve ≤ 3 cm en horizontal (ilustrativo, 6.ª revisión: el pie gira levantando el talón, no barre el suelo); pie izquierdo en su marca; sin flotar ni atravesar el suelo; rodilla derecha sin volver a flexionarse entre el backswing y el impacto; extensión de cadera ≤ 35° y abducción ≤ 55° (Roaas y Andersson 1982, máximos pasivos). El optimizador mueve la POSICIÓN de la pelvis y la flexión propia del tronco en el fin del backswing (ilustrativa, con la inclinación lateral de la pista ≤ ±15°, ilustrativo); las filas del conjunto activo con media ± DE se mueven hasta ±1 DE (Σz² mínimo). La rodilla derecha apunta como en la FK pero no se separa más de 30° de la dirección del pie (rotación tibial, ilustrativa); el resto lo toma la cadera. Estrechar la estancia (abiertas) solo si la abducción máxima pasa de Martin + 2 DE, como mucho hasta Choi − 1 DE (63 cm). Semiancho del pie 4,5 cm y margen 2 cm: ilustrativos."
+ },
+ "poblaciones": {
+  "pedro2022": "élite (Pedro 2022)",
+  "elliott1989b": "alto rendimiento (Elliott 1989b)",
+  "elliott1989b_gm": "alto rendimiento, grupo Gm (Elliott 1989b)",
+  "martin2021": "avanzados (Martin 2021)",
+  "winter_martin": "aproximación (Winter 2009 + protocolo de Martin 2020)",
+  "elliott_marsh1989": "alto rendimiento (Elliott y Marsh 1989)",
+  "martin2020": "avanzados (Martin 2020)",
+  "caprioli2025": "aficionados (Caprioli 2025)",
+  "caprioli2024": "aficionados (Caprioli 2024)",
+  "choi2005": "resumen (Choi y Kim 2005)",
+  "reid2013": "revisión (Reid 2013, cita a Elliott 1989)",
+  "pedro2026": "alto rendimiento (Pedro 2026)",
+  "roaas1982": "hombres sanos, goniometría pasiva (Roaas y Andersson 1982)"
+ },
+ "restricciones": [
+  {
+   "tipo": "angulo_geom",
+   "kf": "fin_terminacion",
+   "geom": "elev_humero_der",
+   "dof": "hombro_der_abd",
+   "grados": 90,
+   "ref": "terminacion_3x90"
+  },
+  {
+   "tipo": "angulo_geom",
+   "kf": "fin_backswing",
+   "geom": "elev_humero_der",
+   "dof": "hombro_der_abd",
+   "grados": 45.8,
+   "ref": "e89_hombro_bs",
+   "dof2": "hombro_der_flex",
+   "solo_empunadura": [
+    "elliott89"
+   ],
+   "solo_efecto": [
+    "topspin",
+    "plano"
+   ]
+  },
+  {
+   "tipo": "angulo_geom",
+   "kf": "impacto",
+   "geom": "elev_humero_der",
+   "dof": "hombro_der_abd",
+   "grados": 47.6,
+   "ref": "e89_hombro_impacto",
+   "dof2": "hombro_der_flex",
+   "solo_empunadura": [
+    "elliott89"
+   ],
+   "solo_efecto": [
+    "topspin",
+    "plano"
+   ]
+  },
+  {
+   "tipo": "angulo_geom",
+   "kf": "fin_backswing",
+   "geom": "ext_muneca_der",
+   "dof": "muneca_der_ext",
+   "grados": 33.3,
+   "ref": "e89_muneca_bs",
+   "solo_empunadura": [
+    "elliott89"
+   ],
+   "solo_efecto": [
+    "topspin",
+    "plano"
+   ]
+  },
+  {
+   "tipo": "angulo_geom",
+   "kf": "impacto",
+   "geom": "ext_muneca_der",
+   "dof": "muneca_der_ext",
+   "grados": 21.9,
+   "ref": "e89_muneca_impacto",
+   "solo_empunadura": [
+    "elliott89"
+   ],
+   "solo_efecto": [
+    "topspin",
+    "plano"
+   ]
+  }
+ ],
+ "calibracion_modelo": {
+  "hombro_der_rot_offset": 30,
+  "angulo_mango": 5,
+  "nota": "Calibración ILUSTRATIVA del maniquí: el cero de la rotación del húmero del modelo no coincide con el del modelo Visual3D de Pedro 2022, así que a la animación se le suman +30° de rotación externa→interna y el mango va a 5° de la mano, para que la raqueta quede en una posición plausible. Los paneles muestran siempre el valor publicado."
+ },
+ "sin_dato": [
+  "Tobillo (derivado por IK con el pie apoyado)",
+  "Rodilla en preparación y terminación (20–46°, ilustrativo)",
+  "Inclinación del tronco: el signo de Elliott 1989b no es claro (ámbar)",
+  "Ángulos de la terminación (salvo la elevación del húmero ≈90° y el codo ≈90° de Reid 2013, cualitativos)",
+  "Punto de impacto del slice defensivo en estancia abierta",
+  "Distancia lateral del impacto en élite (solo hay aficionados, Caprioli 2025)",
+  "EMG propio del slice y del defensivo",
+  "Topspin: Genevois 2020 solo da dirección (más rotación interna y pronación, menos aducción horizontal en la terminación)",
+  "Tren superior en el drive defensivo",
+  "Sidespin",
+  "'Bola pesada' (heavy ball)",
+  "Brazo izquierdo, cabeza y pies (todo ilustrativo)",
+  "Salida y efecto de la bola (ilustrativos)"
+ ]
+}

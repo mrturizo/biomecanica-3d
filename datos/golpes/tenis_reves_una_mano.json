@@ -1,0 +1,2245 @@
+{
+ "formato": "bio3d-golpe/1",
+ "id": "tenis_reves_una_mano",
+ "motor": "generico",
+ "deporte": "tenis",
+ "nombre": "Revés a una mano · jugador diestro",
+ "lado": "diestro",
+ "estado_fuentes": "parcial",
+ "aviso_golpe": "Revés a una mano: tronco y caderas, codo, muñeca, tiempos del swing, punto de impacto (liftado/plano: Reid y Elliott 2002; Elliott 1989) y, en el cortado, tronco, rodilla delantera, hombro, cara, altura de la bola y trayectoria de la raqueta (Elliott y Christmass 1993/1995) con fuente. Hombro (flexión/abducción/rotación), piernas, preparación y terminación: <b>aproximado, sin fuente</b> (ámbar). Varias definiciones son INTERPRETADAS (se indica en cada fila).",
+ "unidades": {
+  "angulo": "grados",
+  "tiempo": "s respecto al impacto"
+ },
+ "convenciones": {
+  "alineacion": "Ángulo de la línea hombro–hombro (o cadera–cadera) con la línea de fondo, proyectado en el suelo: 0° = paralela, 90° = perpendicular (Reid y Elliott 2002; Genevois 2015, fig. 2). En el simulador, + = girado hacia el lado del revés (tronco_yaw / pelvis_yaw)."
+ },
+ "tabla_referencia": "datos/referencias/tenis_reves_una_mano_refs.json",
+ "t_inicio": -0.75,
+ "t_fin": 0.4,
+ "fases": [
+  {
+   "id": "preparacion",
+   "nombre": "Preparación",
+   "t0": -0.75,
+   "t1": -0.45,
+   "color": "#4fc3f7",
+   "kf": "inicio",
+   "col_musculos": 0,
+   "explicacion": "Giras hombros y caderas hacia la izquierda con la mano izquierda sujetando el cuello de la raqueta (ilustrativo).",
+   "organos": [
+    "Ojos y corteza visual: leen la dirección, la velocidad y el efecto de la bola.",
+    "Sistema vestibular (oído interno) y cerebelo: mantienen el equilibrio mientras giras.",
+    "Corteza motora y ganglios basales: eligen y preparan el patrón del golpe."
+   ]
+  },
+  {
+   "id": "backswing",
+   "nombre": "Backswing",
+   "t0": -0.45,
+   "t1": -0.13,
+   "color": "#81c784",
+   "kf": "fin_backswing",
+   "col_musculos": 0,
+   "explicacion": "Los hombros pasan de la perpendicular: ≈117° frente a ≈90° de las caderas (Reid y Elliott 2002); en el cortado ≈130° (Elliott y Christmass 1995). Es más giro que en el revés a dos manos.",
+   "organos": [
+    "Ojos y corteza visual: leen la dirección, la velocidad y el efecto de la bola.",
+    "Sistema vestibular (oído interno) y cerebelo: mantienen el equilibrio mientras giras.",
+    "Corteza motora y ganglios basales: eligen y preparan el patrón del golpe."
+   ]
+  },
+  {
+   "id": "swing",
+   "nombre": "Swing hacia delante",
+   "t0": -0.13,
+   "t1": -0.004,
+   "color": "#ffb74d",
+   "kf": "pre_impacto",
+   "col_musculos": 1,
+   "explicacion": "El tronco gira menos que en el de dos manos (≈51° de hombros, Reid y Elliott 2002); la velocidad la ponen sobre todo el hombro, el codo (se extiende ≈35°, Wang 1998) y la muñeca. Swing de 0,13–0,17 s.",
+   "organos": [
+    "Médula espinal y nervios periféricos: disparan los músculos en secuencia, de las piernas a la mano.",
+    "Músculos y tendones: almacenan energía elástica en el estiramiento previo y la devuelven.",
+    "Corazón y pulmones: sostienen el esfuerzo (golpe corto, sobre todo anaeróbico)."
+   ]
+  },
+  {
+   "id": "impacto",
+   "nombre": "Impacto",
+   "t0": -0.004,
+   "t1": 0.004,
+   "color": "#e57373",
+   "kf": "impacto",
+   "col_musculos": 1,
+   "explicacion": "La bola va más adelantada que en el de dos manos (≈0,59 m, Reid y Elliott 2002), con el brazo casi recto (≈164° liftado, ≈170° cortado) y los hombros aún de lado a la red.",
+   "organos": [
+    "Médula espinal y nervios periféricos: disparan los músculos en secuencia, de las piernas a la mano.",
+    "Músculos y tendones: almacenan energía elástica en el estiramiento previo y la devuelven.",
+    "Corazón y pulmones: sostienen el esfuerzo (golpe corto, sobre todo anaeróbico)."
+   ]
+  },
+  {
+   "id": "terminacion",
+   "nombre": "Terminación",
+   "t0": 0.004,
+   "t1": 0.4,
+   "color": "#ba68c8",
+   "kf": "fin_terminacion",
+   "col_musculos": 2,
+   "explicacion": "El brazo sigue hacia delante y arriba (liftado) o largo hacia la bola (cortado); el tronco se queda de lado (ilustrativo).",
+   "organos": [
+    "Cerebelo: frena el brazo y la raqueta de forma controlada.",
+    "Músculos posteriores del hombro y del tronco: desaceleran (trabajo excéntrico).",
+    "Sistema vestibular: recupera el equilibrio para el siguiente golpe."
+   ]
+  }
+ ],
+ "keyframes": [
+  {
+   "id": "inicio",
+   "nombre": "Posición de espera",
+   "t": -0.75,
+   "pose": {
+    "pelvis_yaw": [
+     0,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     0,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     10,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "pelvis_tilt": [
+     5,
+     "ilustrativo"
+    ],
+    "cadera_der_flex": [
+     10,
+     "ilustrativo"
+    ],
+    "cadera_der_abd": [
+     0,
+     "ilustrativo"
+    ],
+    "cadera_der_rot": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_der_flex": [
+     25,
+     "ilustrativo"
+    ],
+    "hombro_der_abd": [
+     10,
+     "ilustrativo"
+    ],
+    "hombro_der_rot": [
+     20,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     70,
+     "ilustrativo"
+    ],
+    "antebrazo_pron": [
+     0,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     20,
+     "ilustrativo"
+    ],
+    "muneca_der_desv": [
+     0,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "talon_der": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     45,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     -5,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     95,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.5,
+     "ilustrativo"
+    ],
+    "rodilla": "izq",
+    "flex": [
+     30,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "giro_unidad",
+   "nombre": "Giro de unidad",
+   "t": -0.45,
+   "pose": {
+    "pelvis_yaw": [
+     55,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     80,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     12,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     70,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     20,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     60,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     -10,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     100,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.6,
+     "ilustrativo"
+    ],
+    "rodilla": "izq",
+    "flex": [
+     35,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "backswing_medio",
+   "nombre": "Mitad del backswing",
+   "t": -0.29,
+   "pose": {
+    "pelvis_yaw": [
+     78,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     104,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     12,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     62,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     20,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     58,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     -8,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     97,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "fin_backswing",
+   "nombre": "Fin del backswing",
+   "t": -0.13,
+   "pose": {
+    "pelvis_yaw": [
+     90.1,
+     "r1_caderas_bs_cc"
+    ],
+    "tronco_yaw": [
+     117.2,
+     "r1_hombros_bs_cc"
+    ],
+    "tronco_flex": [
+     12,
+     "ilustrativo"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     51.3,
+     "derivado",
+     "codo del impacto (≈16°) + extensión durante la aceleración (35,3°, Wang 1998 vía Genevois 2015)"
+    ],
+    "muneca_der_ext": [
+     20,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     55,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     -5,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     95,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.65,
+     "ilustrativo",
+     "peso atrás (sin dato)"
+    ],
+    "rodilla": "izq",
+    "flex": [
+     40,
+     "ilustrativo"
+    ]
+   },
+   "nota_tiempo": "Reid y Elliott 2002: swing hacia delante de 0,13 s (cruzado), 0,14 s (paralelo), 0,17 s (paralelo liftado)."
+  },
+  {
+   "id": "pre_impacto",
+   "nombre": "Pre-impacto",
+   "t": -0.035,
+   "pose": {
+    "codo_der_flex": [
+     25,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     22,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     10,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     35,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     30,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "impacto",
+   "nombre": "Impacto",
+   "t": 0.0,
+   "pose": {
+    "pelvis_yaw": [
+     54.2,
+     "derivado",
+     "caderas al fin del backswing (90,1) − giro hasta el impacto (≈35,9) = 54,2° (Reid y Elliott 2002 vía Genevois 2015)"
+    ],
+    "tronco_yaw": [
+     65.8,
+     "derivado",
+     "hombros al fin del backswing (117,2) − giro hasta el impacto (≈51,4) = 65,8° (Reid y Elliott 2002 vía Genevois 2015)"
+    ],
+    "tronco_flex": [
+     12.1,
+     "derivado",
+     "90 − 77,9 (ángulo del tronco, Elliott 1989, cruzado; definición interpretada)"
+    ],
+    "tronco_incl": [
+     0,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     16,
+     "r1_codo_imp_top"
+    ],
+    "muneca_der_ext": [
+     23,
+     "r1_muneca_bc"
+    ],
+    "raqueta_cara": [
+     4.1,
+     "r1_cara_e89_ac"
+    ],
+    "hombro_izq_flex": [
+     -20,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     45,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     20,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.4,
+     "ilustrativo"
+    ],
+    "rodilla": "der",
+    "flex": [
+     30,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "terminacion_media",
+   "nombre": "Terminación (mitad)",
+   "t": 0.15,
+   "pose": {
+    "pelvis_yaw": [
+     40,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     40,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     8,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     15,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     15,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     -35,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     50,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     20,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.35,
+     "ilustrativo"
+    ],
+    "rodilla": "der",
+    "flex": [
+     25,
+     "ilustrativo"
+    ]
+   }
+  },
+  {
+   "id": "fin_terminacion",
+   "nombre": "Fin de la terminación",
+   "t": 0.4,
+   "pose": {
+    "pelvis_yaw": [
+     35,
+     "ilustrativo"
+    ],
+    "tronco_yaw": [
+     30,
+     "ilustrativo"
+    ],
+    "tronco_flex": [
+     5,
+     "ilustrativo"
+    ],
+    "codo_der_flex": [
+     20,
+     "ilustrativo"
+    ],
+    "muneca_der_ext": [
+     10,
+     "ilustrativo"
+    ],
+    "raqueta_cara": [
+     0,
+     "ilustrativo"
+    ],
+    "hombro_izq_flex": [
+     -40,
+     "ilustrativo",
+     "brazo izquierdo: sujeta el cuello y luego se separa hacia atrás para equilibrar (sin dato)"
+    ],
+    "hombro_izq_abd": [
+     50,
+     "ilustrativo"
+    ],
+    "codo_izq_flex": [
+     25,
+     "ilustrativo"
+    ]
+   },
+   "raiz": {
+    "w": [
+     0.32,
+     "ilustrativo"
+    ],
+    "rodilla": "der",
+    "flex": [
+     20,
+     "ilustrativo"
+    ]
+   }
+  }
+ ],
+ "variantes": {
+  "efecto": [
+   {
+    "id": "topspin",
+    "nombre": "Liftado / plano",
+    "por_defecto": true,
+    "nota": "Reid y Elliott 2002 midieron golpes cruzados (AC) y paralelos (DL) de fondo, y paralelos liftados (TDL); el simulador usa AC/DL para la variante «liftado/plano»."
+   },
+   {
+    "id": "slice_bajo",
+    "nombre": "Cortado, bola baja",
+    "nota": "Elliott y Christmass 1993 (actas) y 1995 (resumen): revés cortado a bola baja.",
+    "poses": {
+     "fin_backswing": {
+      "tronco_yaw": [
+       130,
+       "r1s_hombros_bs"
+      ],
+      "pelvis_yaw": [
+       95,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ]
+     },
+     "pre_impacto": {
+      "codo_der_flex": [
+       14,
+       "ilustrativo"
+      ],
+      "muneca_der_ext": [
+       15,
+       "ilustrativo"
+      ]
+     },
+     "impacto": {
+      "tronco_yaw": [
+       90,
+       "r1s_hombros_bajo"
+      ],
+      "pelvis_yaw": [
+       70,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ],
+      "tronco_flex": [
+       29,
+       "derivado",
+       "90 − 61 (ángulo del tronco, Elliott y Christmass 1993; definición interpretada)"
+      ],
+      "codo_der_flex": [
+       10,
+       "r1_codo_imp_slice"
+      ],
+      "muneca_der_ext": [
+       15,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ],
+      "raqueta_cara": [
+       -12,
+       "r1s_cara_bajo"
+      ]
+     },
+     "terminacion_media": {
+      "tronco_yaw": [
+       65,
+       "ilustrativo"
+      ],
+      "pelvis_yaw": [
+       55,
+       "ilustrativo"
+      ]
+     },
+     "fin_terminacion": {
+      "tronco_yaw": [
+       55,
+       "ilustrativo"
+      ],
+      "pelvis_yaw": [
+       50,
+       "ilustrativo"
+      ]
+     }
+    },
+    "raiz": {
+     "impacto": {
+      "w": [
+       0.15,
+       "ilustrativo",
+       "peso sobre el pie delantero (sin dato)"
+      ],
+      "talon_izq": [
+       0.05,
+       "ilustrativo",
+       "talón trasero levantado (sin dato)"
+      ],
+      "rodilla": "der",
+      "flex": [
+       24,
+       "r1s_rodilla_bajo"
+      ]
+     }
+    },
+    "pies": {
+     "der": [
+      [
+       0.05,
+       0,
+       0.4
+      ],
+      "ilustrativo",
+      "pie delantero (sin dato)"
+     ],
+     "izq": [
+      [
+       0.2,
+       0,
+       0.0
+      ],
+      "ilustrativo",
+      "pie trasero más cerca: con la rodilla delantera casi recta la pierna trasera tiene que llegar a su pie (sin dato)"
+     ]
+    },
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": -25.0,
+      "ref": "r1s_tray_bajo",
+      "insignia": "−25° en Elliott y Christmass 1993, sin DE"
+     }
+    ]
+   },
+   {
+    "id": "slice_alto",
+    "nombre": "Cortado, bola alta",
+    "nota": "Elliott y Christmass 1993 (actas) y 1995 (resumen): revés cortado a bola alta.",
+    "poses": {
+     "fin_backswing": {
+      "tronco_yaw": [
+       130,
+       "r1s_hombros_bs"
+      ],
+      "pelvis_yaw": [
+       95,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ]
+     },
+     "pre_impacto": {
+      "codo_der_flex": [
+       14,
+       "ilustrativo"
+      ],
+      "muneca_der_ext": [
+       15,
+       "ilustrativo"
+      ]
+     },
+     "impacto": {
+      "tronco_yaw": [
+       110,
+       "r1s_hombros_alto"
+      ],
+      "pelvis_yaw": [
+       85,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ],
+      "tronco_flex": [
+       23,
+       "derivado",
+       "90 − 67 (ángulo del tronco, Elliott y Christmass 1993; definición interpretada)"
+      ],
+      "codo_der_flex": [
+       10,
+       "r1_codo_imp_slice"
+      ],
+      "muneca_der_ext": [
+       15,
+       "ilustrativo",
+       "sin dato para el cortado"
+      ],
+      "raqueta_cara": [
+       -7,
+       "r1s_cara_alto"
+      ]
+     },
+     "terminacion_media": {
+      "tronco_yaw": [
+       80,
+       "ilustrativo"
+      ],
+      "pelvis_yaw": [
+       70,
+       "ilustrativo"
+      ]
+     },
+     "fin_terminacion": {
+      "tronco_yaw": [
+       70,
+       "ilustrativo"
+      ],
+      "pelvis_yaw": [
+       65,
+       "ilustrativo"
+      ]
+     }
+    },
+    "raiz": {
+     "impacto": {
+      "w": [
+       0.15,
+       "ilustrativo",
+       "peso sobre el pie delantero (sin dato)"
+      ],
+      "talon_izq": [
+       0.07,
+       "ilustrativo",
+       "talón trasero levantado (sin dato)"
+      ],
+      "rodilla": "der",
+      "flex": [
+       5,
+       "r1s_rodilla_alto"
+      ]
+     }
+    },
+    "pies": {
+     "der": [
+      [
+       0.05,
+       0,
+       0.4
+      ],
+      "ilustrativo",
+      "pie delantero (sin dato)"
+     ],
+     "izq": [
+      [
+       0.16,
+       0,
+       0.1
+      ],
+      "ilustrativo",
+      "pie trasero más cerca: con la rodilla delantera casi recta la pierna trasera tiene que llegar a su pie (sin dato)"
+     ]
+    },
+    "restricciones": [
+     {
+      "tipo": "trayectoria_raqueta",
+      "objetivo": true,
+      "grados": 16.0,
+      "ref": "r1s_tray_alto",
+      "insignia": "+16° en Elliott y Christmass 1993, sin DE"
+     }
+    ]
+   }
+  ],
+  "direccion": [
+   {
+    "id": "cruzado",
+    "nombre": "Cruzado",
+    "por_defecto": true,
+    "bola_dir_grados": [
+     -12,
+     "ilustrativo"
+    ]
+   },
+   {
+    "id": "paralelo",
+    "nombre": "Paralelo",
+    "bola_dir_grados": [
+     2,
+     "ilustrativo"
+    ],
+    "solo_si": {
+     "efecto": [
+      "topspin"
+     ]
+    },
+    "aviso_solo_si": "Cortado paralelo: Elliott y Christmass no separan cruzado y paralelo, el cuerpo no cambia (solo la dirección de la bola).",
+    "tiempos": {
+     "fin_backswing": [
+      -0.14,
+      "r1_swing_dl",
+      "swing de 0,14 s en el paralelo (Reid y Elliott 2002)"
+     ]
+    },
+    "poses": {
+     "fin_backswing": {
+      "tronco_yaw": [
+       120.9,
+       "r1_hombros_bs_dl"
+      ],
+      "pelvis_yaw": [
+       88.5,
+       "r1_caderas_bs_dl"
+      ]
+     },
+     "impacto": {
+      "tronco_yaw": [
+       70.6,
+       "derivado",
+       "120,9 − ≈50,3 = 70,6° (Reid y Elliott 2002 vía Genevois 2015)"
+      ],
+      "pelvis_yaw": [
+       58.4,
+       "derivado",
+       "88,5 − ≈30,1 = 58,4° (ídem)"
+      ],
+      "tronco_flex": [
+       13.2,
+       "derivado",
+       "90 − 76,8 (Elliott 1989, paralelo; definición interpretada)"
+      ],
+      "raqueta_cara": [
+       -5.1,
+       "r1_cara_e89_dl"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "por_que": {
+  "efecto": "Liftado/plano: Reid y Elliott 2002 y Elliott 1989. Cortado: Elliott y Christmass 1993/1995 midieron más giro de hombros atrás (≈130°), el tronco más inclinado, la cara abierta, la raqueta bajando (−25°) a bola baja o subiendo (+16°) a bola alta, y la rodilla delantera más flexionada a bola baja (24° frente a 5°). Las caderas del cortado no tienen dato (ilustrativas).",
+  "direccion": "Solo en el liftado/plano: Reid y Elliott 2002 dan el giro de hombros y caderas y la duración del swing (0,13 s cruzado, 0,14 s paralelo); Elliott 1989 da la inclinación del tronco y de la raqueta. En el cortado el cuerpo no cambia porque la fuente no separó la dirección."
+ },
+ "pies": {
+  "der": [
+   [
+    0.05,
+    0,
+    0.4
+   ],
+   "ilustrativo",
+   "pie delantero (derecho) adelantado hacia la red: estancia neutra de revés, sin dato"
+  ],
+  "izq": [
+   [
+    0.3,
+    0,
+    -0.24
+   ],
+   "ilustrativo",
+   "pie trasero (izquierdo), sin dato"
+  ]
+ },
+ "pie_der_yaw": [
+  45,
+  "ilustrativo",
+  "pie delantero más cerrado que en el revés a dos manos, sin dato"
+ ],
+ "apoyo": {
+  "margen_base_m": 0.02,
+  "torsion_rodilla_pie_max": 45
+ },
+ "calibracion_modelo": {
+  "angulo_mango": 5,
+  "nota": "Mismo agarre ilustrativo que el drive."
+ },
+ "cara_dorso": true,
+ "objetivos_raqueta": [
+  {
+   "kf": "inicio",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.58,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.05,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.0,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta delante, ilustrativo",
+   "mano_izq_libre": true,
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "giro_unidad",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.05,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.5,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.25,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta al lado izquierdo, ilustrativo",
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "backswing_medio",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.3,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.62,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.3,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta yendo atrás, ilustrativo",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "backswing_medio",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.3,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.55,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.5,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta yendo atrás y arriba, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "fin_backswing",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.66,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.56,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.23,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta atrás y arriba, ilustrativo",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "fin_backswing",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.69,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.52,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.6,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta atrás y alta para cortar, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "pre_impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.15,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.85,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      0.8,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta llegando desde abajo, ilustrativo",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "pre_impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.05,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.85,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "cadera_der",
+     "m": [
+      0.2,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta llegando desde arriba y atrás, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "pre_impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.05,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.85,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "cadera_der",
+     "m": [
+      0.3,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta llegando desde atrás, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.59,
+      "r1_impacto_delante"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.75,
+      "r1_impacto_lado"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      0.95,
+      "ilustrativo"
+     ]
+    }
+   },
+   "normal": [
+    [
+     0,
+     0,
+     1
+    ],
+    "ilustrativo"
+   ],
+   "peso_normal": 0.05,
+   "fila_punto": "r1_impacto_delante",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "texto": "punto de impacto de Reid y Elliott 2002 (0,59 m delante, 0,75 m al lado del centro de la pelvis, SUPUESTO); altura ilustrativa",
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.55,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.75,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "cadera_der",
+     "m": [
+      -0.054,
+      "r1s_altura_bajo"
+     ]
+    }
+   },
+   "normal": [
+    [
+     0,
+     0,
+     1
+    ],
+    "ilustrativo"
+   ],
+   "peso_normal": 0.05,
+   "peso_ejes": {
+    "x": 0.3,
+    "z": 0.3,
+    "y": 1
+   },
+   "fila_punto_y": true,
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   },
+   "geom_obj": [
+    {
+     "geom": "elev_humero_der",
+     "grados": [
+      54,
+      "r1s_hombro3d_bajo"
+     ],
+     "peso": 1
+    }
+   ],
+   "texto": "altura: 5,4 cm bajo la cadera (Elliott y Christmass 1995); distancias ilustrativas",
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "impacto",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.55,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.75,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "cadera_der",
+     "m": [
+      0.416,
+      "r1s_altura_alto"
+     ]
+    }
+   },
+   "normal": [
+    [
+     0,
+     0,
+     1
+    ],
+    "ilustrativo"
+   ],
+   "peso_normal": 0.05,
+   "peso_ejes": {
+    "x": 0.3,
+    "z": 0.3,
+    "y": 1
+   },
+   "fila_punto_y": true,
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   },
+   "geom_obj": [
+    {
+     "geom": "elev_humero_der",
+     "grados": [
+      60,
+      "r1s_hombro3d_alto"
+     ],
+     "peso": 1
+    }
+   ],
+   "texto": "altura: 41,6 cm sobre la cadera (Elliott y Christmass 1995); distancias ilustrativas",
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "terminacion_media",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.75,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.3,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.5,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta hacia delante y arriba, ilustrativo",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "terminacion_media",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.8,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.5,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      0.95,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "raqueta sigue hacia la bola, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "fin_terminacion",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      0.3,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.1,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.9,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "brazo arriba, ilustrativo",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  },
+  {
+   "kf": "fin_terminacion",
+   "punto": {
+    "z": {
+     "desde": "centro_pelvis",
+     "m": [
+      1.15,
+      "ilustrativo"
+     ]
+    },
+    "x": {
+     "desde": "centro_pelvis",
+     "m": [
+      -0.12,
+      "ilustrativo"
+     ]
+    },
+    "y": {
+     "desde": "suelo",
+     "m": [
+      1.25,
+      "ilustrativo"
+     ]
+    }
+   },
+   "texto": "brazo extendido hacia delante, ilustrativo",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   },
+   "dofs": [
+    "hombro_der_flex",
+    "hombro_der_abd",
+    "hombro_der_rot",
+    "codo_der_flex",
+    "antebrazo_pron",
+    "muneca_der_desv"
+   ]
+  }
+ ],
+ "restricciones": [
+  {
+   "tipo": "trayectoria_raqueta",
+   "objetivo": true,
+   "grados": 44.6,
+   "ref": "r1_pendiente_tdl",
+   "insignia": "≈44,6° derivado de las velocidades de la punta en el paralelo liftado (Reid y Elliott 2002), sin DE",
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "paralelo"
+    ]
+   }
+  }
+ ],
+ "comprobaciones": [
+  {
+   "id": "hombros_bs",
+   "nombre": "Línea de hombros, fin del backswing",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "fin_backswing",
+   "fila": "r1_hombros_bs_cc",
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "cruzado"
+    ]
+   }
+  },
+  {
+   "id": "hombros_bs",
+   "nombre": "Línea de hombros, fin del backswing",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "fin_backswing",
+   "fila": "r1_hombros_bs_dl",
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "paralelo"
+    ]
+   }
+  },
+  {
+   "id": "hombros_bs",
+   "nombre": "Línea de hombros, fin del backswing",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "fin_backswing",
+   "fila": "r1s_hombros_bs",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   }
+  },
+  {
+   "id": "caderas_bs",
+   "nombre": "Línea de caderas, fin del backswing",
+   "medida": "geom",
+   "geom": "yaw_caderas",
+   "kf": "fin_backswing",
+   "fila": "r1_caderas_bs_cc",
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "cruzado"
+    ]
+   }
+  },
+  {
+   "id": "caderas_bs",
+   "nombre": "Línea de caderas, fin del backswing",
+   "medida": "geom",
+   "geom": "yaw_caderas",
+   "kf": "fin_backswing",
+   "fila": "r1_caderas_bs_dl",
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "paralelo"
+    ]
+   }
+  },
+  {
+   "id": "hombros_imp",
+   "nombre": "Línea de hombros al impacto (Elliott 1989, otro estudio)",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "impacto",
+   "fila": "r1_hombros_imp_e89_ac",
+   "comparacion": true,
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "cruzado"
+    ]
+   }
+  },
+  {
+   "id": "hombros_imp",
+   "nombre": "Línea de hombros al impacto (Elliott 1989, otro estudio)",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "impacto",
+   "fila": "r1_hombros_imp_e89_dl",
+   "comparacion": true,
+   "si": {
+    "efecto": [
+     "topspin"
+    ],
+    "direccion": [
+     "paralelo"
+    ]
+   }
+  },
+  {
+   "id": "hombros_imp",
+   "nombre": "Línea de hombros al impacto",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "impacto",
+   "fila": "r1s_hombros_bajo",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   }
+  },
+  {
+   "id": "hombros_imp",
+   "nombre": "Línea de hombros al impacto",
+   "medida": "geom",
+   "geom": "yaw_hombros",
+   "kf": "impacto",
+   "fila": "r1s_hombros_alto",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   }
+  },
+  {
+   "id": "sep_imp",
+   "nombre": "Separación hombros − caderas al impacto",
+   "medida": "geom",
+   "geom": "separacion",
+   "signo_modelo": -1,
+   "kf": "impacto",
+   "fila": "r1_sep_impacto",
+   "comparacion": true,
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "texto": "Stępień 2011: otro estudio"
+  },
+  {
+   "id": "codo_imp",
+   "nombre": "Flexión del codo al impacto",
+   "medida": "geom",
+   "geom": "flex_codo_der",
+   "kf": "impacto",
+   "fila": "r1_codo_imp_top",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   }
+  },
+  {
+   "id": "codo_imp",
+   "nombre": "Flexión del codo al impacto",
+   "medida": "geom",
+   "geom": "flex_codo_der",
+   "kf": "impacto",
+   "fila": "r1_codo_imp_slice",
+   "si": {
+    "efecto": [
+     "slice_bajo",
+     "slice_alto"
+    ]
+   }
+  },
+  {
+   "id": "hombro3d",
+   "nombre": "Ángulo húmero–tronco al impacto",
+   "medida": "geom",
+   "geom": "elev_humero_der",
+   "kf": "impacto",
+   "fila": "r1s_hombro3d_bajo",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   }
+  },
+  {
+   "id": "hombro3d",
+   "nombre": "Ángulo húmero–tronco al impacto",
+   "medida": "geom",
+   "geom": "elev_humero_der",
+   "kf": "impacto",
+   "fila": "r1s_hombro3d_alto",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   }
+  },
+  {
+   "id": "rod_imp",
+   "nombre": "Flexión de la rodilla delantera al impacto",
+   "medida": "geom",
+   "geom": "flex_rodilla_der",
+   "kf": "impacto",
+   "fila": "r1s_rodilla_bajo",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   }
+  },
+  {
+   "id": "rod_imp",
+   "nombre": "Flexión de la rodilla delantera al impacto",
+   "medida": "geom",
+   "geom": "flex_rodilla_der",
+   "kf": "impacto",
+   "fila": "r1s_rodilla_alto",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   }
+  },
+  {
+   "id": "imp_delante",
+   "nombre": "Bola delante del centro de la pelvis, al impacto",
+   "medida": "punto",
+   "eje": "z",
+   "desde": "centro_pelvis",
+   "kf": "impacto",
+   "fila": "r1_impacto_delante",
+   "u": "m",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "texto": "punto de medida SUPUESTO"
+  },
+  {
+   "id": "imp_lado",
+   "nombre": "Bola al lado del centro de la pelvis, al impacto",
+   "medida": "punto",
+   "eje": "x",
+   "desde": "centro_pelvis",
+   "kf": "impacto",
+   "fila": "r1_impacto_lado",
+   "u": "m",
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "texto": "punto de medida SUPUESTO"
+  },
+  {
+   "id": "altura_imp",
+   "nombre": "Altura de la bola respecto a la cadera, al impacto",
+   "medida": "punto",
+   "eje": "y",
+   "desde": "cadera_der",
+   "kf": "impacto",
+   "fila": "r1s_altura_bajo",
+   "u": "m",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   },
+   "texto": "Elliott y Christmass 1995 (resumen)"
+  },
+  {
+   "id": "altura_imp",
+   "nombre": "Altura de la bola respecto a la cadera, al impacto",
+   "medida": "punto",
+   "eje": "y",
+   "desde": "cadera_der",
+   "kf": "impacto",
+   "fila": "r1s_altura_alto",
+   "u": "m",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   },
+   "texto": "Elliott y Christmass 1995 (resumen)"
+  },
+  {
+   "id": "vel_raq",
+   "nombre": "Velocidad de la raqueta (centro de la cabeza) al impacto",
+   "medida": "vel_raqueta",
+   "kf": "impacto",
+   "fila": "r1s_vel_bajo",
+   "u": "m/s",
+   "si": {
+    "efecto": [
+     "slice_bajo"
+    ]
+   },
+   "texto": "el modelo mide el centro de la cabeza; la fuente no precisa el punto"
+  },
+  {
+   "id": "vel_raq",
+   "nombre": "Velocidad de la raqueta (centro de la cabeza) al impacto",
+   "medida": "vel_raqueta",
+   "kf": "impacto",
+   "fila": "r1s_vel_alto",
+   "u": "m/s",
+   "si": {
+    "efecto": [
+     "slice_alto"
+    ]
+   },
+   "texto": "el modelo mide el centro de la cabeza; la fuente no precisa el punto"
+  },
+  {
+   "id": "vel_pelvis",
+   "nombre": "Velocidad angular media de la pelvis (fin del backswing → impacto)",
+   "medida": "vel_ang_media",
+   "geom": "yaw_caderas",
+   "desde": "fin_backswing",
+   "hasta": "impacto",
+   "fila": "r1_vel_pelvis",
+   "u": "°/s",
+   "comparacion": true,
+   "si": {
+    "efecto": [
+     "topspin"
+    ]
+   },
+   "texto": "Akutagawa y Kojima 2005: otro estudio y otra definición del swing"
+  }
+ ],
+ "bola": {
+  "tipo": "bote",
+  "velocidad": [
+   24,
+   "ilustrativo"
+  ],
+  "salida_grados": [
+   8,
+   "ilustrativo"
+  ],
+  "bote_dx": [
+   0.5,
+   "ilustrativo"
+  ]
+ },
+ "musculos": {
+  "niveles_texto": {
+   "1": "baja",
+   "1.5": "baja-moderada",
+   "2": "moderada",
+   "2.5": "moderada-alta",
+   "3": "alta",
+   "-1": "sin EMG (inferido)",
+   "null": "sin dato"
+  },
+  "nota": "Sin niveles de EMG por fase en las fuentes leídas. Ryu et al. 1988 (vía Genevois 2015) describen MÁS actividad de supraespinoso, infraespinoso y deltoides medio en la aceleración del revés plano a una mano (cualitativo, sin niveles).",
+  "lista": [
+   {
+    "id": "supraespinoso",
+    "nombre": "Supraespinoso",
+    "fuente": "Ryu 1988 vía Genevois 2015 (cualitativo)",
+    "niveles": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "infraespinoso",
+    "nombre": "Infraespinoso",
+    "fuente": "Ryu 1988 vía Genevois 2015 (cualitativo)",
+    "niveles": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "deltoides_medio",
+    "nombre": "Deltoides (medio)",
+    "fuente": "Ryu 1988 vía Genevois 2015 (cualitativo)",
+    "niveles": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "triceps",
+    "nombre": "Tríceps braquial",
+    "fuente": "sin dato",
+    "niveles": [
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "id": "extensores_muneca",
+    "nombre": "Extensores de la muñeca",
+    "fuente": "sin dato",
+    "niveles": [
+     null,
+     null,
+     null
+    ]
+   }
+  ]
+ },
+ "cadena_cinetica": {
+  "fuente": "Reid y Elliott 2002; Wang 1998 y Genevois 2015",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/",
+  "picos_velocidad_lineal": [],
+  "eventos": [
+   {
+    "nombre": "Comienza la aceleración horizontal de la raqueta (Reid y Elliott 2002)",
+    "valor": "0,13 s antes del impacto",
+    "t_ms": -130
+   }
+  ],
+  "contribuciones": {
+   "fuente": "Sin porcentajes por segmento en las fuentes leídas: el revés a una mano usa más las rotaciones del brazo (hombro, codo, muñeca) y menos el tronco que el de dos manos (Genevois 2015, cualitativo).",
+   "items": []
+  },
+  "nota_forma": "Cadena abierta: tronco → hombro → codo → muñeca → raqueta (Reid y Elliott 2002; Stępień 2011).",
+  "brillos": [
+   [
+    "raqueta",
+    -2
+   ]
+  ]
+ },
+ "fuerzas": {
+  "frs_fuente": "Sin dato de fuerzas del suelo para el revés en las fuentes leídas",
+  "conversion": "—",
+  "nota": "No se dibuja ninguna fuerza."
+ },
+ "angulos": [
+  {
+   "id": "hombros_linea",
+   "en_3d": true,
+   "nombre": "Línea de hombros vs. línea de fondo",
+   "dof": "tronco_yaw",
+   "geom": "yaw_hombros",
+   "articulacion": "hombro_izq",
+   "conv": "0° = paralela a la línea de fondo; + = girada hacia el lado del revés (Reid y Elliott 2002)",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "r1_hombros_bs_cc",
+     "si": {
+      "direccion": [
+       "cruzado"
+      ]
+     }
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "r1_hombros_bs_dl",
+     "si": {
+      "direccion": [
+       "paralelo"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pelvis_linea",
+   "en_3d": true,
+   "nombre": "Línea de caderas vs. línea de fondo",
+   "dof": "pelvis_yaw",
+   "geom": "yaw_caderas",
+   "articulacion": "cadera_izq",
+   "conv": "misma convención que los hombros",
+   "refs": [
+    {
+     "evento": "fin_backswing",
+     "fila": "r1_caderas_bs_cc",
+     "si": {
+      "direccion": [
+       "cruzado"
+      ]
+     }
+    },
+    {
+     "evento": "fin_backswing",
+     "fila": "r1_caderas_bs_dl",
+     "si": {
+      "direccion": [
+       "paralelo"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "separacion",
+   "en_3d": false,
+   "nombre": "Separación hombros–caderas",
+   "dof": "@geom",
+   "geom": "separacion",
+   "signo_modelo": -1,
+   "articulacion": "cuello",
+   "dof_origen": "tronco_yaw",
+   "conv": "hombros − caderas (+ = hombros más girados hacia el revés)",
+   "refs": []
+  },
+  {
+   "id": "codo_flex",
+   "en_3d": true,
+   "nombre": "Flexión de codo derecho",
+   "dof": "codo_der_flex",
+   "geom": "flex_codo_der",
+   "articulacion": "codo_der",
+   "conv": "flexión = 180° − ángulo incluido",
+   "refs": []
+  },
+  {
+   "id": "muneca_ext",
+   "en_3d": false,
+   "nombre": "Extensión de muñeca derecha",
+   "dof": "muneca_der_ext",
+   "articulacion": "muneca_der",
+   "conv": "extensión (dorsiflexión) positiva",
+   "refs": []
+  },
+  {
+   "id": "rodilla_der",
+   "en_3d": true,
+   "nombre": "Flexión de rodilla derecha (delantera)",
+   "dof": "@geom",
+   "geom": "flex_rodilla_der",
+   "dof_origen": "@ik",
+   "articulacion": "rodilla_der",
+   "conv": "IK hacia el pie (resultado de la altura de la pelvis)",
+   "refs": []
+  },
+  {
+   "id": "rodilla_izq",
+   "en_3d": true,
+   "nombre": "Flexión de rodilla izquierda (trasera)",
+   "dof": "@geom",
+   "geom": "flex_rodilla_izq",
+   "dof_origen": "@ik",
+   "articulacion": "rodilla_izq",
+   "conv": "IK hacia el pie",
+   "refs": []
+  },
+  {
+   "id": "hombro_flex",
+   "en_3d": false,
+   "nombre": "Flexión de hombro derecho",
+   "dof": "hombro_der_flex",
+   "articulacion": "hombro_der",
+   "conv": "flexión positiva (la elige el ajuste del brazo hacia el objetivo de raqueta)",
+   "refs": []
+  },
+  {
+   "id": "hombro_abd",
+   "en_3d": false,
+   "nombre": "Abducción de hombro derecho",
+   "dof": "hombro_der_abd",
+   "articulacion": "hombro_der",
+   "conv": "abducción positiva, aducción (brazo cruzado) negativa",
+   "refs": []
+  },
+  {
+   "id": "trayectoria_raqueta",
+   "en_3d": true,
+   "nombre": "Pendiente de la raqueta al llegar al impacto",
+   "dof": "@trayectoria",
+   "articulacion": "raqueta",
+   "conv": "ángulo de la velocidad de la cabeza respecto a la horizontal (+ = subiendo)",
+   "refs": []
+  },
+  {
+   "id": "cara_raqueta",
+   "en_3d": false,
+   "nombre": "Inclinación de la cara de la raqueta",
+   "dof": "raqueta_cara",
+   "articulacion": "raqueta",
+   "conv": "+ cerrada / − abierta",
+   "refs": []
+  }
+ ],
+ "poblaciones": {},
+ "sin_dato": [
+  "Flexión, abducción y rotación del hombro: elegidas por un ajuste para llevar la bola al punto de impacto (ilustrativas).",
+  "Caderas del cortado.",
+  "Tiempos de la preparación y la terminación, y duración del swing del cortado.",
+  "Altura del impacto en el liftado (0,95 m) y distancias del impacto en el cortado.",
+  "Pendiente de la raqueta en el liftado cruzado.",
+  "Mano izquierda (suelta del cuello de la raqueta: no se modela, queda colgando)."
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "escenario": "enlace",
+ "arg": "https://www.instagram.com/reel/DESktNMCvX6/",
+ "errores_consola": [],
+ "servidor": "Servidor local listo · enlaces con yt-dlp 2026.11.23",
+ "descarga": {
+  "id": "b93c15cadcc2",
+  "estado": "listo",
+  "progreso": 100,
+  "video": "/videos_temporales/b93c15cadcc2.mp4",
+  "titulo": "Video by tennismedia_ir",
+  "autor": "Tennis Media",
+  "duracion": null,
+  "alto": 640,
+  "fps": null,
+  "codec": "avc1.4d001e"
+ },
+ "error_descarga": null,
+ "estado_video": "Video by tennismedia_ir (Instagram · Tennis Media) · 10,57 s · 360×640",
+ "peticiones_fallidas": [
+  "http://localhost:8786/modelos/pose_landmarker_full.task · net::ERR_ABORTED"
+ ],
+ "segundos_deteccion": 94.8,
+ "resumen": {
+  "inventados": [
+   "pierna/pie izquierdo",
+   "pierna/pie derecho"
+  ],
+  "cuadros": 132,
+  "total": 136,
+  "escala": 1.2086101365329158,
+  "errorMediana": 0.11040018256008644,
+  "errorP90": 0.1325981037748449,
+  "errorAngMediana": 3.1580892787411607,
+  "errorAngP90": 22.83633951722076,
+  "errorAngPorSegmento": {
+   "hombro_der→codo_der": 0,
+   "codo_der→muneca_der": 0,
+   "hombro_izq→codo_izq": 0,
+   "codo_izq→muneca_izq": 0,
+   "cadera_der→rodilla_der": 5.000777990615658,
+   "rodilla_der→tobillo_der": 6.174527738611125,
+   "cadera_izq→rodilla_izq": 22.85799077300436,
+   "rodilla_izq→tobillo_izq": 19.93808107459073,
+   "hombro_der→hombro_izq": 4.268442151658199,
+   "cadera_der→cadera_izq": 10.034231453408433
+  },
+  "golpes": [
+   {
+    "t": 8.966666666666667,
+    "v": 1.7670920123186138
+   }
+  ],
+  "segundos": 93.75510000000149,
+  "delegado": "GPU"
+ },
+ "error_deteccion": null,
+ "calidad": "Pose en 132/136 cuadros (97 %) · 30 cuadros/s · GPU\nEscala al modelo ×1,209 · ajuste modelo↔puntos: dirección de los segmentos mediana 3,2°, p90 22,8°; posición mediana 11,0 cm (incluye que MediaPipe da hombros y caderas más anchos que el modelo)\n12 de 33 puntos con cuadros rellenados (visibilidad < 0,3).\n⚠ 5 puntos nunca se vieron con claridad en el tramo (fuera del cuadro o tapados: pierna/pie izquierdo, pierna/pie derecho). Su movimiento lo adivina el detector: no lo tomes como real. El ajuste mide cuánto se separa el modelo de los puntos de MediaPipe, NO la exactitud frente a la realidad.",
+ "golpe_capturado": {
+  "t": 8.966666666666667,
+  "v": 1.7670920123186138
+ },
+ "capturas": [
+  "instagram_maniqui_lateral_t8.52.png",
+  "instagram_maniqui_lateral_t8.77.png",
+  "instagram_maniqui_lateral_t8.97.png",
+  "instagram_maniqui_lateral_t9.17.png",
+  "instagram_maniqui_frontal_t8.77.png",
+  "instagram_maniqui_frontal_t8.97.png",
+  "instagram_jugador_lateral_t8.77.png",
+  "instagram_jugador_lateral_t8.97.png",
+  "instagram_anatomia_lateral_t8.77.png",
+  "instagram_anatomia_lateral_t8.97.png"
+ ],
+ "play_t": 9.4686,
+ "suavizado_0": {
+  "cm_mediana": 11.002348014358347,
+  "grados_mediana": 3.098867450770923,
+  "grados_p90": 22.758323352846052
+ },
+ "suavizado_3": {
+  "cm_mediana": 11.051221084511704,
+  "grados_mediana": 2.7978737973211434,
+  "grados_p90": 22.98377429485683
+ }
+}

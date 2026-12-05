@@ -1,0 +1,13 @@
+captura saque_foot_back_mer_maniqui_frente.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_back_mer_maniqui_lado.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_back_mer_anatomia_frente.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_back_mer_anatomia_lado.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_back_mer_jugador_frente.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_back_mer_jugador_lado.png: {"estancia": "foot_back"} · fallos físicos 0
+captura saque_foot_up_mer_maniqui_frente.png: {"estancia": "foot_up"} · fallos físicos 0
+captura saque_foot_up_mer_maniqui_lado.png: {"estancia": "foot_up"} · fallos físicos 0
+captura saque_foot_up_mer_anatomia_frente.png: {"estancia": "foot_up"} · fallos físicos 0
+captura saque_foot_up_mer_anatomia_lado.png: {"estancia": "foot_up"} · fallos físicos 0
+captura saque_foot_up_mer_jugador_frente.png: {"estancia": "foot_up"} · fallos físicos 0
+captura saque_foot_up_mer_jugador_lado.png: {"estancia": "foot_up"} · fallos físicos 0
+errores de consola: 0

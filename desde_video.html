@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador 3D · Desde video (v1.0)</title>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/desde_video.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="dv">
+<header>
+  <div class="marca">Biomecánica 3D <span>· desde video (v1.0)</span></div>
+  <a class="boton" href="index.html" title="Golpes del simulador con datos publicados (v0.9)">← Golpes con fuente</a>
+  <span id="dvServidor" class="nota"></span>
+</header>
+<div id="dvAviso"><b>Pose APROXIMADA (una sola cámara).</b> El movimiento sale de MediaPipe Pose sobre el video, no de las fuentes del
+  simulador ni de un laboratorio: la profundidad y los giros hacia la cámara son poco fiables, las partes tapadas se rellenan
+  interpolando, <b>la raqueta no se detecta</b> (sigue a la mano con el agarre ilustrativo), el modelo no se desplaza por la pista y
+  los pies se apoyan en el suelo en cada cuadro (un salto no se ve). Los ángulos no son medidas.</div>
+<main class="dvMain">
+  <aside id="dvPanel">
+    <h3>1 · Video</h3>
+    <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube o Instagram"><button id="dvBajar">Bajar</button></div>
+    <div class="fila">
+      <label class="boton" title="Un video de tu equipo: no se sube a ningún lado">Archivo local…<input type="file" id="dvArchivo" accept="video/*" hidden></label>
+      <button id="dvEjemplo" title="Clip con licencia libre (CC BY-SA 2.5 CO, Coldeportes)">Clip de ejemplo</button>
+    </div>
+    <p id="dvEstadoVideo" class="nota">Sin video.</p>
+    <p class="nota legal">Los enlaces se bajan con yt-dlp a una carpeta temporal de tu computador (≤720p, sin audio) y se borran al cerrar
+      la ventana del servidor. Uso personal: respeta los términos de YouTube/Instagram y los derechos del autor; no publiques el
+      video ni el resultado sin permiso. Instagram suele pedir sesión: si falla, guarda el video y usa «Archivo local».</p>
+    <h3>2 · Tramo y detección</h3>
+    <div class="fila"><label>Inicio <input id="dvIni" type="number" step="0.01" min="0" value="0"> s</label><button id="dvMarcarIni" title="Usar el cuadro que se ve ahora">⇤ aquí</button></div>
+    <div class="fila"><label>Fin <input id="dvFin" type="number" step="0.01" min="0" value="0"> s</label><button id="dvMarcarFin" title="Usar el cuadro que se ve ahora">aquí ⇥</button></div>
+    <div class="fila"><label>Cuadros por segundo <select id="dvFps"><option value="15">15</option><option value="30" selected>30</option><option value="60">60</option></select></label></div>
+    <div class="fila"><label title="Dónde estaba la cámara respecto al jugador">Cámara <select id="dvCamara">
+      <option value="atras">detrás del jugador</option><option value="frente">delante (desde la red)</option>
+      <option value="lateral_derecha">a su derecha</option><option value="lateral_izquierda">a su izquierda</option></select></label></div>
+    <div class="fila"><label title="El modelo es diestro: si el jugador es zurdo, se refleja para que la raqueta vaya en su mano"><input type="checkbox" id="dvZurdo"> Jugador zurdo (reflejar)</label></div>
+    <button id="dvDetectar" class="principal" disabled>Detectar pose y replicar</button>
+    <div id="dvProgreso" hidden><progress max="1" value="0"></progress> <span></span></div>
+    <h3>3 · Reproducción</h3>
+    <div class="fila"><button id="dvPlay" disabled>▶ Play</button><button id="dvAtras" title="Cuadro anterior">◀|</button><button id="dvAdelante" title="Cuadro siguiente">|▶</button>
+      <label>Velocidad <select id="dvVel"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="1">1×</option></select></label></div>
+    <div class="fila"><label><input type="checkbox" id="dvBucle" checked> Repetir el tramo</label></div>
+    <div class="fila"><label title="Suavizado temporal gaussiano de los puntos (en cuadros). 0 = sin suavizar">Suavizado <input type="range" id="dvSuave" min="0" max="5" step="0.5" value="1.5"> <span id="dvSuaveV">1,5</span></label></div>
+    <div class="fila"><label title="Corrige a mano la dirección de la cámara">Giro fino <input type="range" id="dvGiro" min="-90" max="90" step="1" value="0"> <span id="dvGiroV">0°</span></label></div>
+    <div id="dvGolpes"></div>
+    <h3>Capas</h3>
+    <div class="fila capas">
+      <label><input type="checkbox" id="dc_maniqui" checked> Maniquí</label>
+      <label><input type="checkbox" id="dc_anatomia"> Anatomía (BodyParts3D)</label>
+      <label><input type="checkbox" id="dc_jugador"> Jugador vestido</label>
+      <label><input type="checkbox" id="dc_raqueta" checked> Raqueta (sigue a la mano)</label>
+      <label><input type="checkbox" id="dc_puntos" checked> Puntos detectados (naranja)</label>
+      <label><input type="checkbox" id="dc_esq2d" checked> Esqueleto sobre el video</label>
+    </div>
+    <p id="dvEstadoCapas" class="nota"></p>
+    <h3>Vista 3D</h3>
+    <div class="fila vistas"><button data-vista="lateral">Lateral</button><button data-vista="frontal">Frontal</button><button data-vista="atras">Atrás</button><button data-vista="tres_cuartos">3/4</button><button data-vista="superior">Superior</button></div>
+    <h3>Calidad</h3>
+    <div id="dvCalidad" class="nota">—</div>
+    <div class="fila"><button id="dvExportar" disabled title="Landmarks 3D por cuadro (formato bio3d-captura/1, ver docs/FORMATO_CAPTURA.md)">Exportar captura (.json)</button></div>
+  </aside>
+  <section id="dvVideoCol">
+    <div class="dvCaja"><video id="dvVideo" playsinline muted preload="auto"></video><canvas id="dvLienzo"></canvas></div>
+    <div id="dvCredito" class="nota"></div>
+  </section>
+  <section id="dvModeloCol"><div id="vista3d"></div><div id="dvInfo3d"></div></section>
+</main>
+<footer class="dvPie">
+  <input type="range" id="dvTiempo" min="0" max="1" step="0.001" value="0" disabled>
+  <span id="dvLblTiempo">t = —</span>
+</footer>
+<script src="video.bundle.js"></script>
+</body>
+</html>

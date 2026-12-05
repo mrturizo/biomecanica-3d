@@ -1,0 +1,47 @@
+captura reves2_maniqui_frente.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves2_maniqui_lado.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves2_anatomia_frente.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves2_anatomia_lado.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves2_jugador_frente.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves2_jugador_lado.png: golpe tenis_reves_dos_manos {"direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_maniqui_frente.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_maniqui_lado.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_anatomia_frente.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_anatomia_lado.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_jugador_frente.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_topspin_jugador_lado.png: golpe tenis_reves_una_mano {"efecto": "topspin", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_maniqui_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_maniqui_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_anatomia_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_anatomia_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_jugador_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_bajo_jugador_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_bajo", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_maniqui_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_maniqui_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_anatomia_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_anatomia_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_jugador_frente.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura reves1_slice_alto_jugador_lado.png: golpe tenis_reves_una_mano {"efecto": "slice_alto", "direccion": "cruzado"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_maniqui_frente.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_maniqui_lado.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_anatomia_frente.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_anatomia_lado.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_jugador_frente.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_back_jugador_lado.png: golpe tenis_saque {"estancia": "foot_back"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_maniqui_frente.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_maniqui_lado.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_anatomia_frente.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_anatomia_lado.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_jugador_frente.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura saque_foot_up_jugador_lado.png: golpe tenis_saque {"estancia": "foot_up"} · fallos físicos 0 · aviso visible True
+captura drive_jugador_frente.png: golpe tenis_drive_diestro {"efecto": "topspin", "estancia": "neutra_ataque", "direccion": "cruzado", "empunadura": "pedro"} · fallos físicos 0 · aviso visible False
+captura drive_jugador_lado.png: golpe tenis_drive_diestro {"efecto": "topspin", "estancia": "neutra_ataque", "direccion": "cruzado", "empunadura": "pedro"} · fallos físicos 0 · aviso visible False
+«Qué cambió» revés a una mano topspin→slice_bajo: fantasma True · texto: '×\nEfecto / trayectoria: Liftado / plano → Cortado, bola baja\nCuerpo: 15,8 cm de media, máx. 41,0 cm (muñeca der., Fin de la terminación) · raqueta: máx. 111,4 cm (Fin de la terminación)\nLiftado/plano: Reid y Elliott 2002 y Elliott 1989. Cortado: Elliott y Christmass 1993/1995 midieron más giro de ho'
+slice_bajo + paralelo: opciones ['Cruzado', 'Paralelo (con esta combinación solo cambia la bola: la fuente no lo midió)'] · «Qué cambió»: '×\nDirección: Cruzado → Paralelo\nEl cuerpo prácticamente no cambia (máx. 0,0 cm) · raqueta: máx. 0,0 cm\nSolo en el liftado/plano: Reid y Elliott 2002 dan el giro de hombros y caderas y la duración del '
+«Qué cambió» revés a dos manos cruzado→paralelo: '×\nDirección: Cruzado → Paralelo\nCuerpo: 1,4 cm de media, máx. 15,1 cm (mano izq., Fin del backswing) · raqueta: máx. 11,3 cm (Fin del backswing)\nReid y Elliott 2002 (vía Genevois 2015) dan, para el cruzado y el paralelo,'
+selector de golpes → tenis_drive_diestro (motor Hs) · fallos físicos 0 · play y pestañas sin errores hasta aquí: True
+selector de golpes → tenis_reves_dos_manos (motor Ma) · fallos físicos 0 · play y pestañas sin errores hasta aquí: True
+selector de golpes → tenis_reves_una_mano (motor Ma) · fallos físicos 0 · play y pestañas sin errores hasta aquí: True
+selector de golpes → tenis_saque (motor Ma) · fallos físicos 0 · play y pestañas sin errores hasta aquí: True
+panel de vídeo local (saque, vídeo sintético /tmp/sintetico.webm): cargado True
+errores de consola: 0

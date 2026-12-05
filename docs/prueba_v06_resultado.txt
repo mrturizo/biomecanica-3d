@@ -1,0 +1,204 @@
+# node herramientas/prueba_v06.mjs todo · 2026-11-30T07:37:20.060Z
+combinaciones: 96 · 864 ms por combinación
+FÍSICAS (duras, cuadro a cuadro a 240 Hz): combinaciones con alguna que falla: 0
+  pelvis dentro de la base (margen 2 cm): distancia mínima al borde en todas las combinaciones 2 cm (topspin neutra_ataque paralelo pedro, t = -0.279 s)
+  rodilla derecha backswing→impacto: re-flexión máxima 0.001° (topspin neutra_ataque cruzado elliott89)
+  velocidad pico horizontal de la cadera derecha (backswing→impacto): 0.86–2.08 m/s (máx. en topspin neutra_ataque paralelo pedro) · Landlinger 2010a 1,4–1,5 · Pedro 2026 ≈0,5
+  pelvis que retrocede respecto a la red (> 0,5 cm): 0 combinaciones
+  etapas del apoyo: {"neutra_ataque: sin_solucion":32,"abierta_ataque: ninguno":32,"abierta_defensiva: ninguno":32}
+pendiente no alcanzada (objetivo sin DE): 8
+  globo neutra_ataque cruzado elliott89: objetivo 70°, modelo 62.4°
+  globo neutra_ataque paralelo elliott89: objetivo 70°, modelo 62.5°
+  globo abierta_ataque cruzado elliott89: objetivo 70°, modelo 63.1°
+  globo abierta_ataque paralelo elliott89: objetivo 70°, modelo 63.1°
+  slice neutra_ataque cruzado elliott89: objetivo -19.5°, modelo -8.1°
+  slice neutra_ataque paralelo elliott89: objetivo -19.5°, modelo -7.2°
+  slice abierta_ataque cruzado elliott89: objetivo -19.5°, modelo -5.6°
+  slice abierta_ataque paralelo elliott89: objetivo -19.5°, modelo -5.6°
+COMPROBACIONES (recuento separado):
+  ROJOS (|z| > 2, conjunto activo): 76 {"cad_bs":12,"cad_abd":64}
+  ÁMBAR CON z (1 < |z| ≤ 2): 12 {"cad_bs":12}
+  ÁMBAR FUERA DE RANGO PUBLICADO: 0 {}
+  AJUSTES (por alcance / antepié, aparte): 0 {}
+  VIOLETA (otro estudio o población): 352 {"delante":16,"lateral":96,"altura51":32,"vel_cadera":96,"ancho":64,"rodD_bs":8,"cad_bs":8,"rodI_bs":8,"rodD_imp":8,"cad_imp":8,"rodI_imp":8}
+  SIN DE (objetivos): 368 {"pendiente":96,"altura":64,"pelvis_red":96,"tronco":96,"dir":16}
+  GRISES (ilustrativo, derivado o sin dato; no cuentan): 448 {"ancho":32,"talon":96,"incl_lat":96,"cad_imp":64,"rodI":64,"delante":32,"dir":32,"altura":32}
+  VERDES: 312 (|z| ≤ 1: 248 {"rodD_bs":24,"rodI_bs":24,"rodD_imp":24,"cad_imp":24,"rodI_imp":24,"rodD_max":64,"cad_max":64} · dentro de rango publicado: 64 {"rodD_imp":64})
+FILAS DE ÁNGULOS en sus cuadros clave:
+  ROJOS: 76 {"cadera_der_flex@fin_backswing":12,"cadera_der_abd@fin_backswing":64}
+  ÁMBAR CON z: 12 {"cadera_der_flex@fin_backswing":12} · ÁMBAR fuera de rango publicado: 0 {}
+  VIOLETA: 1054 · SIN DE: 648 · GRISES: 0 · VERDES: 1442 (|z| ≤ 1: 1378, dentro de rango: 64)
+combinaciones con rojo o físicas que fallan:
+  topspin neutra_ataque cruzado pedro: cad_bs=32.5 (z -2.12)
+  topspin neutra_ataque cruzado elliott89: cad_bs=32.5 (z -2.12)
+  topspin neutra_ataque cruzado eastern: cad_bs=32.5 (z -2.12)
+  topspin neutra_ataque cruzado western: cad_bs=32.5 (z -2.12)
+  topspin abierta_ataque cruzado pedro: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque cruzado elliott89: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque cruzado eastern: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque cruzado western: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque paralelo pedro: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque paralelo elliott89: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque paralelo eastern: cad_abd=38.1 (z 2.87)
+  topspin abierta_ataque paralelo western: cad_abd=38.1 (z 2.87)
+  topspin abierta_defensiva cruzado pedro: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva cruzado elliott89: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva cruzado eastern: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva cruzado western: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva paralelo pedro: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva paralelo elliott89: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva paralelo eastern: cad_abd=54.7 (z 2.96)
+  topspin abierta_defensiva paralelo western: cad_abd=54.7 (z 2.96)
+  plano neutra_ataque cruzado pedro: cad_bs=32.5 (z -2.12)
+  plano neutra_ataque cruzado elliott89: cad_bs=32.5 (z -2.12)
+  plano neutra_ataque cruzado eastern: cad_bs=32.5 (z -2.12)
+  plano neutra_ataque cruzado western: cad_bs=32.5 (z -2.12)
+  plano abierta_ataque cruzado pedro: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque cruzado elliott89: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque cruzado eastern: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque cruzado western: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque paralelo pedro: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque paralelo elliott89: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque paralelo eastern: cad_abd=38.1 (z 2.87)
+  plano abierta_ataque paralelo western: cad_abd=38.1 (z 2.87)
+  plano abierta_defensiva cruzado pedro: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva cruzado elliott89: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva cruzado eastern: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva cruzado western: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva paralelo pedro: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva paralelo elliott89: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva paralelo eastern: cad_abd=54.7 (z 2.96)
+  plano abierta_defensiva paralelo western: cad_abd=54.7 (z 2.96)
+  globo neutra_ataque cruzado pedro: cad_bs=32.5 (z -2.12)
+  globo neutra_ataque cruzado elliott89: cad_bs=32.5 (z -2.12)
+  globo neutra_ataque cruzado eastern: cad_bs=32.5 (z -2.12)
+  globo neutra_ataque cruzado western: cad_bs=32.5 (z -2.12)
+  globo abierta_ataque cruzado pedro: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque cruzado elliott89: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque cruzado eastern: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque cruzado western: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque paralelo pedro: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque paralelo elliott89: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque paralelo eastern: cad_abd=38.1 (z 2.87)
+  globo abierta_ataque paralelo western: cad_abd=38.1 (z 2.87)
+  globo abierta_defensiva cruzado pedro: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva cruzado elliott89: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva cruzado eastern: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva cruzado western: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva paralelo pedro: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva paralelo elliott89: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva paralelo eastern: cad_abd=54.7 (z 2.96)
+  globo abierta_defensiva paralelo western: cad_abd=54.7 (z 2.96)
+  slice abierta_ataque cruzado pedro: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque cruzado elliott89: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque cruzado eastern: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque cruzado western: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque paralelo pedro: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque paralelo elliott89: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque paralelo eastern: cad_abd=38.1 (z 2.87)
+  slice abierta_ataque paralelo western: cad_abd=38.1 (z 2.87)
+  slice abierta_defensiva cruzado pedro: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva cruzado elliott89: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva cruzado eastern: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva cruzado western: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva paralelo pedro: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva paralelo elliott89: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva paralelo eastern: cad_abd=54.7 (z 2.96)
+  slice abierta_defensiva paralelo western: cad_abd=54.7 (z 2.96)
+SONDAS por combinación:
+  topspin neutra_ataque cruzado pedro            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  topspin neutra_ataque cruzado elliott89        base mín 2 cm · v cadera der. 2.02 m/s (3D 2.02) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.4°
+  topspin neutra_ataque cruzado eastern          base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  topspin neutra_ataque cruzado western          base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  topspin neutra_ataque paralelo pedro           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  topspin neutra_ataque paralelo elliott89       base mín 2 cm · v cadera der. 2.06 m/s (3D 2.06) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.5°
+  topspin neutra_ataque paralelo eastern         base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  topspin neutra_ataque paralelo western         base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  topspin abierta_ataque cruzado pedro           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque cruzado elliott89       base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque cruzado eastern         base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque cruzado western         base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque paralelo pedro          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque paralelo elliott89      base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque paralelo eastern        base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_ataque paralelo western        base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  topspin abierta_defensiva cruzado pedro        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva cruzado elliott89    base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva cruzado eastern      base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva cruzado western      base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva paralelo pedro       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva paralelo elliott89   base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva paralelo eastern     base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  topspin abierta_defensiva paralelo western     base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano neutra_ataque cruzado pedro              base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  plano neutra_ataque cruzado elliott89          base mín 2 cm · v cadera der. 2.02 m/s (3D 2.02) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.4°
+  plano neutra_ataque cruzado eastern            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  plano neutra_ataque cruzado western            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  plano neutra_ataque paralelo pedro             base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  plano neutra_ataque paralelo elliott89         base mín 2 cm · v cadera der. 2.06 m/s (3D 2.06) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.5°
+  plano neutra_ataque paralelo eastern           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  plano neutra_ataque paralelo western           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  plano abierta_ataque cruzado pedro             base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque cruzado elliott89         base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque cruzado eastern           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque cruzado western           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque paralelo pedro            base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque paralelo elliott89        base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque paralelo eastern          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_ataque paralelo western          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  plano abierta_defensiva cruzado pedro          base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva cruzado elliott89      base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva cruzado eastern        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva cruzado western        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva paralelo pedro         base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva paralelo elliott89     base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva paralelo eastern       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  plano abierta_defensiva paralelo western       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo neutra_ataque cruzado pedro              base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  globo neutra_ataque cruzado elliott89          base mín 2 cm · v cadera der. 2.02 m/s (3D 2.02) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.4°
+  globo neutra_ataque cruzado eastern            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  globo neutra_ataque cruzado western            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  globo neutra_ataque paralelo pedro             base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  globo neutra_ataque paralelo elliott89         base mín 2 cm · v cadera der. 2.06 m/s (3D 2.06) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.5°
+  globo neutra_ataque paralelo eastern           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  globo neutra_ataque paralelo western           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  globo abierta_ataque cruzado pedro             base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque cruzado elliott89         base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque cruzado eastern           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque cruzado western           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque paralelo pedro            base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque paralelo elliott89        base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque paralelo eastern          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_ataque paralelo western          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  globo abierta_defensiva cruzado pedro          base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva cruzado elliott89      base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva cruzado eastern        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva cruzado western        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva paralelo pedro         base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva paralelo elliott89     base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva paralelo eastern       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  globo abierta_defensiva paralelo western       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice neutra_ataque cruzado pedro              base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  slice neutra_ataque cruzado elliott89          base mín 2 cm · v cadera der. 2.02 m/s (3D 2.02) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.4°
+  slice neutra_ataque cruzado eastern            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  slice neutra_ataque cruzado western            base mín 2 cm · v cadera der. 2.03 m/s (3D 2.03) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 65.4° · máx flex. cadera 40.5° · máx abd. cadera 28.6°
+  slice neutra_ataque paralelo pedro             base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  slice neutra_ataque paralelo elliott89         base mín 2 cm · v cadera der. 2.06 m/s (3D 2.06) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.5°
+  slice neutra_ataque paralelo eastern           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  slice neutra_ataque paralelo western           base mín 2 cm · v cadera der. 2.08 m/s (3D 2.08) · Δz pelvis -0.2 cm · re-flexión rodilla 0° · máx rodilla 79.4° · máx flex. cadera 39.7° · máx abd. cadera 35.6°
+  slice abierta_ataque cruzado pedro             base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque cruzado elliott89         base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque cruzado eastern           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque cruzado western           base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque paralelo pedro            base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque paralelo elliott89        base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque paralelo eastern          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_ataque paralelo western          base mín 2 cm · v cadera der. 0.86 m/s (3D 0.87) · Δz pelvis -0.1 cm · re-flexión rodilla 0° · máx rodilla 69.9° · máx flex. cadera 59.3° · máx abd. cadera 38.1°
+  slice abierta_defensiva cruzado pedro          base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva cruzado elliott89      base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva cruzado eastern        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva cruzado western        base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva paralelo pedro         base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva paralelo elliott89     base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva paralelo eastern       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°
+  slice abierta_defensiva paralelo western       base mín 2 cm · v cadera der. 1.71 m/s (3D 1.72) · Δz pelvis 0.2 cm · re-flexión rodilla 0° · máx rodilla 85.5° · máx flex. cadera 72° · máx abd. cadera 54.7°

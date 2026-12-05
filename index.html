@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador 3D · Biomecánica del drive de tenis</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header>
+  <div class="marca">Biomecánica 3D <span>· simulador interactivo</span></div>
+  <label>Golpe <select id="selGolpe"></select></label>
+  <label class="boton" title="Cargar otro golpe definido en JSON (formato bio3d-golpe/1)">Cargar golpe…<input type="file" id="archGolpe" accept=".json" hidden></label>
+  <div id="variantes"></div>
+  <a class="boton" id="lnkDesdeVideo" href="desde_video.html" title="v1.0: el modelo repite el movimiento detectado en un video (pose aproximada). Para enlaces de YouTube/Instagram abre iniciar_windows.bat">🎥 Desde video</a>
+</header>
+<main>
+  <section id="izq">
+    <div id="vista3d"></div>
+    <div id="sobre3d">
+      <div id="lblFase">—</div>
+      <div id="avisoGolpe" hidden></div>
+      <div id="avisoIlustrativo"></div>
+    </div>
+    <div id="difVariante" hidden></div>
+    <div id="panelVideo" hidden>
+      <div class="vidBarra"><b>Video</b>
+        <label class="boton" title="Abre un video de tu equipo; no se sube a ningún lado">Cargar video…<input type="file" id="vidArchivo" accept="video/*" hidden></label>
+        <button id="vidEjemplo" title="Clip corto con licencia libre (CC BY-SA 2.5 CO)">Clip de ejemplo</button>
+        <span id="vidInfo">sin video</span></div>
+      <video playsinline muted preload="auto"></video>
+      <div class="vidCtrl">
+        <label><input type="checkbox" id="vidSinc" checked> Sincronizar con la línea de tiempo</label>
+        <label>Impacto en el video <input type="number" id="vidImpacto" value="0" step="0.033" min="0"> s</label>
+        <button id="vidMarcar" title="El cuadro que se ve ahora pasa a ser t = 0 (impacto)">Marcar impacto = este cuadro</button>
+        <label title="Segundos de video por segundo real: 1 = velocidad real; 2–8 = cámara lenta">Escala <input type="number" id="vidEscala" value="1" step="0.1" min="0.1"></label>
+        <label><input type="checkbox" id="vidEspejo"> Espejo</label>
+        <label>Tamaño <input type="range" id="vidTam" min="220" max="640" value="340"></label>
+        <label>Opacidad <input type="range" id="vidOpac" min="0.3" max="1" step="0.05" value="1"></label>
+        <span id="vidEstado"></span>
+      </div>
+      <p id="vidCredito" class="nota"></p>
+    </div>
+    <div id="vistas">
+      <span>Vista:</span>
+      <button data-vista="frontal">Frontal</button><button data-vista="lateral">Lateral</button><button data-vista="lateral_izq">Lateral izq.</button>
+      <button data-vista="superior">Superior</button><button data-vista="atras">Desde atrás</button><button data-vista="tres_cuartos">3/4</button><button data-vista="pies">Pies</button>
+    </div>
+    <div id="capas">
+      <b>Capas</b>
+      <label><input type="checkbox" id="c_maniqui" checked> Maniquí</label>
+      <label><input type="checkbox" id="c_jugador"> Jugador vestido <small id="estadoJugador"></small></label>
+      <label><input type="checkbox" id="c_anatomia"> Anatomía realista <small id="estadoAnatomia"></small></label>
+      <label class="sub"><input type="checkbox" id="c_anaHuesos" checked> huesos reales</label>
+      <label class="sub"><input type="checkbox" id="c_anaMusculos" checked> músculos reales</label>
+      <label class="sub"><input type="checkbox" id="c_anaOrganos" checked> órganos</label>
+      <label class="sub"><input type="checkbox" id="c_anaNombres"> nombres de órganos</label>
+      <label><input type="checkbox" id="c_huesos"> Huesos y segmentos</label>
+      <label><input type="checkbox" id="c_musculos"> Músculos activos</label>
+      <label class="sub"><input type="checkbox" id="c_nombresMusculos" checked> nombres</label>
+      <label><input type="checkbox" id="c_fuerzas"> Fuerzas y velocidades</label>
+      <label><input type="checkbox" id="c_cadena"> Cadena cinética (brillo)</label>
+      <label><input type="checkbox" id="c_estela" checked> Estela del swing</label>
+      <label><input type="checkbox" id="c_trayectorias"> Trayectorias raqueta y bola</label>
+      <label><input type="checkbox" id="c_angulos" checked> Ángulos en vivo</label>
+      <label><input type="checkbox" id="c_raqueta" checked> Raqueta</label>
+      <label class="sub"><input type="checkbox" id="c_normal"> normal de la cara</label>
+      <label><input type="checkbox" id="c_bola" checked> Pelota</label>
+      <label><input type="checkbox" id="c_captura"> Tu captura</label>
+      <label title="Al cambiar Efecto, Estancia, Dirección o Empuñadura, la opción anterior queda dibujada en naranja"><input type="checkbox" id="c_fantasma" checked> Comparar con la opción anterior</label>
+      <label><input type="checkbox" id="c_video"> Video (local o ejemplo)</label>
+      <label class="rango">Opacidad del maniquí con capas <input type="range" id="opManiqui" min="0.1" max="1" step="0.05" value="0.45"></label>
+      <label class="rango">Largo de la estela <input type="range" id="largoEstela" min="0.05" max="1.2" step="0.05" value="0.35"></label>
+    </div>
+    <div id="infoVariante"></div>
+  </section>
+  <aside>
+    <nav><button data-tab="fase" class="activa">Fase</button><button data-tab="angulos">Ángulos</button><button data-tab="cadena">Cadena y fuerzas</button><button data-tab="comparar">Comparar</button><button data-tab="fuentes">Fuentes</button></nav>
+    <div id="panel"></div>
+  </aside>
+</main>
+<footer>
+  <div id="pistaFases"></div>
+  <input type="range" id="tiempo" min="-0.9" max="0.45" step="0.004166" value="-0.9">
+  <div class="controles">
+    <button id="btnInicio" title="Inicio">⏮</button>
+    <button id="btnAtras" title="Retroceder 50 ms (Shift+←)">◀◀</button>
+    <button id="btnCuadroAtras" title="Cuadro anterior (←)">◀|</button>
+    <button id="btnPlay" class="play" title="Play / pausa (espacio)">▶ Play</button>
+    <button id="btnCuadroAdelante" title="Cuadro siguiente (→)">|▶</button>
+    <button id="btnAdelante" title="Adelantar 50 ms (Shift+→)">▶▶</button>
+    <button id="btnFin" title="Final">⏭</button>
+    <label>Velocidad <select id="velocidad"><option value="0.05">0,05×</option><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="1">1× (real)</option></select></label>
+    <label><input type="checkbox" id="bucle" checked> Repetir</label>
+    <span id="lblTiempo"></span>
+    <div id="botonesFase"></div>
+  </div>
+</footer>
+<script src="datos/datos_embebidos.js"></script>
+<script src="app.bundle.js"></script>
+</body>
+</html>
