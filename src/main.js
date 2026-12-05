@@ -11,6 +11,7 @@ import { Anatomia } from "./anatomia.js";
 import { Jugador } from "./jugador.js";
 import { Video } from "./video.js";
 import { Fantasma } from "./fantasma.js";
+import { aLandmarks as aLandmarksPrueba } from "./esqueleto.js";
 import { compararPoses, porQue, nombreArt } from "./diferencias.js";
 import { calcularAngulos as calcularAngulosG, corto, fmt, fmtZ } from "./angulos_vivo.js";
 
@@ -36,6 +37,9 @@ function iniciar() {
   window.__bio3d.anatomiaLista = () => !!estado.anatomia;
   window.__bio3d.jugadorListo = () => !!estado.jugador;
   window.__bio3d.cambiarVariante = cambiarVariante;
+  // prototipo multiángulo: para renderizar el modelo desde varias cámaras y comparar con la verdad (herramientas/prueba_multiangulo_cg.py)
+  window.__bio3d.irA = (t) => { estado.play = false; estado.t = t; dibujar(); E.render(); };
+  window.__bio3d.landmarksEn = (t) => aLandmarksPrueba(G.estado(t).kin.P);
 }
 
 function llenarSelectorGolpes() {
