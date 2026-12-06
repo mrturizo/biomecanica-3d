@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomecánica 3D · Fútbol</title>
+<link rel="stylesheet" href="css/futbol.css">
+</head>
+<body>
+<div class="app">
+  <aside class="menu">
+    <div class="marca">FITWISE <span>estudio personal · <a href="index.html">tenis</a></span></div>
+    <label class="campo">Movimiento
+      <select id="mov"></select>
+    </label>
+    <div id="metricas"></div>
+    <p id="resumen" class="resumen"></p>
+    <div id="capas">
+      <button type="button" data-capa="maniqui" class="activa">Maniquí</button>
+      <button type="button" data-capa="uniforme">Uniforme</button>
+      <button type="button" data-capa="rayosx">Rayos X</button>
+      <button type="button" data-capa="mitad">Mitad</button>
+    </div>
+    <label class="check"><input type="checkbox" id="comparar" checked> Comparar con la línea base</label>
+    <button type="button" id="vidToggle" class="ghost">Video al lado</button>
+  </aside>
+  <section class="escenario">
+    <div class="lienzo" id="lienzo">
+      <div id="vista"></div>
+      <div id="colVideo" hidden>
+        <video id="video" playsinline muted hidden></video>
+        <div class="vidCtrl">
+          <label class="ghost">Archivo…<input id="vidArchivo" type="file" accept="video/*" hidden></label>
+          <input id="vidUrl" type="text" placeholder="enlace directo al video">
+          <label><input type="checkbox" id="vidSinc" checked> Sincronizar</label>
+          <label>Impacto <input id="vidImpacto" type="number" value="0" step="0.01"> s</label>
+          <label>Escala <input id="vidEscala" type="number" value="1" step="0.1" min="0.1"></label>
+        </div>
+      </div>
+      <div id="lectura" hidden>
+        <h2 id="lecTitulo"></h2>
+        <div class="numero"><span id="lecNum"></span><small id="lecUnidad"></small></div>
+        <p id="lecFase" class="fase"></p>
+        <p id="lecDelta" class="delta"></p>
+        <p id="lecRef" class="ref"></p>
+      </div>
+    </div>
+    <div class="tiempo">
+      <div class="fila">
+        <button type="button" id="play">Pausa</button>
+        <span id="tAhora">0,00 s</span>
+      </div>
+      <div>
+        <canvas id="grafica"></canvas>
+        <input id="tiempo" type="range" min="-0.9" max="0.26" step="0.001" value="0">
+      </div>
+      <span></span>
+    </div>
+  </section>
+</div>
+<script src="futbol.bundle.js"></script>
+</body>
+</html>

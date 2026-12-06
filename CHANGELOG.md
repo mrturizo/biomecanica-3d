@@ -1,5 +1,11 @@
 # Cambios
 
+## Fútbol · simulador de diez gestos, aparte del drive
+
+Página `futbol.html` (`src/futbol/` → `futbol.bundle.js`). No entra en el JSON del tenis y no reconstruye `app.bundle.js` ni `video.bundle.js`. La huella md5 de las 96 combinaciones del drive sigue siendo la de `docs/huella_drive_v10.txt`.
+
+Maniquí de plata sobre lienzo negro, uniforme, rayos X, mitad esqueleto, métricas con la fase congelada y la cámara en medio segundo, fantasma de la línea base y video local sincronizado. Los números y lo que quedó aproximado están en `docs/fuentes_futbol.md`. Prueba: `node herramientas/prueba_futbol.mjs`.
+
 ## v1.0 · 04-12-2026 — modo «Desde video»: el modelo repite el movimiento de un video (YouTube, Instagram o archivo)
 Pedido de Martín: «me gustaria que le pudiese añadir enlaces de videos de youtube o instagram para que haga que el modelo haga el
 movimiento que se detecta en el video». La v0.9 no cambia: `index.html` sigue igual (solo un enlace nuevo «🎥 Desde video» en la

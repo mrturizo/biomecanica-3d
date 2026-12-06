@@ -16,7 +16,12 @@
   (https://creativecommons.org/licenses/by-sa/2.5/co/), https://commons.wikimedia.org/wiki/File:EVD-tenis-003.ogv (descargado el
   2026-11-30). Cambios: recorte 136,5–143,5 s, sin audio, recodificado a WebM VP9. El recorte se comparte bajo la misma licencia.
 - **gltf-transform** (solo herramienta de preparación, no va en la app): licencia MIT.
-- **three.js** r170 (incluido en `app.bundle.js`, con su GLTFLoader): licencia MIT, © 2010-2024 three.js authors.
+- **three.js** r170 (incluido en `app.bundle.js` y en `futbol.bundle.js`, con su GLTFLoader): licencia MIT, © 2010-2024 three.js authors.
+- **Inter** (solo `css/fonts/inter-latin-*.woff2`, la interfaz de `futbol.html`): licencia SIL Open Font License 1.1. El archivo `inter-latin-560.woff2` es el corte de peso 500; el nombre del archivo no cambia la licencia.
+- **Maniquí del fútbol** (`datos/futbol/maniqui.glb`, ~795 KB, meshopt): malla base, esqueleto y pesos de **MakeHuman** (base.obj, default.mhskel, default_weights.mhw y targets de forma), © Data Collection AB, Joel Palmius y Jonas Hauquier. Los assets son **CC0**. El código de MakeHuman es AGPL, pero la licencia (sección D) deja la exportación en manos de quien la genera, porque la malla y los targets son CC0. No se incluye el código de MakeHuman, ni Mixamo, ni SMPL. Cambios: cuerpo masculino joven y musculado, ingle suavizada, rostro proyectado a un óvalo sin facciones y soldado, escala para que el muslo más la pierna midan 0,86 m, subdivisión y un atributo `_ropa` (piel, camiseta, pantalón, media, guayo). El generador es `herramientas/generar_maniqui.py` (Blender en segundo plano).
+- **Luz de estudio** (`datos/futbol/studio_small_08_1k.hdr`): HDRI **studio small 08** de Poly Haven, **CC0**, https://polyhaven.com/a/studio_small_08 (resolución 1k).
+- **meshopt** (compresión del GLB y decodificador dentro de three.js): MIT, © Arseny Kapoulkine.
+- **Balón del fútbol**: textura dibujada en el código, sin modelo de terceros.
 - Datos biomecánicos: tabla de Ingeniería de Rehabilitación y Biomecánica, con las fuentes citadas fila por fila (pestaña Fuentes).
 
 
