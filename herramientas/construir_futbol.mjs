@@ -11,5 +11,6 @@ await build({
   outfile: "futbol.bundle.js",
   target: "es2020",
   legalComments: "eof",
+  loader: { ".glb": "binary", ".hdr": "binary" },
 });
 console.log("ok: futbol.bundle.js", (fs.statSync("futbol.bundle.js").size / 1024).toFixed(0), "KB");

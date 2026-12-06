@@ -23,7 +23,9 @@ A la izquierda está el movimiento y la lista de métricas. Al elegir una, el mo
 
 El número grande es el valor del modelo en ese instante. Debajo, en rojo, la diferencia contra la línea base del otro gesto (el fantasma gris). El texto chico dice de qué artículo sale la referencia, cuando la hay.
 
-Capas: maniquí de plata, uniforme (camiseta y medias azules, pantalón blanco), rayos X y mitad cuerpo / mitad esqueleto.
+El cuerpo es una malla con piel (MakeHuman, CC0), no primitivas. Plata satinada, con el mapa de estudio de Poly Haven, oclusión ambiental, sombra de contacto y un bloom solo en el rojo de la articulación activa. El archivo comprimido pesa unos 795 KB; con el HDRI el bundle queda cerca de 3,7 MB.
+
+Capas: maniquí de plata, uniforme (camiseta y medias azules, pantalón blanco, guayos), rayos X (cuerpo translúcido y huesos con volumen, estilizados, no un escaneo anatómico) y mitad (el plano sagital deja un lado en plata y el otro en hueso).
 
 «Video al lado» abre un archivo de tu equipo o un enlace directo a un video (no un enlace de YouTube: eso sigue en el modo de tenis). Se sincroniza con t = 0 en el impacto.
 
@@ -68,3 +70,8 @@ Está detallado en `docs/fuentes_futbol.md`. En corto:
 - El balón va en parábola, sin rozamiento ni efecto. La relación balón/pie de la literatura (1,06–1,65) no se convierte en un número único.
 - El pie de apoyo del penal queda más separado (~48 cm) que los 32,7±7 cm de Scurr y Hall 2009: con la abducción publicada y este ancho de cadera, el modelo no entra en esa banda. Se enseña el valor del modelo.
 - Falta el analizador que saque estas métricas de un partido filmado.
+- La cabeza es un óvalo sin facciones: de lejos se lee como maniquí; de cerca puede quedar una línea fina en la boca. No es el retrato fotográfico de la referencia.
+- El esqueleto de rayos X y de la mitad es estilizado (ejes con volumen, cráneo, pelvis y costillas). No es un esqueleto escaneado.
+- La mitad corta por el plano sagital. En vista lateral el corte se ve de canto; no es el primer plano frontal de la referencia.
+- El uniforme sale de zonas pintadas en la malla y de un mapa de pliegues procedural. No es tela simulada.
+- En el render por software de esta máquina la página va a unos 4 fotogramas por segundo con oclusión, bloom y sombra. En una GPU de escritorio el mismo peso (una malla de ~53 000 vértices) queda holgado.

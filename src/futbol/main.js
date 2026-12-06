@@ -201,6 +201,7 @@ function aplicarQuery() {
   if (q.get("mov") && POR_ID[q.get("mov")]) estado.mov = POR_ID[q.get("mov")];
   if (q.get("capa")) estado.capa = q.get("capa");
   if (q.get("t")) estado.t = Number(q.get("t"));
+  if (q.get("cromo") === "0") document.body.classList.add("cromo-off");
   pintarMenu();
   escena.setCapa(estado.capa);
   document.querySelectorAll("#capas button").forEach((b) => b.classList.toggle("activa", b.dataset.capa === estado.capa));
@@ -270,7 +271,8 @@ $("vidUrl").addEventListener("change", () => {
 window.addEventListener("resize", () => escena.resize());
 
 window.__futbol = {
-  get listo() { return true; },
+  get listo() { return escena.listo(); },
+  get fps() { return escena.fps(); },
   get mov() { return estado.mov.id; },
   get t() { return estado.t; },
   get metrica() { return estado.metrica && estado.metrica.id; },

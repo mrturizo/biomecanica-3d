@@ -81,6 +81,9 @@ select, .menu button.texto {
 #tAhora { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; min-width: 64px; }
 .fila { display: flex; gap: 8px; align-items: center; }
 
+body.cromo-off .menu, body.cromo-off .tiempo { display: none; }
+body.cromo-off .app { grid-template-columns: 1fr; }
+
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .menu { border-right: 0; border-bottom: 1px solid var(--line); max-height: 42vh; }
