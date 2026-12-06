@@ -1,0 +1,77 @@
+{
+ "errores_consola": [
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "pageerrors": [],
+ "servidor": "Versión web: YouTube se abre en otra pestaña y se comparte. El archivo local también sirve.",
+ "bajar_oculto": true,
+ "guia": true,
+ "t_pestaña": [
+  2.223,
+  1.078,
+  2.51,
+  3.812,
+  5.298,
+  6.881,
+  1.439,
+  2.916,
+  0.039
+ ],
+ "pestaña_avanza": true,
+ "estado": "Listo: clip de 13,2 s con pose en 17 cuadros. El modelo repite ese movimiento.",
+ "resumen": {
+  "inventados": [],
+  "cuadros": 17,
+  "total": 17,
+  "escala": 1.3106392687314752,
+  "errorMediana": 0.13037761349334176,
+  "errorP90": 0.14171078577425758,
+  "errorAngMediana": 2.2596109607263286,
+  "errorAngP90": 16.274212818196595,
+  "errorAngPorSegmento": {
+   "hombro_der→codo_der": 0,
+   "codo_der→muneca_der": 0,
+   "hombro_izq→codo_izq": 0,
+   "codo_izq→muneca_izq": 0,
+   "cadera_der→rodilla_der": 10.828265332371027,
+   "rodilla_der→tobillo_der": 13.255878866107723,
+   "cadera_izq→rodilla_izq": 16.09478840761086,
+   "rodilla_izq→tobillo_izq": 15.882594454374605,
+   "hombro_der→hombro_izq": 1.8075975254053491,
+   "cadera_der→cadera_izq": 2.4278694998759605
+  },
+  "golpes": [
+   {
+    "t": 11.643445675224227,
+    "v": 1.006820001041104
+   }
+  ],
+  "segundos": 13.192999999999998,
+  "delegado": "GPU"
+ },
+ "movimiento": {
+  "maxMun": 0.7585837966770168,
+  "maxCodo": 24.840368016958877,
+  "n": 17
+ },
+ "error": null,
+ "video": {
+  "w": 960,
+  "h": 720,
+  "d": 13.193,
+  "src": "blob:http://127.0.0.1:87"
+ },
+ "fin": 13.19,
+ "tiempos_alineados": true,
+ "capturas": [
+  "/opt/cursor/artifacts/captura_recorte.png",
+  "/opt/cursor/artifacts/captura_en_vivo.png",
+  "/opt/cursor/artifacts/captura_pose_inicio.png",
+  "/opt/cursor/artifacts/captura_pose_fin.png",
+  "/opt/cursor/artifacts/captura_movil.png"
+ ],
+ "con_servidor": "Servidor local listo · enlaces NO disponibles (falta yt-dlp)",
+ "bajar_visible": true,
+ "movil": "En el iPhone no se puede compartir la pestaña desde el navegador. Abre YouTube, graba el golpe con la grabación de pantalla del Centro de control (o guarda el video) y pulsa Archivo local… para elegirlo en Fotos.",
+ "captura_oculta_en_movil": true
+}
