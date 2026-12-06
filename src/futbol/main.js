@@ -1,8 +1,9 @@
 // Simulador de biomecánica del fútbol. Sin red: todo corre en el navegador.
 import { MOVIMIENTOS, POR_ID } from "./biblioteca.js";
 import { muestra, faseEn, RADIO_BALON } from "./motor.js";
-import { metricasDe, instanteDe, leer, POR_METRICA } from "./metricas.js";
+import { metricasDe, instanteDe, POR_METRICA } from "./metricas.js";
 import { crearEscena } from "./escena.js";
+import { esAproximado } from "./mocap.js";
 
 const $ = (id) => document.getElementById(id);
 const coma = (n, d = 1) => (Number.isFinite(n) ? n.toFixed(d).replace(".", ",") : "—");
@@ -38,7 +39,7 @@ function pintarMenu() {
   for (const m of MOVIMIENTOS) {
     const o = document.createElement("option");
     o.value = m.id;
-    o.textContent = m.nombre;
+    o.textContent = esAproximado(m.id) ? m.nombre + " · aproximado" : m.nombre;
     sel.appendChild(o);
   }
   sel.value = estado.mov.id;
@@ -63,20 +64,17 @@ function elegirMetrica(id) {
   escena.setMetrica(met);
   document.querySelectorAll("#metricas button").forEach((b) => b.classList.toggle("activa", b.dataset.id === id));
   const s = muestra(estado.mov, estado.t);
-  escena.mirar(met.vista, encuadre(s, met), 1200);
+  escena.mirar(met.vista, encuadre(met), 1200);
   $("play").textContent = "Reproducir";
   refrescar(true);
 }
 
-function encuadre(s, met) {
-  const foco = met && met.articulacion === "balon" ? s.balon : (met && s.P[met.articulacion]) || s.P.centro_pelvis;
-  if (!foco) return s.P.pecho.clone();
+function encuadre(met) {
+  const foco = escena.foco(met);
   if (met && met.vista === "cenital") return foco.clone();
-  const pierna = met && /rodilla|tobillo|pie_|cadera/.test(met.articulacion || "");
-  if (pierna) return foco.clone();
-  const look = s.P.pecho.clone().lerp(foco, 0.4);
-  look.y = Math.max(look.y, 0.88);
-  return look;
+  if (met && /rodilla|tobillo|pie_|cadera|balon|cabeza|cuello|codo/.test(met.articulacion || "")) return foco.clone();
+  foco.y = Math.max(foco.y, 0.85);
+  return foco;
 }
 
 function cintas() {
@@ -103,7 +101,10 @@ function refrescar(forzarCamara) {
     fant = muestra(otro, Math.max(otro.t0, Math.min(otro.t1, estado.t)));
   }
   escena.setFantasma(fant);
-  escena.actualizar(s);
+  if (!estado.playing || estado._gesto !== mov.id) {
+    escena.ponerTiempo(mov, estado.t);
+    estado._gesto = mov.id;
+  }
   const met = estado.metrica;
   const lectura = $("lectura");
   if (!met) {
@@ -111,7 +112,7 @@ function refrescar(forzarCamara) {
     escena.setEtiqueta("", "", "");
   } else {
     lectura.hidden = false;
-    const valor = leer(met, s);
+    const valor = escena.medir(met.id);
     const numero = coma(valor, met.unidad === "m/s" ? 1 : 1) + (met.unidad === "°" ? "°" : "");
     $("lecTitulo").textContent = met.titulo;
     $("lecNum").textContent = numero;
@@ -121,18 +122,16 @@ function refrescar(forzarCamara) {
     const ref = met.ref ? met.ref(mov) : null;
     $("lecRef").textContent = ref && ref.texto ? ref.texto : "";
     let delta = "";
-    if (fant && met) {
-      const otro = leer(met, fant);
-      const nombre = POR_ID[mov.compararCon].nombre;
-      if (Number.isFinite(otro) && Number.isFinite(valor)) delta = `${textoDelta(valor, otro, met.unidad)}  vs ${nombre}`;
-    } else if (mov.id === "saque_banda" && met.id === "angulo_salida" && Number.isFinite(valor)) {
+    if (mov.id === "saque_banda" && met.id === "angulo_salida" && Number.isFinite(valor)) {
       delta = `${textoDelta(valor, 30, "°")}  vs 30° óptimo`;
     }
     $("lecDelta").textContent = delta;
     if (forzarCamara) {
-      escena.mirar(met.vista, encuadre(s, met), 1200);
+      escena.mirar(met.vista, encuadre(met), 1200);
     }
   }
+  const origen = $("origen");
+  if (origen) origen.textContent = escena.listo() ? escena.origen() : "";
   $("tAhora").textContent = coma(estado.t, 2) + " s";
   const rango = $("tiempo");
   rango.min = String(mov.t0);
@@ -149,9 +148,9 @@ function dibujarGrafica() {
   const h = cv.height = cv.clientHeight * 2;
   ctx.clearRect(0, 0, w, h);
   const met = estado.metrica;
-  const s = serieDe(estado.mov);
-  if (!met || s.length < 2) return;
-  const vals = s.map((x) => leer(met, x));
+  if (!met || !escena.listo()) return;
+  const vals = escena.curva(met.id, estado.mov);
+  if (!vals || vals.length < 2) return;
   const finitos = vals.filter((v) => Number.isFinite(v));
   if (!finitos.length) return;
   let lo = Math.min(...finitos);
@@ -195,9 +194,13 @@ function sincronizarVideo() {
 function loop(ahora) {
   const dt = Math.min(0.05, (ahora - ultimo) / 1000);
   ultimo = ahora;
-  if (estado.playing) {
-    estado.t += dt * estado.vel;
-    if (estado.t > estado.mov.t1) estado.t = estado.mov.t0;
+  if (estado.playing && escena.listo()) {
+    estado.t = escena.avanzar(estado.mov, dt * estado.vel);
+    estado._gesto = estado.mov.id;
+    if (estado.t > estado.mov.t1) {
+      estado.t = estado.mov.t0;
+      escena.ponerTiempo(estado.mov, estado.t);
+    }
     refrescar(false);
   }
   escena.frame(ahora);
@@ -224,7 +227,9 @@ function aplicarQuery() {
     $("play").textContent = estado.playing ? "Pausa" : "Reproducir";
     refrescar(false);
   }
-  $("resumen").textContent = estado.mov.resumen;
+  $("resumen").textContent = (esAproximado(estado.mov.id) ? "Aproximado, no hay mocap libre de este gesto. " : "") + estado.mov.resumen;
+  const origen = $("origen");
+  if (origen) origen.textContent = escena.origen();
 }
 
 $("mov").addEventListener("change", () => {
@@ -232,7 +237,7 @@ $("mov").addEventListener("change", () => {
   estado.t = 0;
   estado.metrica = null;
   escena.setMetrica(null);
-  $("resumen").textContent = estado.mov.resumen;
+  $("resumen").textContent = (esAproximado(estado.mov.id) ? "Aproximado, no hay mocap libre de este gesto. " : "") + estado.mov.resumen;
   pintarMenu();
   cintas();
   estado.playing = true;
@@ -301,6 +306,12 @@ window.__futbol = {
     refrescar(false);
   },
   cam(az, el, dist) { escena.setCam(az, el, dist); escena.frame(performance.now()); },
+  ciclo(nombre, t) {
+    estado.playing = false;
+    escena.ciclo(nombre, t);
+    escena.frame(performance.now());
+  },
+  medir(id) { return escena.medir(id); },
 };
 
 aplicarQuery();

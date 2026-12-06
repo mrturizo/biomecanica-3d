@@ -44,6 +44,7 @@ select, .menu button.texto {
 }
 #capas button.activa { border-color: var(--red); color: white; }
 .resumen { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0; }
+.sello { margin: 0; color: #ffb4b4; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; min-height: 1em; }
 .check { display: flex; gap: 8px; align-items: center; color: #cfcfcf; font-size: 13px; letter-spacing: 0; text-transform: none; }
 
 .escenario { position: relative; min-width: 0; display: grid; grid-template-rows: 1fr auto; }

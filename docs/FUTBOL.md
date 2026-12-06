@@ -19,11 +19,11 @@ Arrastrar el lienzo orbita la cámara. La rueda acerca. «Reproducir» corre el 
 
 ## Qué se ve
 
-A la izquierda, en una barra de un cuarto del ancho, está el movimiento y la lista de métricas. La activa se marca con una píldora roja. Al elegir una, el modelo se queda en la fase clave y la cámara orbita en algo más de un segundo hasta la vista de esa métrica: lateral, cenital para el tronco y la pelvis, o acercada a la pierna. El cuerpo ocupa cerca del setenta por ciento del alto.
+A la izquierda, en una barra de un cuarto del ancho, está el movimiento y la lista de métricas. La activa se marca con una píldora roja. Al elegir una, el modelo se queda en la fase clave y la cámara orbita en algo más de un segundo hasta la vista de esa métrica: lateral, cenital para el tronco y la pelvis, o acercada a la pierna. En la vista de estudio el cuerpo ocupa cerca de la mitad del alto.
 
-El número grande flota en el lienzo, siempre de frente. Debajo, en rojo, la diferencia contra la línea base del otro gesto (el fantasma gris). El texto chico dice de qué artículo sale la referencia, cuando la hay. «0,35×» baja la velocidad; la barra de tiempo recorre el gesto a mano.
+El número grande flota en el lienzo, siempre de frente, y sale de los huesos del maniquí, no de la curva de prueba. El texto chico dice de qué artículo sale la referencia, cuando la hay. «0,35×» baja la velocidad; la barra de tiempo recorre el gesto a mano. Bajo el menú, una línea dice la toma (por ejemplo «CMU 11_01») o «aproximado» cuando el gesto se armó a mano.
 
-El cuerpo es un maniquí mate (#E0E0E0), con piel de MakeHuman (CC0), sin ropa y sin cara. En rayos X la misma malla se vuelve vidrio: el centro queda cerca del 15 % de opacidad y el borde cerca del 72 %, y dentro hay esferas blancas en las articulaciones y cilindros blancos entre ellas. El segmento que se mide es un tubo rojo #FF3B3B y la articulación activa, una esfera roja. El arco del ángulo es un sector rojo semitransparente que se abre en medio segundo. El suelo es una cuadrícula que se apaga hacia el fondo #111, con sombra de contacto y oclusión suave. No hay bloom. El GLB pesa unos 1,2 MB.
+El cuerpo es el maniquí Standard de Quaternius (CC0, `assets/modelos/UAL1_Standard.glb`), gris mate `#BDBDBD`, con las zapatillas un poco más oscuras. En rayos X la misma malla se vuelve vidrio y dentro hay esferas blancas en las articulaciones y cilindros blancos entre ellas, sacados de los huesos `DEF-*`. El segmento que se mide es un tubo rojo #FF3B3B y la articulación activa, una esfera roja. El arco del ángulo es un sector rojo semitransparente que se abre en medio segundo. El suelo es una cuadrícula que se apaga hacia el fondo #111, con sombra de contacto y oclusión suave. No hay bloom. El GLB pesa unos 6,4 MB y el bundle lo trae dentro, así que `futbol.html` sigue abriéndose con doble clic.
 
 «Video al lado» abre un archivo de tu equipo o un enlace directo a un video (no un enlace de YouTube: eso sigue en el modo de tenis). Se sincroniza con t = 0 en el impacto.
 
@@ -49,29 +49,29 @@ t = 0 es el contacto o la suelta. Las fases tienen nombre (aproximación, apoyo,
 No está el analizador de video. Sí está el sitio donde se enchufa:
 
 - `src/futbol/metricas.js` mide sobre puntos con nombre de MediaPipe (`rodilla_der`, `cadera_der`, …) o sobre la muestra. Un gesto detectado, después de `src/retarget.js`, puede llamar a las mismas funciones.
-- `src/futbol/motor.js` solo arma la muestra simulada. No importa MediaPipe.
+- `src/futbol/motor.js` solo arma la muestra simulada que usa la prueba. No importa MediaPipe y no mueve al maniquí.
+- `src/futbol/mocap.js` mueve el cuerpo que se ve: los clips de marcha del GLB y los gestos horneados en `datos/futbol/gestos.json`. `node herramientas/hornear_mocap.mjs` regenera ese JSON desde los BVH.
 - El bundle es `futbol.bundle.js`, aparte de `app.bundle.js`. Se regenera con `node herramientas/construir_futbol.mjs`.
 
 `node herramientas/prueba_futbol.mjs` revisa rangos articulares, largo de segmentos, pies bajo el suelo, que el apoyo no resbale y que el cuerpo no se cruce.
 
+## De dónde sale el movimiento
+
+La marcha, el trote y el sprint son clips del GLB de Quaternius. El pie de apoyo se clava en el suelo y, si aún resbala, un IK de dos eslabones lo acerca al punto clavado.
+
+Siete gestos salen de captura de CMU, retargeteada por delta de cuaterniones en el mundo y horneada. Los dos centros son la misma patada espejada. El saque de banda y los dos cabezazos no tienen toma libre: se arman a mano encima de la marcha y el menú los marca con «aproximado». Créditos en `CREDITS.md`.
+
+El número del lienzo es el del hueso en ese instante. La frase de debajo sigue citando el artículo. No se fuerza la rodilla a 45° ni el balón a 28 m/s: eso era el modelo de prueba, que `motor.js` conserva para `prueba_futbol.mjs` y que ya no dibuja el cuerpo.
+
 ## Qué quedó aproximado o pendiente
 
-Está detallado en `docs/fuentes_futbol.md`. En corto:
+Está detallado en `docs/fuentes_futbol.md` para el modelo de prueba. En el cuerpo que se ve:
 
-- La rodilla del empeine al impacto (45°) es el punto medio del rango de élite 35–55°, no una media.
-- Los ángulos sagitales del pase y de los centros con la cara interna se copian del empeine: Nunome et al. 2002 no publican la flexión.
-- La dirección del centro, del despeje, del tiro libre y del pase (salvo la velocidad) no tiene un ángulo publicado. El despeje sale a 28° y el tiro libre a 12° como lectura del gesto, no como dato.
-- El saque de banda cae en 12–19 m/s y cerca de 30°, pero la altura de la suelta en este esqueleto (1,78 m, proporciones de Winter) queda cerca de 1,6 m, por debajo de los 2,3 m que usa Linthorne como altura representativa. No se estiró el cuerpo para forzar esa altura. Los ángulos de hombro y codo del saque no están publicados.
-- La velocidad del pie en el remate ronda 12 m/s. Dörge et al. 2002 midieron 18,6 m/s con otra carrera (recta, 3 m). El modelo de cuadros clave no reproduce ese látigo entero; la referencia se muestra al lado, no se inventa un coeficiente para alcanzarla.
-- El cabeceo defensivo sube el balón sin un ángulo publicado (Shewchenko lo describe hacia arriba y adelante). El ofensivo sale horizontal porque Becker pidió un envío horizontal. Los ángulos cervicales de Becker son de otro conjunto de marcadores.
-- El salto de 0,22 m es el diámetro del balón que Becker puso por encima de la cabeza, no un salto medido del centro de masa.
-- El balón va en parábola, sin rozamiento ni efecto. La relación balón/pie de la literatura (1,06–1,65) no se convierte en un número único.
-- El pie de apoyo del penal queda más separado (~48 cm) que los 32,7±7 cm de Scurr y Hall 2009: con la abducción publicada y este ancho de cadera, el modelo no entra en esa banda. Se enseña el valor del modelo.
-- Falta el analizador que saque estas métricas de un partido filmado.
-- La cara se aplana al cargar (nariz, ojos y boca) y los dedos se suavizan. No es un escaneo: de cerca la cabeza sigue siendo el cráneo de MakeHuman, con orejas, y la mano no llega a un mitón cerrado.
-- La zapatilla es una forma lisa pegada al hueso del pie, no un calzado modelado. El pie anatómico queda debajo y en rayos X se ve.
-- El archivo todavía trae la camiseta, el pantalón, las medias y los tacos de la ronda anterior. El visor no los enseña.
-- El fútbol ya no carga BodyParts3D. Esa anatomía sigue solo en el tenis.
-- La deformación de rodilla, codo, cadera y hombro es la de los pesos de MakeHuman. No hay un pase extra de pesos. Si una flexión extrema pellizca, se ve.
+- El saque de banda y los dos cabezazos son poses de mano. El saque sostiene el balón sobre la cabeza. El cabezazo lo pone en la frente, con los brazos cerca de la carrera.
+- Los centros son patadas espejadas, no una toma del otro perfil.
+- La velocidad del balón en pantalla es la del pie de la toma (cerca de 9–11 m/s en las patadas), no los 28 m/s de Nunome ni los 25 m/s de Scurr. La cita del artículo se queda en el texto.
+- El maniquí es de juego, no un escaneo. Las manos tienen dedos de maniquí y la cabeza no tiene cara.
+- `09_01` y `35_01` están en el repo y no se reproducen: la marcha usa los loops de Quaternius.
+- El sprint todavía deja unos centímetros de desliz del tobillo en el apoyo. La caminata y el trote quedan más quietos.
 - No hay foto de cancha. El fondo es el estudio #111.
-- En el render por software de esta máquina la página va a unos 4–6 fotogramas por segundo, con la oclusión ambiental encendida. El peso de la malla no es el cuello de botella.
+- El bundle pesa unos 11 MB porque el GLB va dentro. En el render por software la página va lenta.
