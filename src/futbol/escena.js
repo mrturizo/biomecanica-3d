@@ -1,14 +1,13 @@
-// Cuerpo del fútbol: malla con piel (MakeHuman, CC0), rig del mismo esqueleto
-// que mueve la animación, y luz de estudio. La pose analítica no cambia.
+// Cuerpo del fútbol: maniquí mate con piel (MakeHuman, CC0) y, en rayos X,
+// un esqueleto de esferas y cilindros. La pose analítica no cambia.
 import {
-  AdditiveBlending, AmbientLight, BufferGeometry, CanvasTexture,
+  AmbientLight, BufferGeometry, CanvasTexture,
   CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide,
   Box3, DataTexture, EquirectangularReflectionMapping, Float32BufferAttribute, Group, HalfFloatType,
-  LineBasicMaterial, LinearFilter, LinearSRGBColorSpace, LineSegments, Matrix4,
-  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping,
-  NoColorSpace, Object3D, PCFSoftShadowMap,
-  PerspectiveCamera, Plane, PMREMGenerator, Quaternion, RepeatWrapping, Scene, Skeleton,
-  SphereGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
+  LinearFilter, LinearSRGBColorSpace, Matrix4,
+  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, ShadowMaterial,
+  PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Quaternion, Scene, ShaderMaterial,
+  Skeleton, SphereGeometry, TubeGeometry, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -16,23 +15,36 @@ import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
 import bytesCuerpo from "../../datos/futbol/maniqui.glb";
 import bytesHdr from "../../datos/futbol/studio_small_08_1k.hdr";
 import { RADIO_BALON } from "./motor.js";
-import { Anatomia } from "../anatomia.js";
-import { kinDeFutbol } from "./marco_anatomico.js";
 
-const ROJO = 0xff3b30;
+const ROJO = 0xff3b3b;
 const Y = new Vector3(0, 1, 0);
 
 export const VISTAS = {
-  lateral: { az: -78, el: 8, dist: 4.35 },
-  frontal: { az: 16, el: 6, dist: 4.5 },
-  cenital: { az: -24, el: 68, dist: 4.1 },
-  oblicua: { az: -52, el: 12, dist: 4.4 },
+  lateral: { az: -86, el: 8, dist: 4.15 },
+  frontal: { az: 4, el: 6, dist: 4.25 },
+  cenital: { az: 8, el: 80, dist: 3.7 },
+  oblicua: { az: -50, el: 14, dist: 4.2 },
 };
+
+const ARTICULACIONES = [
+  "centro_cabeza", "hombro_der", "hombro_izq", "codo_der", "codo_izq",
+  "muneca_der", "muneca_izq", "cadera_der", "cadera_izq",
+  "rodilla_der", "rodilla_izq", "tobillo_der", "tobillo_izq",
+];
+const PALOS = [
+  ["centro_pelvis", "pecho"], ["pecho", "cuello"], ["cuello", "centro_cabeza"],
+  ["cuello", "hombro_der"], ["cuello", "hombro_izq"],
+  ["hombro_der", "codo_der"], ["codo_der", "muneca_der"],
+  ["hombro_izq", "codo_izq"], ["codo_izq", "muneca_izq"],
+  ["centro_pelvis", "cadera_der"], ["centro_pelvis", "cadera_izq"],
+  ["cadera_der", "rodilla_der"], ["rodilla_der", "tobillo_der"],
+  ["cadera_izq", "rodilla_izq"], ["rodilla_izq", "tobillo_izq"],
+];
 
 // Nombre del punto analítico → hueso de la malla (cabeza del hueso = la articulación).
 const HUESO = {
@@ -151,81 +163,219 @@ function polosDe(dirArriba, dirAbajo, frenteRespaldo) {
   return { frente, lateral, arriba };
 }
 
-function mapaPliegues() {
-  const c = document.createElement("canvas");
-  c.width = 128;
-  c.height = 128;
-  const g = c.getContext("2d");
-  const img = g.createImageData(128, 128);
-  const ruido = (x, y) => {
-    const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-    return s - Math.floor(s);
-  };
-  for (let y = 0; y < 128; y++) {
-    for (let x = 0; x < 128; x++) {
-      const u = x / 128;
-      const v = y / 128;
-      const suave = Math.sin(u * Math.PI * 2.0 + v * 1.4) * Math.sin(v * Math.PI * 3.0 + u * 0.6);
-      const fino = ruido(x, y) * 0.35 + ruido(x * 0.5, y * 0.5) * 0.25;
-      const i = (y * 128 + x) * 4;
-      img.data[i] = 128 + (suave * 0.45 + fino) * 36;
-      img.data[i + 1] = 128 + (Math.cos(v * Math.PI * 3.0) * 0.35 + fino) * 28;
-      img.data[i + 2] = 255;
-      img.data[i + 3] = 255;
-    }
-  }
-  g.putImageData(img, 0, 0);
-  const tex = new CanvasTexture(c);
-  tex.colorSpace = NoColorSpace;
-  tex.wrapS = RepeatWrapping;
-  tex.wrapT = RepeatWrapping;
-  return tex;
-}
-
-function instalarPliegues(mat, textura) {
-  mat.customProgramCacheKey = () => "pliegue-futbol-2";
-  mat.onBeforeCompile = (shader) => {
-    shader.uniforms.tPliegue = { value: textura };
-    shader.vertexShader = "varying vec3 vTela;\n" + shader.vertexShader;
-    shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
-vTela = position;`);
-    shader.fragmentShader = "varying vec3 vTela;\nuniform sampler2D tPliegue;\n" + shader.fragmentShader;
-    shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_begin>", `#include <normal_fragment_begin>
-{
-  vec2 uv = vec2(vTela.x + vTela.z * 0.35, vTela.y * 0.85 + vTela.x * 0.2);
-  vec3 pl = texture2D(tPliegue, uv * vec2(1.7, 1.35)).xyz * 2.0 - 1.0;
-  normal = normalize(normal + pl.x * 0.22 * vec3(1.0, 0.0, 0.15) + pl.y * 0.28 * vec3(0.1, 1.0, 0.0));
-}`);
-  };
-}
-
 function instalarVidrio(mat, uVidrio) {
-  mat.customProgramCacheKey = () => "vidrio-futbol-2";
+  mat.customProgramCacheKey = () => "vidrio-futbol-3";
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uVidrio = uVidrio;
     shader.fragmentShader = "uniform float uVidrio;\n" + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `#include <opaque_fragment>
 if (uVidrio > 0.5) {
-  float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.05);
-  gl_FragColor.a = mix(0.045, 0.62, fres);
+  float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
+  float fres = pow(1.0 - ndv, 1.65);
+  gl_FragColor.a = mix(0.15, 0.72, fres);
+  gl_FragColor.rgb *= mix(0.78, 1.12, fres);
 }`);
     mat.userData.shader = shader;
   };
 }
 
+function huesoDominante(geo, i) {
+  const si = geo.attributes.skinIndex;
+  const sw = geo.attributes.skinWeight;
+  let mejor = 0;
+  let peso = -1;
+  for (let k = 0; k < 4; k++) {
+    const w = sw.getComponent(i, k);
+    if (w > peso) { peso = w; mejor = si.getComponent(i, k); }
+  }
+  return mejor;
+}
+
+function suavizarMarcados(geo, marca, pasos, mezcla) {
+  const index = geo.index;
+  if (!index) return;
+  const n = geo.attributes.position.count;
+  const adj = Array.from({ length: n }, () => []);
+  const ix = index.array;
+  for (let i = 0; i < ix.length; i += 3) {
+    const a = ix[i];
+    const b = ix[i + 1];
+    const c = ix[i + 2];
+    adj[a].push(b, c);
+    adj[b].push(a, c);
+    adj[c].push(a, b);
+  }
+  const src = geo.attributes.position.array;
+  for (let paso = 0; paso < pasos; paso++) {
+    const next = new Float32Array(src);
+    for (let i = 0; i < n; i++) {
+      if (!marca[i] || adj[i].length < 2) continue;
+      let x = 0;
+      let y = 0;
+      let z = 0;
+      for (const j of adj[i]) {
+        x += src[j * 3];
+        y += src[j * 3 + 1];
+        z += src[j * 3 + 2];
+      }
+      const k = adj[i].length;
+      next[i * 3] = src[i * 3] * (1 - mezcla) + (x / k) * mezcla;
+      next[i * 3 + 1] = src[i * 3 + 1] * (1 - mezcla) + (y / k) * mezcla;
+      next[i * 3 + 2] = src[i * 3 + 2] * (1 - mezcla) + (z / k) * mezcla;
+    }
+    src.set(next);
+  }
+  geo.attributes.position.needsUpdate = true;
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+}
+
+function marcaBanda(pos, y0, y1, xMax, frente) {
+  const n = pos.count;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (let i = 0; i < n; i++) {
+    minY = Math.min(minY, pos.getY(i));
+    maxY = Math.max(maxY, pos.getY(i));
+  }
+  const alto = maxY - minY || 1;
+  const lo = minY + y0 * alto;
+  const hi = minY + y1 * alto;
+  const en = [];
+  for (let i = 0; i < n; i++) {
+    const y = pos.getY(i);
+    if (y < lo || y > hi || Math.abs(pos.getX(i)) > xMax) continue;
+    en.push(i);
+  }
+  const marca = new Uint8Array(n);
+  if (!en.length) return marca;
+  const zs = en.map((i) => pos.getZ(i)).sort((a, b) => a - b);
+  const corte = zs[Math.floor(zs.length * (frente ? 0.58 : 0))];
+  for (const i of en) if (pos.getZ(i) >= corte) marca[i] = 1;
+  return marca;
+}
+
+function colapsar(pos, origen, destino, factor) {
+  let n = 0;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let i = 0; i < pos.count; i++) {
+    if (!origen[i]) continue;
+    n += 1;
+    x += pos.getX(i);
+    y += pos.getY(i);
+    z += pos.getZ(i);
+  }
+  if (!n) return;
+  x /= n;
+  y /= n;
+  z /= n;
+  for (let i = 0; i < pos.count; i++) {
+    if (!destino[i]) continue;
+    pos.setXYZ(
+      i,
+      x + (pos.getX(i) - x) * factor,
+      y + (pos.getY(i) - y) * factor,
+      z + (pos.getZ(i) - z) * factor,
+    );
+  }
+  pos.needsUpdate = true;
+}
+
+function encoger(pos, marca, factor) {
+  let n = 0;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let i = 0; i < pos.count; i++) {
+    if (!marca[i]) continue;
+    n += 1;
+    x += pos.getX(i);
+    y += pos.getY(i);
+    z += pos.getZ(i);
+  }
+  if (!n) return;
+  x /= n;
+  y /= n;
+  z /= n;
+  for (let i = 0; i < pos.count; i++) {
+    if (!marca[i]) continue;
+    pos.setXYZ(
+      i,
+      x + (pos.getX(i) - x) * factor,
+      y + (pos.getY(i) - y) * factor,
+      z + (pos.getZ(i) - z) * factor,
+    );
+  }
+  pos.needsUpdate = true;
+}
+
+function quitarRasgos(geo, huesos) {
+  const cruda = geo.attributes.position;
+  if (!(cruda.array instanceof Float32Array)) {
+    const n0 = cruda.count;
+    const f = new Float32Array(n0 * 3);
+    for (let i = 0; i < n0; i++) {
+      f[i * 3] = cruda.getX(i);
+      f[i * 3 + 1] = cruda.getY(i);
+      f[i * 3 + 2] = cruda.getZ(i);
+    }
+    geo.setAttribute("position", new Float32BufferAttribute(f, 3));
+  }
+  const pos = geo.attributes.position;
+  const n = pos.count;
+  if (!geo.attributes.skinIndex) return;
+  const lado = new Int8Array(huesos.length);
+  huesos.forEach((b, i) => {
+    if (/finger|metacarpal|thumb/i.test(b.name)) lado[i] = /L$/.test(b.name) ? 1 : 2;
+  });
+  let maxY = -Infinity;
+  for (let i = 0; i < n; i++) maxY = Math.max(maxY, pos.getY(i));
+  const yCabeza = maxY - 0.22;
+  const cara = new Uint8Array(n);
+  const manoL = new Uint8Array(n);
+  const manoR = new Uint8Array(n);
+  const deCara = [];
+  for (let i = 0; i < n; i++) {
+    const cual = lado[huesoDominante(geo, i)] || 0;
+    if (cual === 1) manoL[i] = 1;
+    else if (cual === 2) manoR[i] = 1;
+    if (pos.getY(i) > yCabeza && pos.getY(i) < maxY - 0.015 && Math.abs(pos.getX(i)) < 0.042) deCara.push(i);
+  }
+  if (deCara.length) {
+    let zMed = 0;
+    for (const i of deCara) zMed += pos.getZ(i);
+    zMed /= deCara.length;
+    for (const i of deCara) if (pos.getZ(i) > zMed - 0.01) cara[i] = 1;
+    suavizarMarcados(geo, cara, 6, 0.45);
+  }
+  const pecho = marcaBanda(pos, 0.66, 0.8, 0.13, true);
+  const ombligo = marcaBanda(pos, 0.55, 0.64, 0.045, true);
+  const ingle = marcaBanda(pos, 0.45, 0.54, 0.07, false);
+  encoger(pos, ingle, 0.62);
+  suavizarMarcados(geo, pecho, 8, 0.65);
+  suavizarMarcados(geo, ombligo, 8, 0.7);
+  suavizarMarcados(geo, ingle, 10, 0.75);
+}
+
 export function crearEscena(contenedor) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(1);
-  renderer.setClearColor(0x070707, 1);
+  renderer.setClearColor(0x111111, 1);
   renderer.toneMapping = NeutralToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 0.96;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
-  renderer.localClippingEnabled = true;
   contenedor.appendChild(renderer.domElement);
+  const css2d = new CSS2DRenderer();
+  css2d.domElement.style.position = "absolute";
+  css2d.domElement.style.inset = "0";
+  css2d.domElement.style.pointerEvents = "none";
+  contenedor.appendChild(css2d.domElement);
 
   const scene = new Scene();
-  scene.background = new Color(0x070707);
+  scene.background = new Color(0x111111);
   const camara = new PerspectiveCamera(32, 1, 0.05, 40);
   const pmrem = new PMREMGenerator(renderer);
   const texData = new RGBELoader().parse(bufferDe(bytesHdr));
@@ -242,77 +392,58 @@ export function crearEscena(contenedor) {
   hdr.dispose();
   pmrem.dispose();
 
-  scene.add(new AmbientLight(0xffffff, 0.05));
-  const key = new DirectionalLight(0xfff4ea, 1.55);
+  scene.add(new AmbientLight(0xffffff, 0.42));
+  const key = new DirectionalLight(0xffffff, 0.72);
   key.position.set(-2.6, 5.4, 2.8);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 0.4;
   key.shadow.camera.far = 16;
   key.shadow.camera.left = -3.2;
   key.shadow.camera.right = 3.2;
   key.shadow.camera.top = 3.2;
   key.shadow.camera.bottom = -3.2;
-  key.shadow.bias = -0.00035;
-  key.shadow.radius = 2.5;
+  key.shadow.bias = -0.00025;
+  key.shadow.radius = 3.5;
   scene.add(key);
-  const rim = new DirectionalLight(0xe7eeff, 1.85);
+  const rim = new DirectionalLight(0xffffff, 0.22);
   rim.position.set(0.4, 2.4, -4.2);
   scene.add(rim);
-  const fill = new DirectionalLight(0xc5d0e6, 0.22);
+  const fill = new DirectionalLight(0xffffff, 0.18);
   fill.position.set(3.2, 1.6, 1.2);
   scene.add(fill);
 
-  const suelo = new Mesh(new CircleGeometry(14, 64), new MeshStandardMaterial({ color: 0x050505, roughness: 1, metalness: 0 }));
+  const suelo = new Mesh(new PlaneGeometry(40, 40), new ShadowMaterial({ opacity: 0.55 }));
   suelo.rotation.x = -Math.PI / 2;
   suelo.receiveShadow = true;
   scene.add(suelo);
   scene.add(rejilla());
-  const sombra = new Mesh(new CircleGeometry(0.46, 32), new MeshBasicMaterial({
-    map: texturaSombra(), transparent: true, depthWrite: false, opacity: 0.9,
+  const sombra = new Mesh(new CircleGeometry(0.55, 32), new MeshBasicMaterial({
+    map: texturaSombra(), transparent: true, depthWrite: false, opacity: 0.85,
   }));
   sombra.rotation.x = -Math.PI / 2;
   sombra.position.y = 0.006;
   scene.add(sombra);
 
-  const planoCorte = new Plane(new Vector3(-1, 0, 0), 0);
-  const planoAna = new Plane(new Vector3(1, 0, 0), 0);
-  const clipAna = [];
-  const pliegues = mapaPliegues();
   const matCuerpo = new MeshPhysicalMaterial({
-    color: 0xd5d8de, metalness: 0.86, roughness: 0.28,
-    clearcoat: 0.45, clearcoatRoughness: 0.28, envMapIntensity: 0.72,
+    color: 0xe0e0e0, metalness: 0, roughness: 0.9,
+    clearcoat: 0.05, clearcoatRoughness: 0.82, envMapIntensity: 0.1,
   });
   const uVidrio = { value: 0 };
   instalarVidrio(matCuerpo, uVidrio);
-  const tela = (color) => {
-    const mat = new MeshPhysicalMaterial({
-      color, metalness: 0.0, roughness: 0.48, sheen: 0.4, sheenColor: color, sheenRoughness: 0.5,
-      envMapIntensity: 0.2,
-    });
-    instalarPliegues(mat, pliegues);
-    return mat;
-  };
-  const matCamiseta = tela(0x0b4bff);
-  const matMedia = tela(0x0b4bff);
-  const matShort = tela(0xf4f5f7);
-  matShort.roughness = 0.62;
-  matShort.sheen = 0.2;
-  const matGuayo = new MeshPhysicalMaterial({
-    color: 0x14161c, metalness: 0.12, roughness: 0.4, clearcoat: 0.35, clearcoatRoughness: 0.4,
-    envMapIntensity: 0.4,
-  });
-  const matRojo = new MeshStandardMaterial({ color: ROJO, emissive: ROJO, emissiveIntensity: 3.2, roughness: 0.35 });
-  const matHalo = new MeshBasicMaterial({
-    color: ROJO, transparent: true, opacity: 0.28, blending: AdditiveBlending, depthWrite: false,
+  const matZapato = new MeshStandardMaterial({ color: 0xc8c8c8, roughness: 0.78, metalness: 0 });
+  const matHueso = new MeshBasicMaterial({ color: 0xf7f7f7, transparent: true, opacity: 1, depthWrite: true });
+  const matRojo = new MeshStandardMaterial({
+    color: ROJO, emissive: ROJO, emissiveIntensity: 0.18, roughness: 0.42,
+    transparent: true, opacity: 1, depthWrite: true,
   });
   const matSegmento = new MeshStandardMaterial({
-    color: ROJO, emissive: ROJO, emissiveIntensity: 0.55, transparent: true, opacity: 0.42,
-    roughness: 0.3, depthWrite: false,
+    color: ROJO, emissive: ROJO, emissiveIntensity: 0.12, roughness: 0.38,
+    transparent: true, opacity: 0.96, depthWrite: true,
   });
   const matCinta = new MeshStandardMaterial({
-    color: ROJO, emissive: ROJO, emissiveIntensity: 0.4, transparent: true, opacity: 0.55,
-    side: DoubleSide, depthWrite: false, roughness: 0.25,
+    color: ROJO, transparent: true, opacity: 0.46,
+    side: DoubleSide, depthWrite: false, roughness: 1, metalness: 0,
   });
   const matFant = new MeshBasicMaterial({ color: 0x8d8d8d, transparent: true, opacity: 0.28, depthWrite: false });
 
@@ -322,27 +453,50 @@ export function crearEscena(contenedor) {
   rigFantasma.visible = false;
   scene.add(rigFantasma);
 
+  const etiqDiv = document.createElement("div");
+  etiqDiv.className = "etiq3d";
+  etiqDiv.innerHTML = "<small></small><b></b><em></em>";
+  const etiq = new CSS2DObject(etiqDiv);
+  etiq.visible = false;
+  scene.add(etiq);
+  const ndcEtiqueta = new Vector3(-0.58, -0.52, 0.4);
+
   const junta = new Mesh(new SphereGeometry(0.034, 24, 18), matRojo);
   junta.visible = false;
+  junta.renderOrder = 6;
   scene.add(junta);
-  const halo = new Mesh(new SphereGeometry(0.075, 20, 14), matHalo);
-  halo.visible = false;
-  scene.add(halo);
   const segmentos = [0, 1, 2].map(() => {
-    const m = new Mesh(new CylinderGeometry(0.02, 0.02, 1, 16, 1, false), matSegmento);
+    const m = new Mesh(new CylinderGeometry(1, 1, 1, 18, 1, false), matSegmento);
     m.visible = false;
+    m.renderOrder = 5;
     scene.add(m);
+    return m;
+  });
+  const esqueleto = new Group();
+  esqueleto.visible = false;
+  scene.add(esqueleto);
+  const esferas = ARTICULACIONES.map(() => {
+    const m = new Mesh(new SphereGeometry(0.028, 18, 14), matHueso);
+    m.visible = false;
+    esqueleto.add(m);
+    return m;
+  });
+  const palos = PALOS.map(() => {
+    const m = new Mesh(new CylinderGeometry(1, 1, 1, 12, 1, false), matHueso);
+    m.visible = false;
+    esqueleto.add(m);
     return m;
   });
   const arco = new Mesh(new BufferGeometry(), matCinta);
   arco.visible = false;
   arco.frustumCulled = false;
+  arco.renderOrder = 3;
+  arco.material.depthTest = false;
   scene.add(arco);
 
-  const balon = new Mesh(new SphereGeometry(RADIO_BALON, 40, 28), new MeshPhysicalMaterial({
-    color: 0xf4f1ea, metalness: 0.04, roughness: 0.48, clearcoat: 0.3,
+  const balon = new Mesh(new SphereGeometry(RADIO_BALON, 40, 28), new MeshStandardMaterial({
+    color: 0xe4e4e4, metalness: 0, roughness: 0.62,
   }));
-  pintarBalon(balon);
   balon.castShadow = true;
   scene.add(balon);
   const balonF = new Mesh(new SphereGeometry(RADIO_BALON, 18, 12), matFant);
@@ -360,12 +514,14 @@ export function crearEscena(contenedor) {
   let meta = {};
   const prendas = [];
   const guayos = [];
-  let anatomia = null;
+  const zapatos = [];
   const estado = {
     capa: "maniqui",
     fantasma: null,
     metrica: null,
-    cam: { az: -56, el: 8, dist: 4.45, look: new Vector3(0, 0.94, 0.08) },
+    etiqueta: { titulo: "", valor: "", fase: "" },
+    arcoT: 0,
+    cam: { az: -70, el: 8, dist: 4.15, look: new Vector3(0, 0.9, 0.08) },
     anim: null,
   };
   let fps = 0;
@@ -377,71 +533,48 @@ export function crearEscena(contenedor) {
   const renderPass = new RenderPass(scene, camara);
   composer.addPass(renderPass);
   const gtao = new GTAOPass(scene, camara, 480, 270, undefined, undefined, { samples: 4, rings: 2 });
-  gtao.blendIntensity = 0.55;
+  gtao.blendIntensity = 0.18;
   composer.addPass(gtao);
-  const bloom = new UnrealBloomPass(new Vector2(640, 360), 0.28, 0.35, 2.4);
-  composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   function capaUniforme() {
-    const capa = estado.capa;
-    const vidrio = capa === "rayosx";
-    const kit = capa === "uniforme";
-    const mitad = capa === "mitad";
-    const musculos = capa === "musculos";
+    const vidrio = estado.capa === "rayosx";
     uVidrio.value = vidrio ? 1 : 0;
     matCuerpo.transparent = vidrio;
     matCuerpo.depthWrite = !vidrio;
-    matCuerpo.side = vidrio ? DoubleSide : 0;
-    matCuerpo.clippingPlanes = mitad ? [planoCorte] : [];
+    matCuerpo.opacity = 1;
+    matCuerpo.roughness = vidrio ? 0.55 : 0.82;
+    matCuerpo.envMapIntensity = vidrio ? 0.06 : 0.22;
+    matCuerpo.clearcoat = vidrio ? 0 : 0.08;
     matCuerpo.needsUpdate = true;
-    if (piel) piel.visible = !musculos;
-    for (const m of prendas) m.visible = kit;
-    for (const m of guayos) m.visible = kit;
-    if (anatomia) {
-      anatomia.grupo.visible = musculos || vidrio || mitad;
-      anatomia.ver.huesos = vidrio || mitad;
-      anatomia.ver.musculos = musculos || mitad;
-      anatomia.ver.organos = false;
-      clipAna.length = 0;
-      if (mitad) clipAna.push(planoAna);
+    if (piel) {
+      piel.visible = true;
+      piel.renderOrder = vidrio ? 2 : 0;
     }
+    for (const m of prendas) m.visible = false;
+    for (const m of guayos) m.visible = false;
+    for (const m of zapatos) m.visible = !vidrio;
   }
 
   function alCargar(gltf) {
     piel = null;
     prendas.length = 0;
     guayos.length = 0;
-    const porMalla = { camiseta: matCamiseta, short: matShort, media: matMedia };
     gltf.scene.traverse((o) => {
-      if (o.isSkinnedMesh) {
-        if (o.name === "cuerpo") piel = o;
-        else if (porMalla[o.name]) {
-          o.material = porMalla[o.name];
-          o.castShadow = true;
-          o.frustumCulled = false;
-          prendas.push(o);
-        }
-      } else if (o.isMesh && (o.name === "guayoL" || o.name === "guayoR")) {
-        o.material = matGuayo;
-        o.castShadow = true;
-        o.frustumCulled = false;
-        guayos.push(o);
+      if (o.isSkinnedMesh && o.name === "cuerpo") piel = o;
+      else if (o.isMesh) {
+        o.visible = false;
+        if (o.isSkinnedMesh) prendas.push(o);
+        else guayos.push(o);
       }
     });
     if (!piel) return;
+    quitarRasgos(piel.geometry, piel.skeleton.bones);
     piel.material = matCuerpo;
     piel.castShadow = true;
     piel.frustumCulled = false;
     rig.add(gltf.scene);
     piel.skeleton.bones.forEach((b) => { porNombre[b.name] = b; });
-    for (const m of prendas) {
-      const mismos = m.skeleton.bones.every((b) => porNombre[b.name] === b);
-      if (mismos) continue;
-      const orden = m.skeleton.bones.map((b) => porNombre[b.name]);
-      if (!orden.every(Boolean)) continue;
-      m.bind(new Skeleton(orden, m.skeleton.boneInverses), m.bindMatrix.clone());
-    }
     rig.updateMatrixWorld(true);
     for (const b of piel.skeleton.bones) {
       const x = new Vector3(1, 0, 0).applyQuaternion(b.getWorldQuaternion(new Quaternion()));
@@ -453,9 +586,33 @@ export function crearEscena(contenedor) {
       if (porNombre[n]) meta[n].alturaSuela = porNombre[n].getWorldPosition(new Vector3()).y;
     }
     montarFantasma(gltf);
+    ponerZapatos();
     cargado = true;
     if (ultima) posar(piel, porNombre, rig, ultima);
     capaUniforme();
+  }
+
+  function ponerZapatos() {
+    for (const nombre of ["footL", "footR"]) {
+      const h = porNombre[nombre];
+      if (!h) continue;
+      const hijo = h.children.find((c) => c.isBone);
+      const off = hijo ? hijo.position.clone() : new Vector3(0, 0.16, 0);
+      if (off.lengthSq() < 1e-6) off.set(0, 0.16, 0);
+      const largo = Math.min(0.26, Math.max(0.14, off.length() * 1.2));
+      const dir = off.normalize();
+      const geo = new SphereGeometry(1, 18, 12);
+      geo.scale(0.05, largo * 0.55, 0.034);
+      geo.applyMatrix4(new Matrix4().makeRotationFromQuaternion(
+        new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir),
+      ));
+      geo.translate(dir.x * largo * 0.32, dir.y * largo * 0.32, dir.z * largo * 0.32);
+      const m = new Mesh(geo, matZapato);
+      m.castShadow = true;
+      m.name = "zapato";
+      h.add(m);
+      zapatos.push(m);
+    }
   }
 
   function montarFantasma(gltf) {
@@ -523,14 +680,6 @@ export function crearEscena(contenedor) {
       }
       for (const n of ["toe1-1L", "toe1-1R"]) {
         if (nombres[n]) bajo = Math.min(bajo, nombres[n].getWorldPosition(new Vector3()).y - 0.01);
-      }
-      if (grupo === rig && estado.capa === "uniforme") {
-        const caja = new Box3();
-        for (const g of guayos) {
-          if (!g.visible) continue;
-          caja.setFromObject(g);
-          if (!caja.isEmpty()) bajo = Math.min(bajo, caja.min.y);
-        }
       }
       if (bajo < 0.012) grupo.position.y += 0.012 - bajo;
     }
@@ -605,40 +754,6 @@ export function crearEscena(contenedor) {
       balonF.visible = false;
     }
     if (s.balon) balon.position.copy(s.balon);
-    const caderaL = porNombre.upperleg01L ? porNombre.upperleg01L.getWorldPosition(new Vector3()) : null;
-    const caderaR = porNombre.upperleg01R ? porNombre.upperleg01R.getWorldPosition(new Vector3()) : null;
-    const pelvis = caderaL && caderaR
-      ? caderaL.add(caderaR).multiplyScalar(0.5)
-      : (porNombre.spine05 ? porNombre.spine05.getWorldPosition(new Vector3()) : s.P.centro_pelvis);
-    // El lado de la cámara es el derecho del jugador (−X). Se recorta el otro lado.
-    const n = new Vector3(-1, 0, 0).applyQuaternion(s.qP);
-    if (pelvis) {
-      planoCorte.set(n, -n.dot(pelvis));
-      planoAna.set(n.clone().negate(), n.dot(pelvis));
-    }
-    if (anatomia && anatomia.grupo.visible) {
-      anatomia.actualizar(kinDeFutbol(s, porNombre), { col_musculos: null }, false);
-      const solido = estado.capa === "musculos";
-      for (const me of anatomia.mats) {
-        const tipo = me.userData.tipo;
-        if (tipo === "hueso") {
-          me.material.color.set("#d7cec0");
-          me.material.roughness = 0.72;
-          me.material.envMapIntensity = 0.12;
-          continue;
-        }
-        if (tipo !== "musculo" || !me.visible) continue;
-        // La plata del estudio ilumina unas cuatro veces: un rojo medio se quema a blanco.
-        me.material.color.set("#1a0807");
-        me.material.emissive.set("#5a221c");
-        me.material.emissiveIntensity = 0.4;
-        me.material.roughness = 1;
-        me.material.metalness = 0;
-        me.material.envMapIntensity = 0;
-        me.material.opacity = solido ? 0.97 : 0.62;
-        me.material.depthWrite = solido;
-      }
-    }
     if (!estado.anim && !estado.metrica && s.P.pecho) {
       estado.cam.look.set(s.P.pecho.x, 0.94, s.P.pecho.z);
     }
@@ -646,35 +761,71 @@ export function crearEscena(contenedor) {
     const pieR = porNombre["footR"] ? porNombre["footR"].getWorldPosition(_m) : null;
     const apoyo = pieL && pieR ? (pieR.y < pieL.y ? pieR : pieL) : pieL || pieR;
     if (apoyo) sombra.position.set(apoyo.x, 0.006, apoyo.z);
+    dibujarEsqueleto(s);
     dibujarMedida(s);
+  }
+
+  function dibujarEsqueleto(s) {
+    const on = estado.capa === "rayosx";
+    const activa = estado.metrica ? estado.metrica.articulacion : null;
+    const pares = new Set();
+    const seg = estado.metrica && estado.metrica.segmento;
+    if (seg) {
+      for (let i = 0; i < seg.length - 1; i++) {
+        pares.add(seg[i] + ">" + seg[i + 1]);
+        pares.add(seg[i + 1] + ">" + seg[i]);
+      }
+    }
+    ARTICULACIONES.forEach((nombre, i) => {
+      const m = esferas[i];
+      if (!on || nombre === activa) { m.visible = false; return; }
+      const p = puntoMalla(s, nombre, porNombre);
+      if (!p) { m.visible = false; return; }
+      m.visible = true;
+      m.position.copy(p);
+    });
+    PALOS.forEach((par, i) => {
+      const m = palos[i];
+      if (!on || pares.has(par[0] + ">" + par[1])) { m.visible = false; return; }
+      const a = puntoMalla(s, par[0], porNombre);
+      const b = puntoMalla(s, par[1], porNombre);
+      if (!a || !b) { m.visible = false; return; }
+      colocar(m, a, b, 0.016);
+    });
   }
 
   function dibujarMedida(s) {
     junta.visible = false;
-    halo.visible = false;
     for (const m of segmentos) m.visible = false;
     arco.visible = false;
     const met = estado.metrica;
-    if (!met) return;
+    if (!met) {
+      etiq.visible = false;
+      return;
+    }
     const centro = puntoMalla(s, met.articulacion, porNombre);
     if (centro && met.articulacion !== "balon") {
       junta.visible = true;
-      halo.visible = true;
       junta.position.copy(centro);
-      halo.position.copy(centro);
     }
+    etiqDiv.querySelector("small").textContent = estado.etiqueta.titulo || "";
+    etiqDiv.querySelector("b").textContent = estado.etiqueta.valor || "";
+    etiqDiv.querySelector("em").textContent = estado.etiqueta.fase || "";
+    etiq.visible = !!(estado.etiqueta.titulo || estado.etiqueta.valor);
     if (!met.segmento) return;
     const pts = met.segmento.map((nombre) => puntoMalla(s, nombre, porNombre)).filter(Boolean);
     for (let i = 0; i < pts.length - 1 && i < segmentos.length; i++) {
-      colocar(segmentos[i], pts[i], pts[i + 1], 0.022);
+      colocar(segmentos[i], pts[i], pts[i + 1], 0.02);
       segmentos[i].visible = true;
     }
     if (pts.length >= 3) {
-      const curva = puntosArco(pts[0], pts[1], pts[2], 0.18);
+      const curva = puntosArco(pts[0], pts[1], pts[2], 0.26);
       if (curva) {
+        const u = Math.min(1, (performance.now() - estado.arcoT) / 500);
+        const n = Math.max(2, Math.round((curva.length - 1) * u) + 1);
         arco.geometry.dispose();
-        arco.geometry = cintaArco(curva, 0.016);
-        arco.visible = true;
+        arco.geometry = sector(pts[1], curva.slice(0, n));
+        arco.visible = n >= 2;
       }
     }
   }
@@ -705,12 +856,14 @@ export function crearEscena(contenedor) {
     estado.anim = null;
   }, { passive: false });
 
-  function mirar(vista, objetivo, ms = 500) {
+  function mirar(vista, objetivo, ms = 1200) {
     const v = VISTAS[vista] || VISTAS.oblicua;
+    const look = (objetivo || new Vector3(0, 0.9, 0.1)).clone();
+    const dist = vista === "cenital" ? 3.65 : v.dist;
     estado.anim = {
       t0: performance.now(), ms,
       desde: { az: estado.cam.az, el: estado.cam.el, dist: estado.cam.dist, look: estado.cam.look.clone() },
-      hacia: { az: v.az, el: v.el, dist: v.dist, look: (objetivo || new Vector3(0, 0.94, 0.1)).clone() },
+      hacia: { az: v.az, el: v.el, dist, look },
     };
   }
 
@@ -730,7 +883,22 @@ export function crearEscena(contenedor) {
     const dir = new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
     camara.position.copy(estado.cam.look).addScaledVector(dir, estado.cam.dist);
     camara.lookAt(estado.cam.look);
+    camara.updateMatrixWorld();
+    if (etiq.visible) {
+      ndcEtiqueta.set(-0.58, -0.55, 0.42);
+      etiq.position.copy(ndcEtiqueta.unproject(camara));
+    }
+    if (estado.metrica && ultima && performance.now() - estado.arcoT < 560) dibujarMedida(ultima);
+    esqueleto.visible = false;
     composer.render();
+    if (estado.capa === "rayosx") {
+      esqueleto.visible = true;
+      renderer.autoClear = false;
+      renderer.clearDepth();
+      renderer.render(esqueleto, camara);
+      renderer.autoClear = true;
+    }
+    css2d.render(scene, camara);
     fpsN += 1;
     if (ahora - fpsT > 500) {
       fps = Math.round((fpsN * 1000) / (ahora - fpsT));
@@ -743,6 +911,7 @@ export function crearEscena(contenedor) {
     const w = contenedor.clientWidth || 800;
     const h = contenedor.clientHeight || 600;
     renderer.setSize(w, h, false);
+    css2d.setSize(w, h);
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(w, h);
     const pr = renderer.getPixelRatio();
@@ -752,34 +921,10 @@ export function crearEscena(contenedor) {
   }
 
   resize();
-  function montarAnatomia(datos) {
-    if (anatomia || !datos) return;
-    const host = {
-      scene,
-      etiqueta(grupo) {
-        const o = new Object3D();
-        o.visible = false;
-        grupo.add(o);
-        return o;
-      },
-    };
-    anatomia = new Anatomia(host, datos);
-    anatomia.listaMusculos = [];
-    for (const me of anatomia.mats) {
-      me.frustumCulled = false;
-      me.material.clippingPlanes = clipAna;
-      me.material.clipShadows = true;
-      me.material.roughness = me.userData.tipo === "hueso" ? 0.52 : 0.46;
-      me.castShadow = me.userData.tipo === "hueso";
-    }
-    capaUniforme();
-    if (ultima) actualizar(ultima);
-  }
 
   return {
-    resize, frame, actualizar, mirar, setCintas, montarAnatomia,
+    resize, frame, actualizar, mirar, setCintas,
     listo: () => cargado,
-    anatomiaLista: () => !!anatomia,
     fps: () => fps,
     setCapa(capa) { estado.capa = capa; capaUniforme(); },
     setCam(az, el, dist) {
@@ -788,7 +933,12 @@ export function crearEscena(contenedor) {
       if (Number.isFinite(dist)) estado.cam.dist = dist;
       estado.anim = null;
     },
-    setMetrica(met) { estado.metrica = met; },
+    setMetrica(met) { estado.metrica = met; estado.arcoT = performance.now(); },
+    setEtiqueta(titulo, valor, fase) {
+      estado.etiqueta.titulo = titulo || "";
+      estado.etiqueta.valor = valor || "";
+      estado.etiqueta.fase = fase || "";
+    },
     setFantasma(s) { estado.fantasma = s; },
   };
 }
@@ -804,16 +954,47 @@ function colocar(mesh, a, b, radio) {
 }
 
 function rejilla() {
-  const pts = [];
-  const n = 40;
-  const s = 14;
-  for (let i = -n; i <= n; i++) {
-    const p = (i * s) / n;
-    pts.push(-s, 0.004, p, s, 0.004, p, p, 0.004, -s, p, 0.004, s);
-  }
+  const geo = new PlaneGeometry(28, 28);
+  geo.rotateX(-Math.PI / 2);
+  const mat = new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    vertexShader: `
+      varying vec3 vW;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vW = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vW;
+      void main() {
+        vec2 p = vW.xz;
+        vec2 g = abs(fract(p * 1.7) - 0.5);
+        float line = 1.0 - smoothstep(0.0, 0.04, min(g.x, g.y));
+        float fade = 1.0 - smoothstep(1.4, 6.8, length(p));
+        float a = line * fade * 0.55;
+        if (a < 0.02) discard;
+        gl_FragColor = vec4(vec3(0.62), a);
+      }
+    `,
+  });
+  const m = new Mesh(geo, mat);
+  m.position.y = 0.003;
+  return m;
+}
+
+function sector(centro, puntos) {
+  const pos = [centro.x, centro.y, centro.z];
+  for (const p of puntos) pos.push(p.x, p.y, p.z);
+  const idx = [];
+  for (let i = 1; i < puntos.length; i++) idx.push(0, i, i + 1);
   const geo = new BufferGeometry();
-  geo.setAttribute("position", new Float32BufferAttribute(pts, 3));
-  return new LineSegments(geo, new LineBasicMaterial({ color: 0x161616, transparent: true, opacity: 0.55 }));
+  geo.setAttribute("position", new Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 function texturaSombra() {
@@ -888,27 +1069,3 @@ function cintaArco(puntos, ancho) {
   return geo;
 }
 
-function pintarBalon(mesh) {
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 128;
-  const g = c.getContext("2d");
-  g.fillStyle = "#f4f1ea";
-  g.fillRect(0, 0, 256, 128);
-  g.fillStyle = "#1a1a1a";
-  [[48, 36], [128, 30], [208, 44], [86, 92], [168, 96]].forEach(([x, y]) => {
-    g.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-      const px = x + Math.cos(a) * 12;
-      const py = y + Math.sin(a) * 12;
-      if (i) g.lineTo(px, py);
-      else g.moveTo(px, py);
-    }
-    g.closePath();
-    g.fill();
-  });
-  const tex = new CanvasTexture(c);
-  mesh.material.map = tex;
-  mesh.material.needsUpdate = true;
-}

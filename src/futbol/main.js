@@ -11,6 +11,7 @@ const estado = {
   mov: MOVIMIENTOS[5],
   t: 0,
   playing: true,
+  vel: 1,
   metrica: null,
   comparar: true,
   capa: "maniqui",
@@ -62,15 +63,19 @@ function elegirMetrica(id) {
   escena.setMetrica(met);
   document.querySelectorAll("#metricas button").forEach((b) => b.classList.toggle("activa", b.dataset.id === id));
   const s = muestra(estado.mov, estado.t);
-  escena.mirar(met.vista, encuadre(s, met), 500);
+  escena.mirar(met.vista, encuadre(s, met), 1200);
   $("play").textContent = "Reproducir";
   refrescar(true);
 }
 
 function encuadre(s, met) {
   const foco = met && met.articulacion === "balon" ? s.balon : (met && s.P[met.articulacion]) || s.P.centro_pelvis;
-  const look = s.P.pecho.clone().lerp(foco, 0.28);
-  look.y = Math.max(look.y, 0.92);
+  if (!foco) return s.P.pecho.clone();
+  if (met && met.vista === "cenital") return foco.clone();
+  const pierna = met && /rodilla|tobillo|pie_|cadera/.test(met.articulacion || "");
+  if (pierna) return foco.clone();
+  const look = s.P.pecho.clone().lerp(foco, 0.4);
+  look.y = Math.max(look.y, 0.88);
   return look;
 }
 
@@ -103,13 +108,16 @@ function refrescar(forzarCamara) {
   const lectura = $("lectura");
   if (!met) {
     lectura.hidden = true;
+    escena.setEtiqueta("", "", "");
   } else {
     lectura.hidden = false;
     const valor = leer(met, s);
+    const numero = coma(valor, met.unidad === "m/s" ? 1 : 1) + (met.unidad === "°" ? "°" : "");
     $("lecTitulo").textContent = met.titulo;
-    $("lecNum").textContent = coma(valor, met.unidad === "m/s" ? 1 : 1) + (met.unidad === "°" ? "°" : met.unidad === "cm" ? "" : "");
-    $("lecUnidad").textContent = met.unidad === "°" ? "" : met.unidad === "cm" ? "cm" : met.unidad;
+    $("lecNum").textContent = numero;
+    $("lecUnidad").textContent = met.unidad === "°" ? "" : met.unidad;
     $("lecFase").textContent = fase ? fase.nombre : "";
+    escena.setEtiqueta(met.titulo.toUpperCase(), met.unidad === "cm" ? `${numero} cm` : numero, fase ? fase.nombre.toUpperCase() : "");
     const ref = met.ref ? met.ref(mov) : null;
     $("lecRef").textContent = ref && ref.texto ? ref.texto : "";
     let delta = "";
@@ -122,7 +130,7 @@ function refrescar(forzarCamara) {
     }
     $("lecDelta").textContent = delta;
     if (forzarCamara) {
-      escena.mirar(met.vista, encuadre(s, met), 500);
+      escena.mirar(met.vista, encuadre(s, met), 1200);
     }
   }
   $("tAhora").textContent = coma(estado.t, 2) + " s";
@@ -160,13 +168,13 @@ function dibujarGrafica() {
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   });
   ctx.stroke();
-  ctx.strokeStyle = "#ff3b30";
+  ctx.strokeStyle = "#ff3b3b";
   ctx.lineWidth = 3;
   ctx.stroke();
   const u = (estado.t - estado.mov.t0) / (estado.mov.t1 - estado.mov.t0);
   const x = pad + u * (w - pad * 2);
   ctx.beginPath();
-  ctx.strokeStyle = "#ff3b30";
+  ctx.strokeStyle = "#ff3b3b";
   ctx.moveTo(x, 4);
   ctx.lineTo(x, h - 4);
   ctx.stroke();
@@ -188,7 +196,7 @@ function loop(ahora) {
   const dt = Math.min(0.05, (ahora - ultimo) / 1000);
   ultimo = ahora;
   if (estado.playing) {
-    estado.t += dt;
+    estado.t += dt * estado.vel;
     if (estado.t > estado.mov.t1) estado.t = estado.mov.t0;
     refrescar(false);
   }
@@ -235,6 +243,11 @@ $("play").addEventListener("click", () => {
   estado.playing = !estado.playing;
   $("play").textContent = estado.playing ? "Pausa" : "Reproducir";
 });
+$("lento").addEventListener("click", () => {
+  estado.vel = estado.vel === 1 ? 0.35 : 1;
+  $("lento").textContent = estado.vel === 1 ? "0,35×" : "1×";
+  $("lento").classList.toggle("activa", estado.vel < 1);
+});
 $("tiempo").addEventListener("input", () => {
   estado.playing = false;
   estado.t = Number($("tiempo").value);
@@ -274,19 +287,8 @@ $("vidUrl").addEventListener("change", () => {
 });
 window.addEventListener("resize", () => escena.resize());
 
-function pedirAnatomia() {
-  const listo = () => escena.montarAnatomia(window.BIO3D_ANATOMIA);
-  if (window.BIO3D_ANATOMIA) { listo(); return; }
-  const sc = document.createElement("script");
-  sc.src = "datos/anatomia/anatomia_datos.js";
-  sc.onload = listo;
-  sc.onerror = () => console.error("no se encontró datos/anatomia/anatomia_datos.js");
-  document.body.appendChild(sc);
-}
-pedirAnatomia();
-
 window.__futbol = {
-  get listo() { return escena.listo() && escena.anatomiaLista(); },
+  get listo() { return escena.listo(); },
   get fps() { return escena.fps(); },
   get mov() { return estado.mov.id; },
   get t() { return estado.t; },

@@ -19,13 +19,11 @@ Arrastrar el lienzo orbita la cámara. La rueda acerca. «Reproducir» corre el 
 
 ## Qué se ve
 
-A la izquierda está el movimiento y la lista de métricas. Al elegir una, el modelo se queda en la fase clave y la cámara va en medio segundo a la vista de esa métrica (lateral, frontal, cenital u oblicua).
+A la izquierda, en una barra de un cuarto del ancho, está el movimiento y la lista de métricas. La activa se marca con una píldora roja. Al elegir una, el modelo se queda en la fase clave y la cámara orbita en algo más de un segundo hasta la vista de esa métrica: lateral, cenital para el tronco y la pelvis, o acercada a la pierna. El cuerpo ocupa cerca del setenta por ciento del alto.
 
-El número grande es el valor del modelo en ese instante. Debajo, en rojo, la diferencia contra la línea base del otro gesto (el fantasma gris). El texto chico dice de qué artículo sale la referencia, cuando la hay.
+El número grande flota en el lienzo, siempre de frente. Debajo, en rojo, la diferencia contra la línea base del otro gesto (el fantasma gris). El texto chico dice de qué artículo sale la referencia, cuando la hay. «0,35×» baja la velocidad; la barra de tiempo recorre el gesto a mano.
 
-El cuerpo es una malla con piel (MakeHuman, CC0), no primitivas. Plata satinada, mapa de estudio de Poly Haven, tono Neutral (el ACES lavaba el azul), oclusión ambiental, sombra de contacto y un bloom solo en el rojo de la articulación activa. La cámara de entrada deja al jugador en unos dos tercios de la altura del lienzo y, si no hay una métrica fija, sigue el pecho. El GLB pesa unos 1,2 MB; con el HDRI el bundle queda cerca de 4,3 MB. La anatomía de BodyParts3D no va dentro de ese archivo: se carga aparte, el mismo `datos/anatomia/anatomia_datos.js` del tenis.
-
-Capas: maniquí de plata; uniforme (camiseta, pantalón y medias como mallas aparte, un poco separadas de la piel, con pliegues en el normal); músculos (la anatomía real del tenis, retargeteada al gesto); rayos X (el mismo esqueleto de BodyParts3D dentro del cuerpo de vidrio); mitad (un lado el maniquí, el otro músculos y huesos, cortados por el plano sagital). Los guayos son una bota modelada, con suela y tacos, pegada al hueso del pie.
+El cuerpo es un maniquí mate (#E0E0E0), con piel de MakeHuman (CC0), sin ropa y sin cara. En rayos X la misma malla se vuelve vidrio: el centro queda cerca del 15 % de opacidad y el borde cerca del 72 %, y dentro hay esferas blancas en las articulaciones y cilindros blancos entre ellas. El segmento que se mide es un tubo rojo #FF3B3B y la articulación activa, una esfera roja. El arco del ángulo es un sector rojo semitransparente que se abre en medio segundo. El suelo es una cuadrícula que se apaga hacia el fondo #111, con sombra de contacto y oclusión suave. No hay bloom. El GLB pesa unos 1,2 MB.
 
 «Video al lado» abre un archivo de tu equipo o un enlace directo a un video (no un enlace de YouTube: eso sigue en el modo de tenis). Se sincroniza con t = 0 en el impacto.
 
@@ -70,10 +68,10 @@ Está detallado en `docs/fuentes_futbol.md`. En corto:
 - El balón va en parábola, sin rozamiento ni efecto. La relación balón/pie de la literatura (1,06–1,65) no se convierte en un número único.
 - El pie de apoyo del penal queda más separado (~48 cm) que los 32,7±7 cm de Scurr y Hall 2009: con la abducción publicada y este ancho de cadera, el modelo no entra en esa banda. Se enseña el valor del modelo.
 - Falta el analizador que saque estas métricas de un partido filmado.
-- La cabeza conserva cráneo, mandíbula, orejas y una nariz baja. Ojos y boca están cerrados: sigue siendo un maniquí sin rostro. Con la plata, de perfil las facciones se aplanan.
-- El uniforme son tres mallas (camiseta, pantalón, medias), no pintura. El corte del cuello y de la manga es el borde de la zona de piel y de cerca se ve irregular. Los pliegues son un normal procedural, no tela simulada.
-- Los guayos están modelados (empeine, suela y tacos) a partir del pie de MakeHuman. No son un escaneo de una bota.
-- Músculos y huesos son BodyParts3D, los mismos del tenis, unidos rígidos a cada segmento. En el cuello, el codo y la rodilla queda el mismo hueco que en el tenis: no hay deformación de piel. El esqueleto va dentro del cuerpo de vidrio; no son huesos estilizados.
-- La mitad corta por el plano sagital. En vista lateral el corte se ve de canto y el lado lejano parece al lado del perfil, no un primer plano frontal.
-- No hay foto de cancha. El suelo sigue siendo el estudio oscuro.
-- En el render por software de esta máquina la página va a unos 2 fotogramas por segundo con oclusión, bloom, sombra y la anatomía. El peso de la malla (unos 51 000 vértices, más la ropa) no es el cuello de botella: lo es el software renderer.
+- La cara se aplana al cargar (nariz, ojos y boca) y los dedos se suavizan. No es un escaneo: de cerca la cabeza sigue siendo el cráneo de MakeHuman, con orejas, y la mano no llega a un mitón cerrado.
+- La zapatilla es una forma lisa pegada al hueso del pie, no un calzado modelado. El pie anatómico queda debajo y en rayos X se ve.
+- El archivo todavía trae la camiseta, el pantalón, las medias y los tacos de la ronda anterior. El visor no los enseña.
+- El fútbol ya no carga BodyParts3D. Esa anatomía sigue solo en el tenis.
+- La deformación de rodilla, codo, cadera y hombro es la de los pesos de MakeHuman. No hay un pase extra de pesos. Si una flexión extrema pellizca, se ve.
+- No hay foto de cancha. El fondo es el estudio #111.
+- En el render por software de esta máquina la página va a unos 4–6 fotogramas por segundo, con la oclusión ambiental encendida. El peso de la malla no es el cuello de botella.
