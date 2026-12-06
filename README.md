@@ -428,24 +428,22 @@ Detalles en `docs/prueba_desde_video_v10_*.json` y `docs/prueba_retarget_v10.txt
 
 ### Enlaces cuando no está el servidor local
 
+El servicio corre en el PC, publicado con un túnel de Cloudflare cuya URL cambia en cada arranque. `iniciar.bat` de tenis-vision abre esta página con `?api=https://….trycloudflare.com`. Esa dirección se guarda en el navegador y sale de la barra. El token no va en la dirección: se escribe en el campo del panel; si aun así llega `?token=`, se guarda y se borra igual.
+
+Solo se aceptan `https://<subdominio>.trycloudflare.com`, `http://localhost` y `http://127.0.0.1`, con cualquier puerto. Otra dirección se rechaza y no se guarda.
+
 `src/youtube_panel.js` decide de dónde bajar el enlace, en este orden:
 
-1. `?api=` en la dirección de la página (y `?token=` si el servicio lo pide). Si esa URL no responde, no se prueba otra.
-2. `/api/health` en el mismo sitio, con espera corta (4 s). Si responde `{"ok": true}`, el video se pide ahí.
-3. Si la página la abrió `servidor.py`, el servidor local de siempre: `GET api/estado` y, al bajar, `GET api/descargar?url=` y `GET api/trabajo?id=`.
-4. La URL de `src/youtube_config.js` (`YOUTUBE_API_REMOTA`), o la variable `window.BIO3D_YOUTUBE = { api, token, tokenHeader }` si se define antes.
+1. `/api/health` en el mismo sitio (4 s). Si responde `{"ok": true}`, el video se pide ahí.
+2. Si la página la abrió `servidor.py`, el servidor local de siempre: `GET api/estado` y, al bajar, `GET api/descargar?url=` y `GET api/trabajo?id=`.
+3. La URL guardada (la de `?api=` o la pegada en el panel). La espera es de 8 s.
+4. Si no hay servicio, el aviso lo dice y sigue valiendo «Archivo local».
 
-El primer `/api/health` o `POST` contra una URL remota puede tardar cerca de un minuto si el hosting está dormido. Esa espera es de 60 s y la página muestra «Despertando el servicio…». El mismo origen sigue en 4 s, así que `servidor.py` no se queda esperando el remoto.
+`YOUTUBE_API_REMOTA` queda vacía: no hace falta una URL fija. `window.BIO3D_YOUTUBE` sigue siendo opcional y pasa por el mismo filtro.
 
-Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió (el proceso se reinició). El cliente lo reenvía solo, como máximo 2 veces, y después explica el fallo. Un 503 —servicio apagado o cuota del día agotada— se muestra tal cual y sugiere «Archivo local», sin probar otro backend.
+Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió. El cliente lo reenvía solo, como máximo 2 veces, y después explica el fallo. Un 503 —servicio apagado o cuota del día agotada— se muestra tal cual y sugiere «Archivo local», sin probar otro backend.
 
-El servicio nuevo vive en **mrturizo/tenis-vision** y todavía no está desplegado, así que `YOUTUBE_API_REMOTA` va vacío. Cuando exista, hay que poner aquí la misma base, sin barra final:
-
-```js
-export const YOUTUBE_API_REMOTA = "https://…";
-```
-
-Sin servicio, la página lo dice y «Archivo local» sigue funcionando. El token es opcional: si `tokenHeader` es `Authorization` y el valor no trae esquema, se envía `Bearer …`. En GitHub Pages la base tiene que ser `https://`, porque la página es https.
+El token es opcional: si `tokenHeader` es `Authorization` y el valor no trae esquema, se envía `Bearer …`.
 
 Prueba del cliente: `npm test` (o `node --test tests/youtube_cliente.test.mjs`).
 

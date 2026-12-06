@@ -24,6 +24,12 @@
     <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube o Instagram"><button id="dvBajar">Bajar</button></div>
     <!-- Cliente del servicio de YouTube (mrturizo/tenis-vision). #dvFuenteAlterna queda libre para otra forma de traer el video. -->
     <div id="dvYoutubeApi">
+      <div class="fila" id="dvYtApiFila">
+        <input id="dvYtApi" type="url" placeholder="https://….trycloudflare.com" autocomplete="off" spellcheck="false" title="URL del servicio de YouTube">
+        <input id="dvYtToken" type="password" placeholder="Token, si lo pide" autocomplete="off" spellcheck="false" title="Token del servicio. No se escribe en la barra de direcciones.">
+        <button type="button" id="dvYtApiUsar">Usar</button>
+        <button type="button" id="dvYtApiBorrar">Borrar</button>
+      </div>
       <p id="dvYtEstado" class="nota" role="status"></p>
       <progress id="dvYtProgreso" max="100" value="0" hidden></progress>
     </div>

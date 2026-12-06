@@ -1,15 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  MENSAJE_DESPERTAR,
+  CLAVE_API,
+  CLAVE_TOKEN,
+  MSG_URL_RECHAZADA,
   TIMEOUT_MISMO_ORIGEN_MS,
-  TIMEOUT_REMOTO_ARRANQUE_MS,
-  TIMEOUT_REMOTO_SONDEO_MS,
+  TIMEOUT_REMOTO_MS,
+  aplicarQueryServicio,
   bajarNuevo,
   bajarVideo,
   configEfectiva,
   encabezados,
   resolverBackend,
+  urlServicioPermitida,
 } from "../src/youtube_cliente.js";
 
 function respuesta(status, json) {
@@ -46,27 +49,72 @@ function relojVirtual() {
   };
 }
 
-test("configEfectiva: ?api= y ?token= pisan archivo y variable", () => {
-  const cfg = configEfectiva({
-    search: "?api=https://override.example/&token=desde-url",
-    archivo: { api: "https://archivo.example", token: "archivo", tokenHeader: "X-Archivo" },
-    ventana: { api: "https://ventana.example", token: "ventana", tokenHeader: "X-Ventana" },
-  });
-  assert.equal(cfg.api, "https://override.example");
-  assert.equal(cfg.token, "desde-url");
-  assert.equal(cfg.tokenHeader, "X-Ventana");
-  assert.equal(cfg.forzado, true);
+function memoria(inicial = {}) {
+  const datos = new Map(Object.entries(inicial));
+  return {
+    getItem: (clave) => (datos.has(clave) ? datos.get(clave) : null),
+    setItem: (clave, valor) => datos.set(clave, String(valor)),
+    removeItem: (clave) => datos.delete(clave),
+  };
+}
+
+test("urlServicioPermitida: túnel, localhost y 127.0.0.1; el resto no", () => {
+  assert.equal(urlServicioPermitida("https://puente-lento.trycloudflare.com").api, "https://puente-lento.trycloudflare.com");
+  assert.equal(urlServicioPermitida("https://Ab.trycloudflare.com/").api, "https://ab.trycloudflare.com");
+  assert.equal(urlServicioPermitida("http://localhost:8766").api, "http://localhost:8766");
+  assert.equal(urlServicioPermitida("http://127.0.0.1").api, "http://127.0.0.1");
+  assert.equal(urlServicioPermitida("http://127.0.0.1:8801/").api, "http://127.0.0.1:8801");
+  for (const mala of [
+    "https://evil.example",
+    "http://evil.example",
+    "https://trycloudflare.com",
+    "http://puente.trycloudflare.com",
+    "https://puente.trycloudflare.com.evil.com",
+    "https://a.b.trycloudflare.com",
+    "https://127.0.0.1:8801",
+    "https://localhost",
+    "http://localhost.evil.com",
+    "http://127.0.0.1.evil.com",
+    "http://192.168.0.5:8766",
+    "https://user:sek@puente.trycloudflare.com",
+    "javascript:alert(1)",
+    "",
+  ]) {
+    assert.equal(urlServicioPermitida(mala).ok, false, mala);
+  }
 });
 
-test("configEfectiva: la variable pisa el archivo si no hay ?api=", () => {
+test("configEfectiva: ?api= y ?token= pisan lo guardado, la variable y el archivo", () => {
+  const almacen = memoria({ [CLAVE_API]: "http://127.0.0.1:9", [CLAVE_TOKEN]: "viejo" });
   const cfg = configEfectiva({
-    search: "",
-    archivo: { api: "https://archivo.example/", token: "archivo", tokenHeader: "Authorization" },
-    ventana: { api: "https://ventana.example", token: "", tokenHeader: "" },
+    search: "?api=https://override.trycloudflare.com/&token=desde-url",
+    archivo: { api: "https://archivo.trycloudflare.com", token: "archivo", tokenHeader: "X-Archivo" },
+    ventana: { api: "http://localhost:1", token: "ventana", tokenHeader: "X-Ventana" },
+    almacen,
   });
-  assert.equal(cfg.api, "https://ventana.example");
-  assert.equal(cfg.token, "archivo");
-  assert.equal(cfg.forzado, false);
+  assert.equal(cfg.api, "https://override.trycloudflare.com");
+  assert.equal(cfg.token, "desde-url");
+  assert.equal(cfg.tokenHeader, "X-Ventana");
+  assert.equal(cfg.rechazo, false);
+});
+
+test("configEfectiva: sin ?api= manda lo guardado, y si no hay, la variable", () => {
+  const guardada = configEfectiva({
+    search: "",
+    archivo: { api: "https://archivo.trycloudflare.com/", token: "archivo", tokenHeader: "Authorization" },
+    ventana: { api: "http://localhost:2", token: "", tokenHeader: "" },
+    almacen: memoria({ [CLAVE_API]: "http://127.0.0.1:8801", [CLAVE_TOKEN]: "de-memoria" }),
+  });
+  assert.equal(guardada.api, "http://127.0.0.1:8801");
+  assert.equal(guardada.token, "de-memoria");
+
+  const variable = configEfectiva({
+    search: "",
+    archivo: { api: "https://archivo.trycloudflare.com/", token: "archivo", tokenHeader: "Authorization" },
+    ventana: { api: "http://localhost:2", token: "", tokenHeader: "" },
+  });
+  assert.equal(variable.api, "http://localhost:2");
+  assert.equal(variable.token, "archivo");
 });
 
 test("encabezados: Authorization lleva Bearer; otro header va tal cual", () => {
@@ -95,51 +143,40 @@ test("detección: si /api/health local responde, no se consulta la URL remota", 
   assert.equal(llamadas[0].headers.Authorization, "Bearer secreto");
 });
 
-test("detección: sin health local usa la URL remota", async () => {
+test("detección: sin health local usa la URL guardada", async () => {
+  const tunel = "https://nube.trycloudflare.com";
   const { fetch, llamadas } = mockFetch([
-    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "9" } },
+    { method: "GET", url: `${tunel}/api/health`, json: { ok: true, version: "9" } },
   ]);
   const backend = await resolverBackend({
     pageProtocol: "https:",
-    archivo: { api: "https://remoto.example/" },
+    almacen: memoria({ [CLAVE_API]: tunel }),
     fetch,
   });
   assert.equal(backend.modo, "nuevo");
   assert.equal(backend.origen, "remoto");
-  assert.equal(backend.base, "https://remoto.example");
+  assert.equal(backend.base, tunel);
   assert.equal(backend.version, "9");
   assert.ok(llamadas.some((c) => c.url === "api/health"));
-  assert.ok(llamadas.some((c) => c.url === "https://remoto.example/api/health"));
+  assert.ok(llamadas.some((c) => c.url === `${tunel}/api/health`));
 });
 
-test("detección: ?api= manda y no cae al remoto del archivo si no responde", async () => {
+test("detección: el servidor local gana a la URL guardada", async () => {
+  const tunel = "https://nube.trycloudflare.com";
   const { fetch, llamadas } = mockFetch([
     { method: "GET", url: "api/health", json: { ok: true, version: "local" } },
-    { method: "GET", url: "https://archivo.example/api/health", json: { ok: true, version: "archivo" } },
+    { method: "GET", url: `${tunel}/api/health`, json: { ok: true, version: "no" } },
   ]);
-  const caido = await resolverBackend({
-    search: "?api=https://forzado.example",
+  const backend = await resolverBackend({
+    search: `?api=${tunel}`,
     pageProtocol: "https:",
-    archivo: { api: "https://archivo.example" },
     fetch,
   });
-  assert.equal(caido.modo, "ninguno");
-  assert.match(caido.mensaje, /forzado\.example/);
-  assert.deepEqual(llamadas.map((c) => c.url), ["https://forzado.example/api/health"]);
-
-  const vivo = await resolverBackend({
-    search: "?api=https://forzado.example",
-    pageProtocol: "https:",
-    archivo: { api: "https://archivo.example" },
-    fetch: mockFetch([
-      { method: "GET", url: "https://forzado.example/api/health", json: { ok: true, version: "f" } },
-    ]).fetch,
-  });
-  assert.equal(vivo.origen, "override");
-  assert.equal(vivo.base, "https://forzado.example");
+  assert.equal(backend.origen, "local");
+  assert.deepEqual(llamadas.map((c) => c.url), ["api/health"]);
 });
 
-test("detección: sin backend el mensaje dice cómo configurarlo y menciona el archivo local", async () => {
+test("detección: sin backend el mensaje menciona el campo y el archivo local", async () => {
   const { fetch } = mockFetch([]);
   const backend = await resolverBackend({
     pageProtocol: "https:",
@@ -148,20 +185,61 @@ test("detección: sin backend el mensaje dice cómo configurarlo y menciona el a
   });
   assert.equal(backend.modo, "ninguno");
   assert.equal(backend.base, null);
-  assert.match(backend.mensaje, /youtube_config\.js/);
+  assert.match(backend.mensaje, /\?api=/);
   assert.match(backend.mensaje, /Archivo local/);
 });
 
-test("detección: con URL remota caída el mensaje nombra esa URL", async () => {
+test("detección: con el túnel caído el mensaje nombra esa URL", async () => {
+  const tunel = "https://caido.trycloudflare.com";
   const { fetch } = mockFetch([]);
   const backend = await resolverBackend({
-    pageProtocol: "file:",
-    archivo: { api: "https://remoto.example" },
+    pageProtocol: "https:",
+    almacen: memoria({ [CLAVE_API]: tunel }),
     fetch,
   });
   assert.equal(backend.modo, "ninguno");
-  assert.match(backend.mensaje, /remoto\.example/);
+  assert.match(backend.mensaje, /caido\.trycloudflare\.com/);
   assert.match(backend.mensaje, /Archivo local/);
+});
+
+test("?api= y ?token= se guardan y salen de la barra, conservando el resto", () => {
+  const almacen = memoria();
+  const barras = [];
+  const resultado = aplicarQueryServicio({
+    href: "https://mrturizo.github.io/biomecanica-3d/desde_video.html?ejemplo=1&api=https://ab.trycloudflare.com/&token=sek#tramo",
+    almacen,
+    replaceState: (_estado, _titulo, url) => barras.push(url),
+  });
+  assert.equal(almacen.getItem(CLAVE_API), "https://ab.trycloudflare.com");
+  assert.equal(almacen.getItem(CLAVE_TOKEN), "sek");
+  assert.equal(resultado.error, null);
+  assert.deepEqual(barras, ["/biomecanica-3d/desde_video.html?ejemplo=1#tramo"]);
+  assert.equal(barras[0].includes("token="), false);
+  assert.equal(barras[0].includes("api="), false);
+});
+
+test("un ?api= malicioso no se guarda, y ?token= sí sale de la barra", () => {
+  const almacen = memoria({ [CLAVE_API]: "https://bueno.trycloudflare.com", [CLAVE_TOKEN]: "anterior" });
+  const barras = [];
+  const resultado = aplicarQueryServicio({
+    href: "https://mrturizo.github.io/biomecanica-3d/desde_video.html?api=https://evil.example/robar&token=sekreto",
+    almacen,
+    replaceState: (_estado, _titulo, url) => barras.push(url),
+  });
+  assert.equal(almacen.getItem(CLAVE_API), "https://bueno.trycloudflare.com");
+  assert.equal(almacen.getItem(CLAVE_TOKEN), "sekreto");
+  assert.equal(resultado.error, MSG_URL_RECHAZADA);
+  assert.equal(barras[0].includes("evil.example"), false);
+  assert.equal(barras[0].includes("token="), false);
+  assert.equal(barras[0].includes("sekreto"), false);
+
+  const vacio = memoria();
+  aplicarQueryServicio({
+    href: "http://127.0.0.1:8765/desde_video.html?api=javascript:alert(1)",
+    almacen: vacio,
+    replaceState: () => {},
+  });
+  assert.equal(vacio.getItem(CLAVE_API), null);
 });
 
 test("detección: si el servicio nuevo no está, vale el servidor local de servidor.py", async () => {
@@ -201,7 +279,6 @@ test("progreso: hace polling y devuelve la URL del MP4", async () => {
     onProgress: (p) => vistos.push(p),
   });
   assert.deepEqual(vistos.map((p) => [p.status, p.progress]), [
-    ["despertando", 0],
     ["queued", 0],
     ["downloading", 40],
     ["done", 100],
@@ -285,7 +362,7 @@ test("404: si el trabajo desaparece se reenvía y el segundo intento puede termi
     vistos.filter((p) => p.status === "reintento").map((p) => [p.intento, p.max]),
     [[1, 2]],
   );
-  assert.equal(vistos.filter((p) => p.status === "despertando").length, 1);
+  assert.equal(vistos.some((p) => p.status === "despertando"), false);
 });
 
 test("404: al tercer 404, tras 2 reenvíos, el error dice que el servicio perdió la descarga", async () => {
@@ -316,36 +393,35 @@ test("404: al tercer 404, tras 2 reenvíos, el error dice que el servicio perdi�
   assert.deepEqual(vistos.filter((p) => p.status === "reintento").map((p) => p.intento), [1, 2]);
 });
 
-test("arranque en frío: la URL remota espera 60 s y avisa; el mismo origen, 4 s", async () => {
+test("el túnel espera 8 s y el mismo origen 4 s, sin aviso de despertar", async () => {
   const reloj = relojQueNoDispara();
-  const avisos = [];
+  const tunel = "https://nube.trycloudflare.com";
   const { fetch } = mockFetch([
-    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "9" } },
+    { method: "GET", url: `${tunel}/api/health`, json: { ok: true, version: "9" } },
   ]);
   const backend = await resolverBackend({
     pageProtocol: "https:",
-    archivo: { api: "https://remoto.example" },
+    almacen: memoria({ [CLAVE_API]: tunel }),
     fetch,
     programar: reloj.programar,
     cancelar: reloj.cancelar,
-    onEspera: (texto) => avisos.push(texto),
   });
   assert.equal(backend.origen, "remoto");
-  assert.deepEqual(reloj.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_REMOTO_ARRANQUE_MS]);
-  assert.deepEqual(avisos, [MENSAJE_DESPERTAR]);
+  assert.deepEqual(reloj.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_REMOTO_MS]);
+  assert.equal(TIMEOUT_REMOTO_MS, 8000);
 
   const remoto = relojQueNoDispara();
-  await bajarNuevo("https://remoto.example", "https://youtu.be/abc", {
+  await bajarNuevo(tunel, "https://youtu.be/abc", {
     fetch: mockFetch([
-      { method: "POST", url: "https://remoto.example/api/youtube", json: { job_id: "j" } },
-      { method: "GET", url: "https://remoto.example/api/youtube/j", json: { status: "done", progress: 100, error: null } },
+      { method: "POST", url: `${tunel}/api/youtube`, json: { job_id: "j" } },
+      { method: "GET", url: `${tunel}/api/youtube/j`, json: { status: "done", progress: 100, error: null } },
     ]).fetch,
     timeoutMs: 180000,
     ...relojVirtual(),
     programar: remoto.programar,
     cancelar: remoto.cancelar,
   });
-  assert.deepEqual(remoto.programados, [TIMEOUT_REMOTO_ARRANQUE_MS, TIMEOUT_REMOTO_SONDEO_MS]);
+  assert.deepEqual(remoto.programados, [TIMEOUT_REMOTO_MS, TIMEOUT_REMOTO_MS]);
 
   const local = relojQueNoDispara();
   await bajarNuevo("", "https://youtu.be/abc", {
@@ -403,26 +479,41 @@ test("503: servicio apagado o sin cuota, en salud, alta y consulta, y no se prue
   assert.equal(consulta.llamadas.filter((c) => c.method === "POST").length, 1);
 });
 
-test("servidor.py: si /api/estado tiene yt-dlp no se espera el arranque remoto", async () => {
+test("servidor.py: si /api/estado tiene yt-dlp no se consulta el túnel guardado", async () => {
   const reloj = relojQueNoDispara();
-  const avisos = [];
+  const tunel = "https://nube.trycloudflare.com";
   const { fetch, llamadas } = mockFetch([
     { method: "GET", url: "api/estado", json: { servidor: true, ytdlp: "2026.11.23" } },
-    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "lento" } },
+    { method: "GET", url: `${tunel}/api/health`, json: { ok: true, version: "lento" } },
   ]);
   const backend = await resolverBackend({
     pageProtocol: "http:",
-    archivo: { api: "https://remoto.example" },
+    almacen: memoria({ [CLAVE_API]: tunel }),
     fetch,
     programar: reloj.programar,
     cancelar: reloj.cancelar,
-    onEspera: (texto) => avisos.push(texto),
   });
   assert.equal(backend.modo, "legacy");
   assert.equal(backend.version, "2026.11.23");
   assert.deepEqual(reloj.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS]);
-  assert.deepEqual(avisos, []);
-  assert.equal(llamadas.some((c) => String(c.url).includes("remoto.example")), false);
+  assert.equal(llamadas.some((c) => String(c.url).includes("trycloudflare.com")), false);
+});
+
+test("un ?api= malicioso no se consulta", async () => {
+  const { fetch, llamadas } = mockFetch([
+    { method: "GET", url: "https://evil.example/api/health", json: { ok: true, version: "no" } },
+    { method: "GET", url: "https://archivo.trycloudflare.com/api/health", json: { ok: true, version: "archivo" } },
+  ]);
+  const backend = await resolverBackend({
+    search: "?api=https://evil.example",
+    pageProtocol: "https:",
+    archivo: { api: "https://archivo.trycloudflare.com" },
+    fetch,
+  });
+  assert.equal(backend.modo, "ninguno");
+  assert.equal(backend.mensaje, MSG_URL_RECHAZADA);
+  assert.equal(llamadas.some((c) => String(c.url).includes("evil.example")), false);
+  assert.equal(llamadas.some((c) => String(c.url).includes("archivo.trycloudflare.com")), false);
 });
 
 test("servidor.py: la descarga sigue en api/descargar y api/trabajo", async () => {

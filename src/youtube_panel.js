@@ -3,9 +3,14 @@
 // y deja #dvFuenteAlterna libre para la otra opción.
 import { youtubeConfig } from "./youtube_config.js";
 import {
+  CLAVE_API,
+  CLAVE_TOKEN,
+  aplicarQueryServicio,
   bajarVideo,
+  borrarServicio,
   configEfectiva,
   encabezados,
+  guardarServicio,
   materializarVideo,
   resolverBackend,
 } from "./youtube_cliente.js";
@@ -18,6 +23,7 @@ function configDePagina() {
     search: location.search,
     archivo: youtubeConfig,
     ventana,
+    almacen: localStorage,
     pageProtocol: location.protocol,
   };
 }
@@ -34,6 +40,35 @@ function asegurarCaja() {
     const fila = $("#dvEnlace")?.closest(".fila");
     if (fila) fila.insertAdjacentElement("afterend", caja);
     else $("#dvPanel")?.prepend(caja);
+  }
+  if (!$("#dvYtApiFila")) {
+    const fila = document.createElement("div");
+    fila.id = "dvYtApiFila";
+    fila.className = "fila";
+    const api = document.createElement("input");
+    api.id = "dvYtApi";
+    api.type = "url";
+    api.placeholder = "https://….trycloudflare.com";
+    api.autocomplete = "off";
+    api.spellcheck = false;
+    api.title = "URL del servicio de YouTube";
+    const token = document.createElement("input");
+    token.id = "dvYtToken";
+    token.type = "password";
+    token.placeholder = "Token, si lo pide";
+    token.autocomplete = "off";
+    token.spellcheck = false;
+    token.title = "Token del servicio. No se escribe en la barra de direcciones.";
+    const usar = document.createElement("button");
+    usar.id = "dvYtApiUsar";
+    usar.type = "button";
+    usar.textContent = "Usar";
+    const borrar = document.createElement("button");
+    borrar.id = "dvYtApiBorrar";
+    borrar.type = "button";
+    borrar.textContent = "Borrar";
+    fila.append(api, token, usar, borrar);
+    caja.prepend(fila);
   }
   if (!$("#dvYtEstado")) {
     const p = document.createElement("p");
@@ -76,7 +111,7 @@ function pintarProgreso({ status, progress, intento, max }) {
   const barra = $("#dvYtProgreso");
   const n = Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0;
   if (barra) {
-    barra.hidden = status === "despertando";
+    barra.hidden = false;
     barra.value = n;
   }
   pintarMensaje(textoProgreso(status, n, intento, max), status === "error");
@@ -94,8 +129,6 @@ function textoProgreso(status, n, intento, max) {
       return "Video listo.";
     case "error":
       return "El servicio no pudo bajar el video.";
-    case "despertando":
-      return "Despertando el servicio…";
     case "reintento":
       return `El servicio olvidó la descarga. Reintentando (${intento} de ${max})…`;
     default: {
@@ -150,9 +183,42 @@ async function resolverActual() {
   backendActual = await resolverBackend({
     ...configDePagina(),
     fetch: window.fetch.bind(window),
-    onEspera: (texto) => pintarMensaje(texto, false),
   });
   return backendActual;
+}
+
+function rellenarCampos() {
+  const api = $("#dvYtApi");
+  const token = $("#dvYtToken");
+  if (api) api.value = localStorage.getItem(CLAVE_API) || "";
+  if (token) token.value = localStorage.getItem(CLAVE_TOKEN) || "";
+}
+
+async function revisarServicio(errorQuery) {
+  const backend = await resolverActual();
+  const barra = $("#dvYtProgreso");
+  if (barra) barra.hidden = true;
+  if (errorQuery) pintarMensaje(errorQuery, true);
+  else pintarMensaje(backend.mensaje, backend.modo === "ninguno");
+  return backend;
+}
+
+async function usarCampos() {
+  const textoApi = $("#dvYtApi")?.value ?? "";
+  const textoToken = $("#dvYtToken")?.value ?? "";
+  const guardado = guardarServicio(localStorage, { api: textoApi, token: textoToken });
+  if (!guardado.ok) {
+    pintarMensaje(guardado.mensaje, true);
+    return;
+  }
+  rellenarCampos();
+  await revisarServicio(null);
+}
+
+function borrarCampos() {
+  borrarServicio(localStorage);
+  rellenarCampos();
+  void revisarServicio(null);
 }
 
 function habilitarBoton() {
@@ -247,20 +313,49 @@ function enganchar() {
       void alPulsar(evento);
     };
   }
+  const usar = $("#dvYtApiUsar");
+  if (usar && !usar.dataset.ytApi) {
+    usar.dataset.ytApi = "1";
+    usar.addEventListener("click", () => { void usarCampos(); });
+  }
+  const borrar = $("#dvYtApiBorrar");
+  if (borrar && !borrar.dataset.ytApi) {
+    borrar.dataset.ytApi = "1";
+    borrar.addEventListener("click", () => { borrarCampos(); });
+  }
+  for (const id of ["dvYtApi", "dvYtToken"]) {
+    const entrada = document.getElementById(id);
+    if (!entrada || entrada.dataset.ytApi) continue;
+    entrada.dataset.ytApi = "1";
+    entrada.addEventListener("keydown", (evento) => {
+      if (evento.key !== "Enter") return;
+      evento.preventDefault();
+      void usarCampos();
+    });
+  }
   vigilarBoton();
   window.__dv = window.__dv || {};
-  window.__dv.youtube = { resolver: resolverActual, bajar: () => alPulsar() };
+  window.__dv.youtube = { resolver: resolverActual, bajar: () => alPulsar(), usar: () => usarCampos() };
 }
 
 async function arrancar() {
   if (arrancar.hecho) return;
   arrancar.hecho = true;
   enganchar();
+  let errorQuery = null;
   try {
-    const backend = await resolverActual();
-    const barra = $("#dvYtProgreso");
-    if (barra) barra.hidden = true;
-    pintarMensaje(backend.mensaje, backend.modo === "ninguno");
+    const aplicado = aplicarQueryServicio({
+      href: location.href,
+      almacen: localStorage,
+      replaceState: (estado, titulo, url) => history.replaceState(estado, titulo, url),
+    });
+    errorQuery = aplicado.error;
+  } catch (e) {
+    errorQuery = e?.message || "No se pudo leer la dirección del servicio.";
+  }
+  rellenarCampos();
+  try {
+    await revisarServicio(errorQuery);
   } catch (e) {
     pintarMensaje(e?.message || "No se pudo revisar el servicio de YouTube.", true);
   }
