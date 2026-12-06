@@ -1,13 +1,14 @@
 // Cuerpo del fútbol: malla con piel (MakeHuman, CC0), rig del mismo esqueleto
 // que mueve la animación, y luz de estudio. La pose analítica no cambia.
 import {
-  ACESFilmicToneMapping, AdditiveBlending, AmbientLight, BufferGeometry, CanvasTexture,
+  AdditiveBlending, AmbientLight, BufferGeometry, CanvasTexture,
   CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide,
-  DataTexture, EquirectangularReflectionMapping, Float32BufferAttribute, Group, HalfFloatType,
-  LatheGeometry, LineBasicMaterial, LinearFilter, LinearSRGBColorSpace, LineSegments, Matrix4,
-  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PCFSoftShadowMap,
+  Box3, DataTexture, EquirectangularReflectionMapping, Float32BufferAttribute, Group, HalfFloatType,
+  LineBasicMaterial, LinearFilter, LinearSRGBColorSpace, LineSegments, Matrix4,
+  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping,
+  NoColorSpace, Object3D, PCFSoftShadowMap,
   PerspectiveCamera, Plane, PMREMGenerator, Quaternion, RepeatWrapping, Scene, Skeleton,
-  SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
+  SphereGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -20,15 +21,17 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import bytesCuerpo from "../../datos/futbol/maniqui.glb";
 import bytesHdr from "../../datos/futbol/studio_small_08_1k.hdr";
 import { RADIO_BALON } from "./motor.js";
+import { Anatomia } from "../anatomia.js";
+import { kinDeFutbol } from "./marco_anatomico.js";
 
 const ROJO = 0xff3b30;
 const Y = new Vector3(0, 1, 0);
 
 export const VISTAS = {
-  lateral: { az: -78, el: 10, dist: 5.1 },
-  frontal: { az: 14, el: 8, dist: 5.3 },
-  cenital: { az: -24, el: 68, dist: 4.6 },
-  oblicua: { az: -50, el: 16, dist: 5.2 },
+  lateral: { az: -78, el: 8, dist: 4.35 },
+  frontal: { az: 16, el: 6, dist: 4.5 },
+  cenital: { az: -24, el: 68, dist: 4.1 },
+  oblicua: { az: -52, el: 12, dist: 4.4 },
 };
 
 // Nombre del punto analítico → hueso de la malla (cabeza del hueso = la articulación).
@@ -151,86 +154,71 @@ function polosDe(dirArriba, dirAbajo, frenteRespaldo) {
 function mapaPliegues() {
   const c = document.createElement("canvas");
   c.width = 128;
-  c.height = 256;
+  c.height = 128;
   const g = c.getContext("2d");
-  const img = g.createImageData(128, 256);
-  for (let y = 0; y < 256; y++) {
+  const img = g.createImageData(128, 128);
+  const ruido = (x, y) => {
+    const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  for (let y = 0; y < 128; y++) {
     for (let x = 0; x < 128; x++) {
-      const f = Math.sin((y / 256) * Math.PI * 14) * 0.55 + Math.sin((x / 128) * Math.PI * 3 + y * 0.02) * 0.2;
+      const u = x / 128;
+      const v = y / 128;
+      const suave = Math.sin(u * Math.PI * 2.0 + v * 1.4) * Math.sin(v * Math.PI * 3.0 + u * 0.6);
+      const fino = ruido(x, y) * 0.35 + ruido(x * 0.5, y * 0.5) * 0.25;
       const i = (y * 128 + x) * 4;
-      img.data[i] = 128 + f * 40;
-      img.data[i + 1] = 128 + Math.cos((y / 256) * Math.PI * 14) * 70;
+      img.data[i] = 128 + (suave * 0.45 + fino) * 36;
+      img.data[i + 1] = 128 + (Math.cos(v * Math.PI * 3.0) * 0.35 + fino) * 28;
       img.data[i + 2] = 255;
       img.data[i + 3] = 255;
     }
   }
   g.putImageData(img, 0, 0);
   const tex = new CanvasTexture(c);
+  tex.colorSpace = NoColorSpace;
   tex.wrapS = RepeatWrapping;
   tex.wrapT = RepeatWrapping;
   return tex;
 }
 
-function instalarPiel(mat, textura, uCapa) {
-  mat.customProgramCacheKey = () => "piel-futbol-1";
+function instalarPliegues(mat, textura) {
+  mat.customProgramCacheKey = () => "pliegue-futbol-2";
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.uCapa = uCapa;
     shader.uniforms.tPliegue = { value: textura };
-    shader.vertexShader = "attribute float _ropa;\nvarying float vRopa;\nvarying vec3 vTela;\nuniform float uCapa;\n" + shader.vertexShader;
+    shader.vertexShader = "varying vec3 vTela;\n" + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
-vRopa = _ropa;
-vTela = position;
-if (uCapa > 0.5 && uCapa < 1.5 && _ropa > 0.5) {
-  float infl = _ropa > 3.5 ? 0.016 : (_ropa > 2.5 ? 0.005 : 0.007);
-  transformed += objectNormal * infl;
-}`);
-    shader.vertexShader = shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>`);
-    shader.fragmentShader = "varying float vRopa;\nvarying vec3 vTela;\nuniform float uCapa;\nuniform sampler2D tPliegue;\n" + shader.fragmentShader;
-    shader.fragmentShader = shader.fragmentShader.replace("#include <metalnessmap_fragment>", `#include <metalnessmap_fragment>
-if (uCapa > 0.5 && uCapa < 1.5 && vRopa > 0.5) {
-  metalnessFactor = 0.02;
-  roughnessFactor = vRopa > 3.5 ? 0.42 : 0.78;
-}
-if (uCapa > 1.5) {
-  metalnessFactor = 0.0;
-  roughnessFactor = 0.05;
-}`);
-    shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-if (uCapa > 0.5 && uCapa < 1.5) {
-  if (vRopa > 3.5) diffuseColor.rgb = vec3(0.07, 0.075, 0.09);
-  else if (vRopa > 2.5) diffuseColor.rgb = vec3(0.13, 0.31, 0.86);
-  else if (vRopa > 1.5) diffuseColor.rgb = vec3(0.93, 0.93, 0.91);
-  else if (vRopa > 0.5) diffuseColor.rgb = vec3(0.15, 0.36, 0.92);
-}
-if (uCapa > 1.5) diffuseColor.rgb = vec3(0.82, 0.86, 0.9);`);
+vTela = position;`);
+    shader.fragmentShader = "varying vec3 vTela;\nuniform sampler2D tPliegue;\n" + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_begin>", `#include <normal_fragment_begin>
-if (uCapa > 0.5 && uCapa < 1.5 && vRopa > 0.5 && vRopa < 3.5) {
-  vec3 pl = texture2D(tPliegue, vTela.xy * vec2(1.6, 2.4)).xyz * 2.0 - 1.0;
-  normal = normalize(normal + pl.x * 0.28 * vec3(1.0, 0.0, 0.0) + pl.y * 0.4 * vec3(0.0, 1.0, 0.0));
+{
+  vec2 uv = vec2(vTela.x + vTela.z * 0.35, vTela.y * 0.85 + vTela.x * 0.2);
+  vec3 pl = texture2D(tPliegue, uv * vec2(1.7, 1.35)).xyz * 2.0 - 1.0;
+  normal = normalize(normal + pl.x * 0.22 * vec3(1.0, 0.0, 0.15) + pl.y * 0.28 * vec3(0.1, 1.0, 0.0));
 }`);
-    shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `#include <opaque_fragment>
-if (uCapa > 1.5) {
-  float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.15);
-  gl_FragColor.a = mix(0.035, 0.58, fres);
-}`);
-    mat.userData.shader = shader;
   };
 }
 
-function perfilHueso() {
-  const pts = [
-    new Vector2(0.0, 0.0), new Vector2(0.05, 0.05), new Vector2(0.03, 0.16),
-    new Vector2(0.022, 0.5), new Vector2(0.028, 0.82), new Vector2(0.048, 0.94), new Vector2(0.0, 1.0),
-  ];
-  return new LatheGeometry(pts, 12);
+function instalarVidrio(mat, uVidrio) {
+  mat.customProgramCacheKey = () => "vidrio-futbol-2";
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uVidrio = uVidrio;
+    shader.fragmentShader = "uniform float uVidrio;\n" + shader.fragmentShader;
+    shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `#include <opaque_fragment>
+if (uVidrio > 0.5) {
+  float fres = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 2.05);
+  gl_FragColor.a = mix(0.045, 0.62, fres);
+}`);
+    mat.userData.shader = shader;
+  };
 }
 
 export function crearEscena(contenedor) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(1);
   renderer.setClearColor(0x070707, 1);
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMapping = NeutralToneMapping;
+  renderer.toneMappingExposure = 1.18;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.localClippingEnabled = true;
@@ -254,8 +242,8 @@ export function crearEscena(contenedor) {
   hdr.dispose();
   pmrem.dispose();
 
-  scene.add(new AmbientLight(0xffffff, 0.08));
-  const key = new DirectionalLight(0xfff5ee, 1.7);
+  scene.add(new AmbientLight(0xffffff, 0.05));
+  const key = new DirectionalLight(0xfff4ea, 1.55);
   key.position.set(-2.6, 5.4, 2.8);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -268,10 +256,10 @@ export function crearEscena(contenedor) {
   key.shadow.bias = -0.00035;
   key.shadow.radius = 2.5;
   scene.add(key);
-  const rim = new DirectionalLight(0xd7e4ff, 2.4);
+  const rim = new DirectionalLight(0xe7eeff, 1.85);
   rim.position.set(0.4, 2.4, -4.2);
   scene.add(rim);
-  const fill = new DirectionalLight(0x8ea0c8, 0.35);
+  const fill = new DirectionalLight(0xc5d0e6, 0.22);
   fill.position.set(3.2, 1.6, 1.2);
   scene.add(fill);
 
@@ -287,16 +275,33 @@ export function crearEscena(contenedor) {
   sombra.position.y = 0.006;
   scene.add(sombra);
 
-  const planoCorte = new Plane(new Vector3(1, 0, 0), 0);
-  const textura = mapaPliegues();
+  const planoCorte = new Plane(new Vector3(-1, 0, 0), 0);
+  const planoAna = new Plane(new Vector3(1, 0, 0), 0);
+  const clipAna = [];
+  const pliegues = mapaPliegues();
   const matCuerpo = new MeshPhysicalMaterial({
-    color: 0xc5c8ce, metalness: 0.82, roughness: 0.34,
-    clearcoat: 0.4, clearcoatRoughness: 0.32, envMapIntensity: 0.85,
+    color: 0xd5d8de, metalness: 0.86, roughness: 0.28,
+    clearcoat: 0.45, clearcoatRoughness: 0.28, envMapIntensity: 0.72,
   });
-  const uCapa = { value: 0 };
-  instalarPiel(matCuerpo, textura, uCapa);
-
-  const matHueso = new MeshStandardMaterial({ color: 0xe7e2d8, roughness: 0.46, metalness: 0.04 });
+  const uVidrio = { value: 0 };
+  instalarVidrio(matCuerpo, uVidrio);
+  const tela = (color) => {
+    const mat = new MeshPhysicalMaterial({
+      color, metalness: 0.0, roughness: 0.48, sheen: 0.4, sheenColor: color, sheenRoughness: 0.5,
+      envMapIntensity: 0.2,
+    });
+    instalarPliegues(mat, pliegues);
+    return mat;
+  };
+  const matCamiseta = tela(0x0b4bff);
+  const matMedia = tela(0x0b4bff);
+  const matShort = tela(0xf4f5f7);
+  matShort.roughness = 0.62;
+  matShort.sheen = 0.2;
+  const matGuayo = new MeshPhysicalMaterial({
+    color: 0x14161c, metalness: 0.12, roughness: 0.4, clearcoat: 0.35, clearcoatRoughness: 0.4,
+    envMapIntensity: 0.4,
+  });
   const matRojo = new MeshStandardMaterial({ color: ROJO, emissive: ROJO, emissiveIntensity: 3.2, roughness: 0.35 });
   const matHalo = new MeshBasicMaterial({
     color: ROJO, transparent: true, opacity: 0.28, blending: AdditiveBlending, depthWrite: false,
@@ -353,12 +358,14 @@ export function crearEscena(contenedor) {
   let porNombre = {};
   let porNombreF = {};
   let meta = {};
-  const huesosVol = [];
+  const prendas = [];
+  const guayos = [];
+  let anatomia = null;
   const estado = {
     capa: "maniqui",
     fantasma: null,
     metrica: null,
-    cam: { az: -48, el: 14, dist: 5.1, look: new Vector3(0, 1.0, 0.05) },
+    cam: { az: -56, el: 8, dist: 4.45, look: new Vector3(0, 0.94, 0.08) },
     anim: null,
   };
   let fps = 0;
@@ -377,29 +384,64 @@ export function crearEscena(contenedor) {
   composer.addPass(new OutputPass());
 
   function capaUniforme() {
-    const x = estado.capa === "rayosx";
-    const kit = estado.capa === "uniforme";
-    uCapa.value = x ? 2 : kit ? 1 : 0;
-    matCuerpo.transparent = x;
-    matCuerpo.depthWrite = !x;
-    matCuerpo.side = x ? DoubleSide : 0;
-    matCuerpo.clippingPlanes = estado.capa === "mitad" ? [planoCorte] : [];
+    const capa = estado.capa;
+    const vidrio = capa === "rayosx";
+    const kit = capa === "uniforme";
+    const mitad = capa === "mitad";
+    const musculos = capa === "musculos";
+    uVidrio.value = vidrio ? 1 : 0;
+    matCuerpo.transparent = vidrio;
+    matCuerpo.depthWrite = !vidrio;
+    matCuerpo.side = vidrio ? DoubleSide : 0;
+    matCuerpo.clippingPlanes = mitad ? [planoCorte] : [];
     matCuerpo.needsUpdate = true;
-    for (const h of huesosVol) h.visible = x || estado.capa === "mitad";
-    for (const t of tacos) t.visible = kit;
+    if (piel) piel.visible = !musculos;
+    for (const m of prendas) m.visible = kit;
+    for (const m of guayos) m.visible = kit;
+    if (anatomia) {
+      anatomia.grupo.visible = musculos || vidrio || mitad;
+      anatomia.ver.huesos = vidrio || mitad;
+      anatomia.ver.musculos = musculos || mitad;
+      anatomia.ver.organos = false;
+      clipAna.length = 0;
+      if (mitad) clipAna.push(planoAna);
+    }
   }
-
-  const tacos = [];
 
   function alCargar(gltf) {
     piel = null;
-    gltf.scene.traverse((o) => { if (o.isSkinnedMesh && !piel) piel = o; });
+    prendas.length = 0;
+    guayos.length = 0;
+    const porMalla = { camiseta: matCamiseta, short: matShort, media: matMedia };
+    gltf.scene.traverse((o) => {
+      if (o.isSkinnedMesh) {
+        if (o.name === "cuerpo") piel = o;
+        else if (porMalla[o.name]) {
+          o.material = porMalla[o.name];
+          o.castShadow = true;
+          o.frustumCulled = false;
+          prendas.push(o);
+        }
+      } else if (o.isMesh && (o.name === "guayoL" || o.name === "guayoR")) {
+        o.material = matGuayo;
+        o.castShadow = true;
+        o.frustumCulled = false;
+        guayos.push(o);
+      }
+    });
     if (!piel) return;
     piel.material = matCuerpo;
     piel.castShadow = true;
     piel.frustumCulled = false;
     rig.add(gltf.scene);
     piel.skeleton.bones.forEach((b) => { porNombre[b.name] = b; });
+    for (const m of prendas) {
+      const mismos = m.skeleton.bones.every((b) => porNombre[b.name] === b);
+      if (mismos) continue;
+      const orden = m.skeleton.bones.map((b) => porNombre[b.name]);
+      if (!orden.every(Boolean)) continue;
+      m.bind(new Skeleton(orden, m.skeleton.boneInverses), m.bindMatrix.clone());
+    }
     rig.updateMatrixWorld(true);
     for (const b of piel.skeleton.bones) {
       const x = new Vector3(1, 0, 0).applyQuaternion(b.getWorldQuaternion(new Quaternion()));
@@ -411,8 +453,6 @@ export function crearEscena(contenedor) {
       if (porNombre[n]) meta[n].alturaSuela = porNombre[n].getWorldPosition(new Vector3()).y;
     }
     montarFantasma(gltf);
-    crearVolumen();
-    crearTacos();
     cargado = true;
     if (ultima) posar(piel, porNombre, rig, ultima);
     capaUniforme();
@@ -423,8 +463,9 @@ export function crearEscena(contenedor) {
     let malla = null;
     const huesosClon = {};
     clon.traverse((o) => {
-      if (o.isSkinnedMesh && !malla) malla = o;
+      if (o.isSkinnedMesh && o.name === "cuerpo") malla = o;
       if (o.isBone) huesosClon[o.name] = o;
+      if (o.isMesh && o.name !== "cuerpo") o.visible = false;
     });
     if (!malla) return;
     const orden = piel.skeleton.bones.map((b) => huesosClon[b.name]);
@@ -438,106 +479,6 @@ export function crearEscena(contenedor) {
     rigFantasma.add(clon);
     pielF = malla;
     porNombreF = huesosClon;
-  }
-
-  function distanciaHuesos(a, b) {
-    if (!porNombre[a] || !porNombre[b]) return 0.08;
-    const pa = porNombre[a].getWorldPosition(new Vector3());
-    return pa.distanceTo(porNombre[b].getWorldPosition(new Vector3()));
-  }
-
-  function crearVolumen() {
-    const geo = perfilHueso();
-    const largos = [
-      ["upperleg01L", "lowerleg01L", 0.52], ["upperleg01R", "lowerleg01R", 0.52],
-      ["lowerleg01L", "footL", 0.4], ["lowerleg01R", "footR", 0.4],
-      ["upperarm01L", "lowerarm01L", 0.36], ["upperarm01R", "lowerarm01R", 0.36],
-      ["lowerarm01L", "wristL", 0.3], ["lowerarm01R", "wristR", 0.3],
-      ["clavicleL", "upperarm01L", 0.34], ["clavicleR", "upperarm01R", 0.34],
-      ["footL", "toe1-1L", 0.26], ["footR", "toe1-1R", 0.26],
-    ];
-    for (const [nombre, hasta, grosor] of largos) {
-      const bone = porNombre[nombre];
-      if (!bone) continue;
-      const m = new Mesh(geo, matHueso);
-      const L = Math.max(0.05, distanciaHuesos(nombre, hasta));
-      m.scale.set(grosor, L * 0.92, grosor);
-      m.position.y = L * 0.04;
-      m.castShadow = false;
-      m.visible = false;
-      m.frustumCulled = false;
-      bone.add(m);
-      huesosVol.push(m);
-    }
-    for (const nombre of ["spine05", "spine04", "spine03", "spine02", "spine01"]) {
-      const bone = porNombre[nombre];
-      if (!bone) continue;
-      const m = new Mesh(geo, matHueso);
-      const L = Math.max(0.04, meta[nombre].largo);
-      m.scale.set(0.62, L * 0.85, 0.5);
-      bone.add(m);
-      m.visible = false;
-      huesosVol.push(m);
-    }
-    const craneo = new Mesh(new SphereGeometry(0.072, 24, 18), matHueso);
-    craneo.scale.set(0.94, 1.08, 1.02);
-    craneo.position.y = 0.045;
-    if (porNombre.head) { porNombre.head.add(craneo); huesosVol.push(craneo); }
-    const pelvis = new Mesh(new SphereGeometry(0.08, 20, 14), matHueso);
-    pelvis.scale.set(1.45, 0.58, 1.05);
-    if (porNombre.spine05) { porNombre.spine05.add(pelvis); huesosVol.push(pelvis); }
-    for (const nombre of ["spine02", "spine03"]) {
-      const bone = porNombre[nombre];
-      if (!bone) continue;
-      for (let i = 0; i < 3; i++) {
-        const costilla = new Mesh(new TorusGeometry(0.086 - i * 0.008, 0.006, 6, 18, Math.PI * 1.2), matHueso);
-        costilla.rotation.x = Math.PI / 2;
-        costilla.rotation.z = Math.PI * 0.32;
-        costilla.position.y = meta[nombre].largo * (0.25 + i * 0.22);
-        bone.add(costilla);
-        costilla.visible = false;
-        huesosVol.push(costilla);
-      }
-    }
-  }
-
-  function ejeLocalAbajo(bone) {
-    bone.updateWorldMatrix(true, true);
-    const abajo = new Vector3(0, -1, 0).applyQuaternion(bone.getWorldQuaternion(new Quaternion()).invert());
-    const ejes = [
-      new Vector3(1, 0, 0), new Vector3(-1, 0, 0),
-      new Vector3(0, 1, 0), new Vector3(0, -1, 0),
-      new Vector3(0, 0, 1), new Vector3(0, 0, -1),
-    ];
-    return ejes.reduce((mejor, eje) => (eje.dot(abajo) > mejor.dot(abajo) ? eje : mejor));
-  }
-
-  function crearTacos() {
-    const matTaco = new MeshStandardMaterial({ color: 0x141418, roughness: 0.55 });
-    for (const nombre of ["footL", "footR"]) {
-      const bone = porNombre[nombre];
-      if (!bone) continue;
-      const abajo = ejeLocalAbajo(bone);
-      const adelante = new Vector3(0, 1, 0).addScaledVector(abajo, -abajo.y);
-      if (adelante.lengthSq() < 1e-6) adelante.set(1, 0, 0);
-      adelante.normalize();
-      const lado = new Vector3().crossVectors(adelante, abajo).normalize();
-      const base = abajo.clone().multiplyScalar((meta[nombre].alturaSuela || 0.08) * 0.92);
-      const suela = new Mesh(new CylinderGeometry(0.034, 0.04, 0.01, 10), matTaco);
-      suela.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), abajo);
-      suela.position.copy(base);
-      bone.add(suela);
-      tacos.push(suela);
-      for (let i = 0; i < 6; i++) {
-        const taco = new Mesh(new CylinderGeometry(0.005, 0.007, 0.011, 6), matTaco);
-        taco.quaternion.copy(suela.quaternion);
-        const u = (i % 3) - 1;
-        const v = Math.floor(i / 3) === 0 ? 0.55 : -0.15;
-        taco.position.copy(base).addScaledVector(lado, u * 0.018).addScaledVector(adelante, v * 0.07).addScaledVector(abajo, 0.008);
-        bone.add(taco);
-        tacos.push(taco);
-      }
-    }
   }
 
   const loader = new GLTFLoader();
@@ -582,6 +523,14 @@ export function crearEscena(contenedor) {
       }
       for (const n of ["toe1-1L", "toe1-1R"]) {
         if (nombres[n]) bajo = Math.min(bajo, nombres[n].getWorldPosition(new Vector3()).y - 0.01);
+      }
+      if (grupo === rig && estado.capa === "uniforme") {
+        const caja = new Box3();
+        for (const g of guayos) {
+          if (!g.visible) continue;
+          caja.setFromObject(g);
+          if (!caja.isEmpty()) bajo = Math.min(bajo, caja.min.y);
+        }
       }
       if (bajo < 0.012) grupo.position.y += 0.012 - bajo;
     }
@@ -656,10 +605,43 @@ export function crearEscena(contenedor) {
       balonF.visible = false;
     }
     if (s.balon) balon.position.copy(s.balon);
-    const pelvis = porNombre.spine05 ? porNombre.spine05.getWorldPosition(new Vector3()) : s.P.centro_pelvis;
+    const caderaL = porNombre.upperleg01L ? porNombre.upperleg01L.getWorldPosition(new Vector3()) : null;
+    const caderaR = porNombre.upperleg01R ? porNombre.upperleg01R.getWorldPosition(new Vector3()) : null;
+    const pelvis = caderaL && caderaR
+      ? caderaL.add(caderaR).multiplyScalar(0.5)
+      : (porNombre.spine05 ? porNombre.spine05.getWorldPosition(new Vector3()) : s.P.centro_pelvis);
     // El lado de la cámara es el derecho del jugador (−X). Se recorta el otro lado.
     const n = new Vector3(-1, 0, 0).applyQuaternion(s.qP);
-    if (pelvis) planoCorte.set(n, -n.dot(pelvis));
+    if (pelvis) {
+      planoCorte.set(n, -n.dot(pelvis));
+      planoAna.set(n.clone().negate(), n.dot(pelvis));
+    }
+    if (anatomia && anatomia.grupo.visible) {
+      anatomia.actualizar(kinDeFutbol(s, porNombre), { col_musculos: null }, false);
+      const solido = estado.capa === "musculos";
+      for (const me of anatomia.mats) {
+        const tipo = me.userData.tipo;
+        if (tipo === "hueso") {
+          me.material.color.set("#d7cec0");
+          me.material.roughness = 0.72;
+          me.material.envMapIntensity = 0.12;
+          continue;
+        }
+        if (tipo !== "musculo" || !me.visible) continue;
+        // La plata del estudio ilumina unas cuatro veces: un rojo medio se quema a blanco.
+        me.material.color.set("#1a0807");
+        me.material.emissive.set("#5a221c");
+        me.material.emissiveIntensity = 0.4;
+        me.material.roughness = 1;
+        me.material.metalness = 0;
+        me.material.envMapIntensity = 0;
+        me.material.opacity = solido ? 0.97 : 0.62;
+        me.material.depthWrite = solido;
+      }
+    }
+    if (!estado.anim && !estado.metrica && s.P.pecho) {
+      estado.cam.look.set(s.P.pecho.x, 0.94, s.P.pecho.z);
+    }
     const pieL = porNombre["footL"] ? porNombre["footL"].getWorldPosition(new Vector3()) : null;
     const pieR = porNombre["footR"] ? porNombre["footR"].getWorldPosition(_m) : null;
     const apoyo = pieL && pieR ? (pieR.y < pieL.y ? pieR : pieL) : pieL || pieR;
@@ -728,7 +710,7 @@ export function crearEscena(contenedor) {
     estado.anim = {
       t0: performance.now(), ms,
       desde: { az: estado.cam.az, el: estado.cam.el, dist: estado.cam.dist, look: estado.cam.look.clone() },
-      hacia: { az: v.az, el: v.el, dist: v.dist * 0.94, look: (objetivo || new Vector3(0, 0.95, 0.1)).clone() },
+      hacia: { az: v.az, el: v.el, dist: v.dist, look: (objetivo || new Vector3(0, 0.94, 0.1)).clone() },
     };
   }
 
@@ -770,11 +752,42 @@ export function crearEscena(contenedor) {
   }
 
   resize();
+  function montarAnatomia(datos) {
+    if (anatomia || !datos) return;
+    const host = {
+      scene,
+      etiqueta(grupo) {
+        const o = new Object3D();
+        o.visible = false;
+        grupo.add(o);
+        return o;
+      },
+    };
+    anatomia = new Anatomia(host, datos);
+    anatomia.listaMusculos = [];
+    for (const me of anatomia.mats) {
+      me.frustumCulled = false;
+      me.material.clippingPlanes = clipAna;
+      me.material.clipShadows = true;
+      me.material.roughness = me.userData.tipo === "hueso" ? 0.52 : 0.46;
+      me.castShadow = me.userData.tipo === "hueso";
+    }
+    capaUniforme();
+    if (ultima) actualizar(ultima);
+  }
+
   return {
-    resize, frame, actualizar, mirar, setCintas,
+    resize, frame, actualizar, mirar, setCintas, montarAnatomia,
     listo: () => cargado,
+    anatomiaLista: () => !!anatomia,
     fps: () => fps,
     setCapa(capa) { estado.capa = capa; capaUniforme(); },
+    setCam(az, el, dist) {
+      if (Number.isFinite(az)) estado.cam.az = az;
+      if (Number.isFinite(el)) estado.cam.el = el;
+      if (Number.isFinite(dist)) estado.cam.dist = dist;
+      estado.anim = null;
+    },
     setMetrica(met) { estado.metrica = met; },
     setFantasma(s) { estado.fantasma = s; },
   };
@@ -800,7 +813,7 @@ function rejilla() {
   }
   const geo = new BufferGeometry();
   geo.setAttribute("position", new Float32BufferAttribute(pts, 3));
-  return new LineSegments(geo, new LineBasicMaterial({ color: 0x2a2a2a, transparent: true, opacity: 0.8 }));
+  return new LineSegments(geo, new LineBasicMaterial({ color: 0x161616, transparent: true, opacity: 0.55 }));
 }
 
 function texturaSombra() {

@@ -23,9 +23,9 @@ A la izquierda está el movimiento y la lista de métricas. Al elegir una, el mo
 
 El número grande es el valor del modelo en ese instante. Debajo, en rojo, la diferencia contra la línea base del otro gesto (el fantasma gris). El texto chico dice de qué artículo sale la referencia, cuando la hay.
 
-El cuerpo es una malla con piel (MakeHuman, CC0), no primitivas. Plata satinada, con el mapa de estudio de Poly Haven, oclusión ambiental, sombra de contacto y un bloom solo en el rojo de la articulación activa. El archivo comprimido pesa unos 795 KB; con el HDRI el bundle queda cerca de 3,7 MB.
+El cuerpo es una malla con piel (MakeHuman, CC0), no primitivas. Plata satinada, mapa de estudio de Poly Haven, tono Neutral (el ACES lavaba el azul), oclusión ambiental, sombra de contacto y un bloom solo en el rojo de la articulación activa. La cámara de entrada deja al jugador en unos dos tercios de la altura del lienzo y, si no hay una métrica fija, sigue el pecho. El GLB pesa unos 1,2 MB; con el HDRI el bundle queda cerca de 4,3 MB. La anatomía de BodyParts3D no va dentro de ese archivo: se carga aparte, el mismo `datos/anatomia/anatomia_datos.js` del tenis.
 
-Capas: maniquí de plata, uniforme (camiseta y medias azules, pantalón blanco, guayos), rayos X (cuerpo translúcido y huesos con volumen, estilizados, no un escaneo anatómico) y mitad (el plano sagital deja un lado en plata y el otro en hueso).
+Capas: maniquí de plata; uniforme (camiseta, pantalón y medias como mallas aparte, un poco separadas de la piel, con pliegues en el normal); músculos (la anatomía real del tenis, retargeteada al gesto); rayos X (el mismo esqueleto de BodyParts3D dentro del cuerpo de vidrio); mitad (un lado el maniquí, el otro músculos y huesos, cortados por el plano sagital). Los guayos son una bota modelada, con suela y tacos, pegada al hueso del pie.
 
 «Video al lado» abre un archivo de tu equipo o un enlace directo a un video (no un enlace de YouTube: eso sigue en el modo de tenis). Se sincroniza con t = 0 en el impacto.
 
@@ -70,8 +70,10 @@ Está detallado en `docs/fuentes_futbol.md`. En corto:
 - El balón va en parábola, sin rozamiento ni efecto. La relación balón/pie de la literatura (1,06–1,65) no se convierte en un número único.
 - El pie de apoyo del penal queda más separado (~48 cm) que los 32,7±7 cm de Scurr y Hall 2009: con la abducción publicada y este ancho de cadera, el modelo no entra en esa banda. Se enseña el valor del modelo.
 - Falta el analizador que saque estas métricas de un partido filmado.
-- La cabeza es un óvalo sin facciones: de lejos se lee como maniquí; de cerca puede quedar una línea fina en la boca. No es el retrato fotográfico de la referencia.
-- El esqueleto de rayos X y de la mitad es estilizado (ejes con volumen, cráneo, pelvis y costillas). No es un esqueleto escaneado.
-- La mitad corta por el plano sagital. En vista lateral el corte se ve de canto; no es el primer plano frontal de la referencia.
-- El uniforme sale de zonas pintadas en la malla y de un mapa de pliegues procedural. No es tela simulada.
-- En el render por software de esta máquina la página va a unos 4 fotogramas por segundo con oclusión, bloom y sombra. En una GPU de escritorio el mismo peso (una malla de ~53 000 vértices) queda holgado.
+- La cabeza conserva cráneo, mandíbula, orejas y una nariz baja. Ojos y boca están cerrados: sigue siendo un maniquí sin rostro. Con la plata, de perfil las facciones se aplanan.
+- El uniforme son tres mallas (camiseta, pantalón, medias), no pintura. El corte del cuello y de la manga es el borde de la zona de piel y de cerca se ve irregular. Los pliegues son un normal procedural, no tela simulada.
+- Los guayos están modelados (empeine, suela y tacos) a partir del pie de MakeHuman. No son un escaneo de una bota.
+- Músculos y huesos son BodyParts3D, los mismos del tenis, unidos rígidos a cada segmento. En el cuello, el codo y la rodilla queda el mismo hueco que en el tenis: no hay deformación de piel. El esqueleto va dentro del cuerpo de vidrio; no son huesos estilizados.
+- La mitad corta por el plano sagital. En vista lateral el corte se ve de canto y el lado lejano parece al lado del perfil, no un primer plano frontal.
+- No hay foto de cancha. El suelo sigue siendo el estudio oscuro.
+- En el render por software de esta máquina la página va a unos 2 fotogramas por segundo con oclusión, bloom, sombra y la anatomía. El peso de la malla (unos 51 000 vértices, más la ropa) no es el cuello de botella: lo es el software renderer.

@@ -202,6 +202,10 @@ function aplicarQuery() {
   if (q.get("capa")) estado.capa = q.get("capa");
   if (q.get("t")) estado.t = Number(q.get("t"));
   if (q.get("cromo") === "0") document.body.classList.add("cromo-off");
+  if (q.get("comparar") === "0") {
+    estado.comparar = false;
+    $("comparar").checked = false;
+  }
   pintarMenu();
   escena.setCapa(estado.capa);
   document.querySelectorAll("#capas button").forEach((b) => b.classList.toggle("activa", b.dataset.capa === estado.capa));
@@ -270,8 +274,19 @@ $("vidUrl").addEventListener("change", () => {
 });
 window.addEventListener("resize", () => escena.resize());
 
+function pedirAnatomia() {
+  const listo = () => escena.montarAnatomia(window.BIO3D_ANATOMIA);
+  if (window.BIO3D_ANATOMIA) { listo(); return; }
+  const sc = document.createElement("script");
+  sc.src = "datos/anatomia/anatomia_datos.js";
+  sc.onload = listo;
+  sc.onerror = () => console.error("no se encontró datos/anatomia/anatomia_datos.js");
+  document.body.appendChild(sc);
+}
+pedirAnatomia();
+
 window.__futbol = {
-  get listo() { return escena.listo(); },
+  get listo() { return escena.listo() && escena.anatomiaLista(); },
   get fps() { return escena.fps(); },
   get mov() { return estado.mov.id; },
   get t() { return estado.t; },
@@ -283,6 +298,7 @@ window.__futbol = {
     estado.playing = false;
     refrescar(false);
   },
+  cam(az, el, dist) { escena.setCam(az, el, dist); escena.frame(performance.now()); },
 };
 
 aplicarQuery();

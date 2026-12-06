@@ -13,7 +13,7 @@ import sys
 import bpy
 import bmesh
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 MH = os.environ.get("MH_DIR", "/tmp/mh")
 SALIDA = os.environ.get("MH_SALIDA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos", "futbol", "maniqui.glb"))
@@ -98,10 +98,11 @@ def eje_x_hueso(cabeza, cola, normal):
     return normalizar(np.cross(direccion, z_eje))
 
 
-def suavizar_rostro(verts, caras, cuello_y):
-    """Sustituye ojos, nariz y boca por un cascarón. Conserva cráneo y orejas.
+def rostro_humano(verts, caras, cuello_y):
+    """Cierra ojos, boca y narinas. Conserva cráneo, mandíbula, orejas y una nariz baja.
 
-    Devuelve los índices del rostro para soldar después la cavidad de la boca.
+    No proyecta la cara a un óvalo: la silueta de la cabeza de MakeHuman se queda.
+    Devuelve los índices de ojos y boca para soldar el relleno.
     """
     n = 13380
     vecinos = [set() for _ in range(n)]
@@ -113,42 +114,48 @@ def suavizar_rostro(verts, caras, cuello_y):
             if i < n and j < n:
                 vecinos[i].add(j)
                 vecinos[j].add(i)
-    cabeza = [i for i in range(n) if verts[i, 1] > cuello_y + 0.02]
+    cabeza = [i for i in range(n) if verts[i, 1] > cuello_y + 0.01]
     if len(cabeza) < 50:
         return []
-    c = verts[cabeza].mean(axis=0)
-    rel = verts[cabeza] - c
-    rx = float(np.percentile(np.abs(rel[:, 0]), 90))
-    ry = float(np.percentile(np.abs(rel[:, 1]), 92))
-    atras = float(np.percentile(rel[:, 2], 8))
-    nariz = float(np.percentile(rel[:, 2], 99))
-    # El cascarón queda delante del centro, más corto que la nariz original.
-    rz = max(0.25, (nariz - atras) * 0.34)
-    print(f"rostro rx={rx:.3f} ry={ry:.3f} rz={rz:.3f} profundidad={nariz - atras:.3f}")
-    frente = []
+    c = verts[np.array(cabeza)].mean(axis=0)
+    rel = verts[np.array(cabeza)] - c
+    rx = float(np.percentile(np.abs(rel[:, 0]), 88))
+    z_frente = float(np.percentile(rel[:, 2], 93))
+    ojos, boca, nariz = [], [], []
     for i in cabeza:
         x, y, z = verts[i] - c
-        if abs(x) > rx * 0.62:
+        ax = abs(x)
+        if ax > rx * 0.72 and z < z_frente * 0.35:
             continue
-        if y < -ry * 0.05:
+        if y > rx * 0.42:
             continue
-        if z < atras + (nariz - atras) * 0.28:
-            continue
-        t = 1.0 - (x / max(rx, 1e-4)) ** 2 - (y / max(ry, 1e-4)) ** 2
-        if t <= 0.04:
-            continue
-        destino = rz * math.sqrt(t) * 0.9
-        verts[i, 2] = c[2] + z * 0.12 + destino * 0.88
-        frente.append(i)
-    for _ in range(8):
-        nuevo = verts.copy()
-        for i in frente:
-            nb = list(vecinos[i])
-            if len(nb) < 2:
-                continue
-            nuevo[i] = verts[i] * 0.4 + verts[nb].mean(axis=0) * 0.6
-        verts[:] = nuevo
-    return frente
+        if ax < rx * 0.22 and -0.02 * rx < y < rx * 0.34 and z > z_frente * 0.25:
+            nariz.append(i)
+        elif rx * 0.16 < ax < rx * 0.62 and -0.02 * rx < y < rx * 0.36 and z > z_frente * 0.15:
+            ojos.append(i)
+        elif ax < rx * 0.42 and -rx * 0.48 < y < -rx * 0.08 and z > z_frente * 0.2:
+            boca.append(i)
+
+    def relajar(indices, pasos, mezcla):
+        for _ in range(pasos):
+            nuevo = verts.copy()
+            for i in indices:
+                nb = [j for j in vecinos[i] if j < n]
+                if len(nb) < 2:
+                    continue
+                nuevo[i] = verts[i] * (1.0 - mezcla) + verts[nb].mean(axis=0) * mezcla
+            verts[:] = nuevo
+
+    relajar(ojos, 16, 0.75)
+    relajar(boca, 14, 0.72)
+    # Nariz baja: se queda el puente y la punta, a la mitad del relieve original.
+    mejilla = c[2] + z_frente * 0.42
+    for i in nariz:
+        if verts[i, 2] > mejilla:
+            verts[i, 2] = mejilla + (verts[i, 2] - mejilla) * 0.5
+    relajar(nariz, 3, 0.4)
+    print(f"rostro ojos={len(ojos)} boca={len(boca)} nariz={len(nariz)} rx={rx:.3f}")
+    return ojos + boca
 
 
 def suavizar_ingle(verts, caras, pubis):
@@ -203,7 +210,7 @@ def construir():
     juntas = {k: centro(verts, v) for k, v in esqueleto["joints"].items()}
 
     cuello = juntas["neck01____head"]
-    rostro = suavizar_rostro(verts, caras, float(cuello[1]))
+    rostro = rostro_humano(verts, caras, float(cuello[1]))
     cadera_l = juntas["upperleg01.L____head"]
     cadera_r = juntas["upperleg01.R____head"]
     pubis = (cadera_l + cadera_r) / 2.0
@@ -418,6 +425,12 @@ def construir():
     modificador = obj.modifiers.new("piel", "ARMATURE")
     modificador.object = arm
 
+    separar_prenda(obj, valores, 1, "camiseta", 0.0075)
+    separar_prenda(obj, valores, 2, "short", 0.0065)
+    separar_prenda(obj, valores, 3, "media", 0.0045)
+    guayo_de_pie(obj, arm, valores, "foot.L", 1.0)
+    guayo_de_pie(obj, arm, valores, "foot.R", -1.0)
+
     mat = bpy.data.materials.new("plata")
     mat.use_nodes = True
     obj.data.materials.append(mat)
@@ -443,6 +456,129 @@ def construir():
 
     if os.environ.get("MH_PREVIEW") == "1":
         previsualizar(obj, arm)
+
+
+def separar_prenda(obj, valores, zona, nombre, inflado):
+    """Copia la zona de ropa, la despega de la piel y le da un grosor de tela."""
+    dup = obj.copy()
+    dup.data = obj.data.copy()
+    dup.name = nombre
+    bpy.context.collection.objects.link(dup)
+    for bloque in bpy.context.view_layer.objects:
+        bloque.select_set(False)
+    dup.select_set(True)
+    bpy.context.view_layer.objects.active = dup
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(dup.data)
+    bm.verts.ensure_lookup_table()
+    fuera = [v for v in bm.verts if int(valores[v.index]) != zona]
+    bmesh.ops.delete(bm, geom=fuera, context="VERTS")
+    bm.verts.ensure_lookup_table()
+    bm.normal_update()
+    for v in bm.verts:
+        v.co += v.normal * inflado
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bmesh.update_edit_mesh(dup.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    grosor = dup.modifiers.new("grosor", "SOLIDIFY")
+    grosor.thickness = 0.0032
+    grosor.offset = 1.0
+    grosor.use_rim = True
+    while dup.modifiers[0].name != "grosor":
+        bpy.ops.object.modifier_move_up(modifier="grosor")
+    bpy.ops.object.modifier_apply(modifier="grosor")
+    for poly in dup.data.polygons:
+        poly.use_smooth = True
+    for bloque in list(bpy.context.view_layer.objects):
+        bloque.select_set(False)
+    dup.select_set(True)
+    bpy.context.view_layer.objects.active = dup
+    bpy.ops.object.mode_set(mode="OBJECT")
+    dup.parent = obj.parent
+    print(nombre, "vertices", len(dup.data.vertices))
+    return dup
+
+
+def guayo_de_pie(obj, arm, valores, hueso, signo):
+    """Horma convexa de apoyo, pegada al hueso del pie.
+
+    El GLB que se publica pasa después por herramientas/modelar_guayos.mjs, que
+    sustituye esta horma por empeine, suela y tacos.
+    """
+    pts = [v.co.copy() for v in obj.data.vertices if int(valores[v.index]) == 4 and v.co.x * signo > 0.012]
+    if len(pts) < 30:
+        print("guayo sin puntos", hueso, len(pts))
+        return None
+    crudo = np.array([[p.x, p.y, p.z] for p in pts])
+    # Rejilla gruesa: la horma sale lisa, sin los dedos del pie anatómico.
+    paso = 0.009
+    celdas = {}
+    for p in crudo:
+        celdas[(int(p[0] / paso), int(p[1] / paso), int(p[2] / paso))] = p
+    co = np.array(list(celdas.values()))
+    centro = co.mean(axis=0)
+    co = centro + (co - centro) * 1.08
+    co[:, 2] -= 0.006
+    zmin = float(co[:, 2].min())
+    z_collar = float(np.percentile(co[:, 2], 90))
+    bm = bmesh.new()
+    for p in co:
+        bm.verts.new(Vector((float(p[0]), float(p[1]), float(p[2]))))
+        if p[2] < zmin + 0.03:
+            bm.verts.new(Vector((float(p[0]), float(p[1]), zmin - 0.014)))
+    bmesh.ops.convex_hull(bm, input=list(bm.verts))
+    geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+    bmesh.ops.bisect_plane(
+        bm,
+        geom=geom,
+        plane_co=Vector((0.0, 0.0, z_collar)),
+        plane_no=Vector((0.0, 0.0, 1.0)),
+        clear_outer=True,
+    )
+    for _ in range(4):
+        bmesh.ops.smooth_vert(bm, verts=list(bm.verts), factor=0.55)
+    bm.faces.ensure_lookup_table()
+    suela = [f for f in bm.faces if f.normal.z < -0.35]
+    if suela:
+        extr = bmesh.ops.extrude_face_region(bm, geom=suela)
+        nuevos = [g for g in extr["geom"] if isinstance(g, bmesh.types.BMVert)]
+        bmesh.ops.translate(bm, verts=nuevos, vec=Vector((0.0, 0.0, -0.007)))
+    # Tacos: dos filas bajo la suela, del talón a la punta (−Y es adelante).
+    ys = co[:, 1]
+    xs = co[:, 0]
+    y_punta, y_talon = float(ys.min()), float(ys.max())
+    x_centro = float(np.median(xs))
+    ancho = max(0.018, float(np.percentile(xs, 90) - np.percentile(xs, 10)) * 0.28)
+    z_taco = zmin - 0.022
+    for fila, y in enumerate((y_talon - 0.018, (y_talon + y_punta) * 0.5, y_punta + 0.012)):
+        for lado in (-1.0, 0.0, 1.0) if fila != 2 else (-0.55, 0.55):
+            centro = Vector((x_centro + lado * ancho, y, z_taco))
+            rot = Matrix.Rotation(math.pi, 4, "X")
+            bmesh.ops.create_cone(
+                bm,
+                cap_ends=True,
+                segments=8,
+                radius1=0.0065,
+                radius2=0.0032,
+                depth=0.012,
+                matrix=Matrix.Translation(centro) @ rot,
+            )
+    me = bpy.data.meshes.new("guayo" + ("L" if signo > 0 else "R"))
+    bm.to_mesh(me)
+    bm.free()
+    bota = bpy.data.objects.new(me.name, me)
+    bpy.context.collection.objects.link(bota)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    bpy.context.view_layer.update()
+    mundo = bota.matrix_world.copy()
+    bota.parent = arm
+    bota.parent_type = "BONE"
+    bota.parent_bone = hueso
+    bpy.context.view_layer.update()
+    bota.matrix_world = mundo
+    print(me.name, "vertices", len(me.vertices), "hueso", hueso)
+    return bota
 
 
 def previsualizar(obj, arm):
