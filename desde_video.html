@@ -22,6 +22,12 @@
   <aside id="dvPanel">
     <h3>1 · Video</h3>
     <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube o Instagram"><button id="dvBajar">Bajar</button></div>
+    <!-- Cliente del servicio de YouTube (mrturizo/tenis-vision). #dvFuenteAlterna queda libre para otra forma de traer el video. -->
+    <div id="dvYoutubeApi">
+      <p id="dvYtEstado" class="nota" role="status"></p>
+      <progress id="dvYtProgreso" max="100" value="0" hidden></progress>
+    </div>
+    <div id="dvFuenteAlterna"></div>
     <div class="fila">
       <label class="boton" title="Un video de tu equipo: no se sube a ningún lado">Archivo local…<input type="file" id="dvArchivo" accept="video/*" hidden></label>
       <button id="dvEjemplo" title="Clip con licencia libre (CC BY-SA 2.5 CO, Coldeportes)">Clip de ejemplo</button>
@@ -74,5 +80,6 @@
   <span id="dvLblTiempo">t = —</span>
 </footer>
 <script src="video.bundle.js"></script>
+<script type="module" src="src/youtube_panel.js"></script>
 </body>
 </html>

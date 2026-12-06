@@ -426,6 +426,29 @@ Detalles en `docs/prueba_desde_video_v10_*.json` y `docs/prueba_retarget_v10.txt
 - **No probado**: Windows real (el .bat se escribió y revisó pero no se ejecutó en Windows), GPU real, Instagram con cuenta.
   En el box la detección va a ~1–2 cuadros/s (GPU por software); en un PC con GPU debería ir más rápido (no medido).
 
+### Enlaces cuando no está el servidor local
+
+`src/youtube_panel.js` decide de dónde bajar el enlace, en este orden:
+
+1. `?api=` en la dirección de la página (y `?token=` si el servicio lo pide). Si esa URL no responde, no se prueba otra.
+2. `/api/health` en el mismo sitio, con espera corta (4 s). Si responde `{"ok": true}`, el video se pide ahí.
+3. Si la página la abrió `servidor.py`, el servidor local de siempre: `GET api/estado` y, al bajar, `GET api/descargar?url=` y `GET api/trabajo?id=`.
+4. La URL de `src/youtube_config.js` (`YOUTUBE_API_REMOTA`), o la variable `window.BIO3D_YOUTUBE = { api, token, tokenHeader }` si se define antes.
+
+El primer `/api/health` o `POST` contra una URL remota puede tardar cerca de un minuto si el hosting está dormido. Esa espera es de 60 s y la página muestra «Despertando el servicio…». El mismo origen sigue en 4 s, así que `servidor.py` no se queda esperando el remoto.
+
+Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió (el proceso se reinició). El cliente lo reenvía solo, como máximo 2 veces, y después explica el fallo. Un 503 —servicio apagado o cuota del día agotada— se muestra tal cual y sugiere «Archivo local», sin probar otro backend.
+
+El servicio nuevo vive en **mrturizo/tenis-vision** y todavía no está desplegado, así que `YOUTUBE_API_REMOTA` va vacío. Cuando exista, hay que poner aquí la misma base, sin barra final:
+
+```js
+export const YOUTUBE_API_REMOTA = "https://…";
+```
+
+Sin servicio, la página lo dice y «Archivo local» sigue funcionando. El token es opcional: si `tokenHeader` es `Authorization` y el valor no trae esquema, se envía `Bearer …`. En GitHub Pages la base tiene que ser `https://`, porque la página es https.
+
+Prueba del cliente: `npm test` (o `node --test tests/youtube_cliente.test.mjs`).
+
 Para desarrollo: `node herramientas/construir.mjs` (genera también `video.bundle.js`), `node herramientas/prueba_retarget_v10.mjs`,
 `python3 herramientas/prueba_desde_video_v10.py enlace URL INI FIN CAMARA NOMBRE` (o `archivo RUTA …`, `instagram URL`),
 `python3 herramientas/prueba_exportar_v10.py`. URL útil: `desde_video.html?ejemplo=1&ini=2.4&fin=5.6&camara=lateral_derecha&detectar=1`.
