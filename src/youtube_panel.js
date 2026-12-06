@@ -72,18 +72,17 @@ function pintarMensaje(texto, esError) {
   estado.appendChild(span);
 }
 
-function pintarProgreso({ status, progress }) {
+function pintarProgreso({ status, progress, intento, max }) {
   const barra = $("#dvYtProgreso");
   const n = Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0;
   if (barra) {
-    barra.hidden = false;
+    barra.hidden = status === "despertando";
     barra.value = n;
   }
-  const texto = textoProgreso(status, n);
-  pintarMensaje(texto, status === "error");
+  pintarMensaje(textoProgreso(status, n, intento, max), status === "error");
 }
 
-function textoProgreso(status, n) {
+function textoProgreso(status, n, intento, max) {
   switch (status) {
     case "queued":
       return `En cola… ${n} %`;
@@ -95,6 +94,10 @@ function textoProgreso(status, n) {
       return "Video listo.";
     case "error":
       return "El servicio no pudo bajar el video.";
+    case "despertando":
+      return "Despertando el servicio…";
+    case "reintento":
+      return `El servicio olvidó la descarga. Reintentando (${intento} de ${max})…`;
     default: {
       const otro = status;
       return `Estado ${otro}… ${n} %`;
@@ -144,7 +147,11 @@ let blobAnterior = "";
 let backendActual = null;
 
 async function resolverActual() {
-  backendActual = await resolverBackend({ ...configDePagina(), fetch: window.fetch.bind(window) });
+  backendActual = await resolverBackend({
+    ...configDePagina(),
+    fetch: window.fetch.bind(window),
+    onEspera: (texto) => pintarMensaje(texto, false),
+  });
   return backendActual;
 }
 
@@ -195,9 +202,13 @@ async function alPulsar(evento) {
       onProgress: pintarProgreso,
     });
     let src = resultado.videoUrl;
-    if (backend.modo === "nuevo" && Object.keys(headers).length) {
+    if (backend.modo === "nuevo") {
       if (blobAnterior) URL.revokeObjectURL(blobAnterior);
-      src = await materializarVideo(resultado.videoUrl, { fetch: window.fetch.bind(window), headers });
+      src = await materializarVideo(resultado.videoUrl, {
+        fetch: window.fetch.bind(window),
+        headers,
+        comoBlob: true,
+      });
       blobAnterior = src;
     }
     const nombre = resultado.titulo || "Video";

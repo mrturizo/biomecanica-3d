@@ -13,6 +13,26 @@ export class ErrorYoutube extends Error {
 
 const MSG_SIN_URL = "No hay servicio para bajar el enlace: esta página no responde en /api/health y no hay una URL remota configurada. Escríbela en src/youtube_config.js (la misma que use tenis-vision), en window.BIO3D_YOUTUBE, o abre la página con ?api=. Mientras tanto puedes usar «Archivo local».";
 
+export const TIMEOUT_MISMO_ORIGEN_MS = 4000;
+export const TIMEOUT_REMOTO_ARRANQUE_MS = 60000;
+export const TIMEOUT_REMOTO_SONDEO_MS = 20000;
+export const REINTENTOS_404 = 2;
+export const MENSAJE_DESPERTAR = "Despertando el servicio…";
+
+export function timeoutArranque(base) {
+  return baseHttpValida(base) ? TIMEOUT_REMOTO_ARRANQUE_MS : TIMEOUT_MISMO_ORIGEN_MS;
+}
+
+export function mensaje503(datos) {
+  const detalle = typeof datos?.error === "string" ? datos.error.trim() : "";
+  const base = detalle || "El servicio de YouTube está desactivado o se agotó la cuota del día.";
+  return /archivo local/i.test(base) ? base : `${base} Puedes usar «Archivo local».`;
+}
+
+function falloSi503(res, datos) {
+  if (res.status === 503) throw new ErrorYoutube(mensaje503(datos), "cuota");
+}
+
 export function normalizarBase(valor) {
   return String(valor ?? "").trim().replace(/\/+$/, "");
 }
@@ -72,25 +92,37 @@ async function leerJson(res) {
   }
 }
 
-export async function comprobarSalud(base, { fetch: fetchFn, headers = {}, timeoutMs = 4000 } = {}) {
+export async function comprobarSalud(base, {
+  fetch: fetchFn,
+  headers = {},
+  timeoutMs = TIMEOUT_MISMO_ORIGEN_MS,
+  programar = setTimeout,
+  cancelar = clearTimeout,
+} = {}) {
   const ctrl = new AbortController();
-  const reloj = setTimeout(() => ctrl.abort(), timeoutMs);
+  const reloj = programar(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetchFn(unir(base, "api/health"), { headers, signal: ctrl.signal, cache: "no-store" });
-    if (!res.ok) return null;
     const datos = await leerJson(res);
-    if (datos.ok !== true) return null;
+    falloSi503(res, datos);
+    if (!res.ok || datos.ok !== true) return null;
     return { ok: true, version: datos.version ?? null };
-  } catch {
+  } catch (e) {
+    if (e instanceof ErrorYoutube) throw e;
     return null;
   } finally {
-    clearTimeout(reloj);
+    cancelar(reloj);
   }
 }
 
-async function comprobarLegacy(base, { fetch: fetchFn, timeoutMs = 4000 } = {}) {
+async function comprobarLegacy(base, {
+  fetch: fetchFn,
+  timeoutMs = TIMEOUT_MISMO_ORIGEN_MS,
+  programar = setTimeout,
+  cancelar = clearTimeout,
+} = {}) {
   const ctrl = new AbortController();
-  const reloj = setTimeout(() => ctrl.abort(), timeoutMs);
+  const reloj = programar(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetchFn(unir(base, "api/estado"), { signal: ctrl.signal, cache: "no-store" });
     if (!res.ok) return null;
@@ -100,7 +132,7 @@ async function comprobarLegacy(base, { fetch: fetchFn, timeoutMs = 4000 } = {}) 
   } catch {
     return null;
   } finally {
-    clearTimeout(reloj);
+    cancelar(reloj);
   }
 }
 
@@ -118,41 +150,47 @@ export async function resolverBackend({
   ventana = {},
   pageProtocol = "https:",
   fetch: fetchFn = globalThis.fetch,
-  timeoutMs = 4000,
+  onEspera = () => {},
+  programar = setTimeout,
+  cancelar = clearTimeout,
 } = {}) {
   const cfg = configEfectiva({ search, archivo, ventana });
   const headers = encabezados(cfg);
-  const deps = { fetch: fetchFn, headers, timeoutMs };
   const http = pageProtocol === "http:" || pageProtocol === "https:";
+  const deps = { fetch: fetchFn, headers, programar, cancelar };
 
-  if (cfg.forzado) {
-    if (!baseHttpValida(cfg.api)) return ninguno("La URL de ?api= tiene que empezar por http:// o https://.");
-    const salud = await comprobarSalud(cfg.api, deps);
-    if (!salud) return ninguno(`No responde el servicio de YouTube en ${cfg.api} (/api/health).`);
-    const version = salud.version ? ` · ${salud.version}` : "";
-    return listo("nuevo", cfg.api, "override", salud.version, `Servicio de YouTube en ${cfg.api}${version}.`);
-  }
-
-  if (http) {
-    const local = await comprobarSalud("", deps);
-    if (local) {
-      const version = local.version ? ` · ${local.version}` : "";
-      return listo("nuevo", "", "local", local.version, `Servicio de YouTube de esta página${version}.`);
+  try {
+    if (cfg.forzado) {
+      if (!baseHttpValida(cfg.api)) return ninguno("La URL de ?api= tiene que empezar por http:// o https://.");
+      onEspera(MENSAJE_DESPERTAR);
+      const salud = await comprobarSalud(cfg.api, { ...deps, timeoutMs: timeoutArranque(cfg.api) });
+      if (!salud) return ninguno(`No responde el servicio de YouTube en ${cfg.api} (/api/health).`);
+      const version = salud.version ? ` · ${salud.version}` : "";
+      return listo("nuevo", cfg.api, "override", salud.version, `Servicio de YouTube en ${cfg.api}${version}.`);
     }
-  }
 
-  if (cfg.api) {
-    if (!baseHttpValida(cfg.api)) return ninguno("La URL remota del servicio de YouTube tiene que empezar por http:// o https://.");
-    const remoto = await comprobarSalud(cfg.api, deps);
-    if (remoto) {
-      const version = remoto.version ? ` · ${remoto.version}` : "";
-      return listo("nuevo", cfg.api, "remoto", remoto.version, `Servicio de YouTube remoto${version}.`);
+    if (http) {
+      const local = await comprobarSalud("", { ...deps, timeoutMs: TIMEOUT_MISMO_ORIGEN_MS });
+      if (local) {
+        const version = local.version ? ` · ${local.version}` : "";
+        return listo("nuevo", "", "local", local.version, `Servicio de YouTube de esta página${version}.`);
+      }
+      const legado = await comprobarLegacy("", { fetch: fetchFn, timeoutMs: TIMEOUT_MISMO_ORIGEN_MS, programar, cancelar });
+      if (legado) return listo("legacy", "", "legacy", legado.ytdlp, `Servidor local listo · enlaces con yt-dlp ${legado.ytdlp}.`);
     }
-  }
 
-  if (http) {
-    const legado = await comprobarLegacy("", { fetch: fetchFn, timeoutMs });
-    if (legado) return listo("legacy", "", "legacy", legado.ytdlp, `Servidor local listo · enlaces con yt-dlp ${legado.ytdlp}.`);
+    if (cfg.api) {
+      if (!baseHttpValida(cfg.api)) return ninguno("La URL remota del servicio de YouTube tiene que empezar por http:// o https://.");
+      onEspera(MENSAJE_DESPERTAR);
+      const remoto = await comprobarSalud(cfg.api, { ...deps, timeoutMs: TIMEOUT_REMOTO_ARRANQUE_MS });
+      if (remoto) {
+        const version = remoto.version ? ` · ${remoto.version}` : "";
+        return listo("nuevo", cfg.api, "remoto", remoto.version, `Servicio de YouTube remoto${version}.`);
+      }
+    }
+  } catch (e) {
+    if (e instanceof ErrorYoutube) return ninguno(e.message);
+    throw e;
   }
 
   if (cfg.api) return ninguno(`No hay servicio para bajar el enlace: no responde /api/health en esta página ni en ${cfg.api}. Puedes usar «Archivo local».`);
@@ -166,11 +204,13 @@ function relojPorDefecto() {
   };
 }
 
-async function pedir(url, opts, { fetch: fetchFn, ahora, inicio, timeoutMs }) {
+async function pedir(url, opts, { fetch: fetchFn, ahora, inicio, timeoutMs, timeoutPeticionMs, programar = setTimeout, cancelar = clearTimeout }) {
   const restante = timeoutMs - (ahora() - inicio);
   if (restante <= 0) throw new ErrorYoutube("Se agotó el tiempo de espera del servicio de YouTube.", "timeout");
+  const tope = timeoutPeticionMs ? Math.min(restante, timeoutPeticionMs) : restante;
+  if (tope <= 0) throw new ErrorYoutube("Se agotó el tiempo de espera del servicio de YouTube.", "timeout");
   const ctrl = new AbortController();
-  const reloj = setTimeout(() => ctrl.abort(), restante);
+  const reloj = programar(() => ctrl.abort(), tope);
   const senal = opts.signal;
   const cortar = () => ctrl.abort();
   senal?.addEventListener("abort", cortar);
@@ -182,7 +222,7 @@ async function pedir(url, opts, { fetch: fetchFn, ahora, inicio, timeoutMs }) {
     if (ctrl.signal.aborted) throw new ErrorYoutube("Se agotó el tiempo de espera del servicio de YouTube.", "timeout");
     throw new ErrorYoutube("No se pudo contactar el servicio de YouTube.", "red");
   } finally {
-    clearTimeout(reloj);
+    cancelar(reloj);
     senal?.removeEventListener("abort", cortar);
   }
 }
@@ -208,36 +248,64 @@ export async function bajarNuevo(base, url, opciones = {}) {
   const onProgress = opciones.onProgress ?? (() => {});
   const timeoutMs = opciones.timeoutMs ?? 180000;
   const intervaloMs = opciones.intervaloMs ?? 700;
+  const reintentosMax = opciones.reintentos404 ?? REINTENTOS_404;
   const { now, sleep } = { ...relojPorDefecto(), ...opciones };
   const inicio = now();
-  const ctx = { fetch: fetchFn, ahora: now, inicio, timeoutMs };
+  const remoto = baseHttpValida(base);
+  const ctxBase = {
+    fetch: fetchFn,
+    ahora: now,
+    inicio,
+    timeoutMs,
+    programar: opciones.programar,
+    cancelar: opciones.cancelar,
+  };
+  let reenvios = 0;
 
-  const res = await pedir(unir(base, "api/youtube"), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
-    body: JSON.stringify({ url }),
-    signal: opciones.signal,
-  }, ctx);
-  const creado = await leerJson(res);
-  if (!res.ok) throw new ErrorYoutube(creado.error || `El servicio rechazó el enlace (${res.status}).`, "http");
-  const jobId = creado.job_id;
-  if (!jobId || typeof jobId !== "string") throw new ErrorYoutube("El servicio no devolvió job_id.", "contrato");
-
-  while (true) {
-    const est = await pedir(unir(base, `api/youtube/${encodeURIComponent(jobId)}`), {
-      headers: { Accept: "application/json", ...headers },
+  for (;;) {
+    if (remoto && reenvios === 0) onProgress({ status: "despertando", progress: 0, error: null });
+    const res = await pedir(unir(base, "api/youtube"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...headers },
+      body: JSON.stringify({ url }),
       signal: opciones.signal,
-      cache: "no-store",
-    }, ctx);
-    const job = await leerJson(est);
-    if (!est.ok) throw new ErrorYoutube(job.error || `No se pudo consultar el trabajo (${est.status}).`, "http");
-    const status = etiqueta(job.status);
-    const progress = Number.isFinite(job.progress) ? job.progress : 0;
-    const error = job.error ?? null;
-    onProgress({ status, progress, error });
-    if (status === "done") return { jobId, status, progress, error: null, videoUrl: urlVideo(base, jobId) };
-    if (status === "error") throw new ErrorYoutube(error || "El servicio no pudo bajar el video.", "error");
-    await sleep(intervaloMs);
+    }, { ...ctxBase, timeoutPeticionMs: remoto ? TIMEOUT_REMOTO_ARRANQUE_MS : TIMEOUT_MISMO_ORIGEN_MS });
+    const creado = await leerJson(res);
+    falloSi503(res, creado);
+    if (!res.ok) throw new ErrorYoutube(creado.error || `El servicio rechazó el enlace (${res.status}).`, "http");
+    const jobId = creado.job_id;
+    if (!jobId || typeof jobId !== "string") throw new ErrorYoutube("El servicio no devolvió job_id.", "contrato");
+
+    let perdido = false;
+    while (!perdido) {
+      const est = await pedir(unir(base, `api/youtube/${encodeURIComponent(jobId)}`), {
+        headers: { Accept: "application/json", ...headers },
+        signal: opciones.signal,
+        cache: "no-store",
+      }, { ...ctxBase, timeoutPeticionMs: remoto ? TIMEOUT_REMOTO_SONDEO_MS : TIMEOUT_MISMO_ORIGEN_MS });
+      if (est.status === 404) {
+        if (reenvios >= reintentosMax) {
+          throw new ErrorYoutube(
+            `El servicio se reinició y perdió la descarga. Se reintentó ${reintentosMax} veces sin éxito. Prueba otra vez o usa «Archivo local».`,
+            "perdido",
+          );
+        }
+        reenvios += 1;
+        onProgress({ status: "reintento", progress: 0, error: null, intento: reenvios, max: reintentosMax });
+        perdido = true;
+        break;
+      }
+      const job = await leerJson(est);
+      falloSi503(est, job);
+      if (!est.ok) throw new ErrorYoutube(job.error || `No se pudo consultar el trabajo (${est.status}).`, "http");
+      const status = etiqueta(job.status);
+      const progress = Number.isFinite(job.progress) ? job.progress : 0;
+      const error = job.error ?? null;
+      onProgress({ status, progress, error });
+      if (status === "done") return { jobId, status, progress, error: null, videoUrl: urlVideo(base, jobId) };
+      if (status === "error") throw new ErrorYoutube(error || "El servicio no pudo bajar el video.", "error");
+      await sleep(intervaloMs);
+    }
   }
 }
 
@@ -265,7 +333,15 @@ export async function bajarLegacy(base, url, opciones = {}) {
   const intervaloMs = opciones.intervaloMs ?? 700;
   const { now, sleep } = { ...relojPorDefecto(), ...opciones };
   const inicio = now();
-  const ctx = { fetch: fetchFn, ahora: now, inicio, timeoutMs };
+  const ctx = {
+    fetch: fetchFn,
+    ahora: now,
+    inicio,
+    timeoutMs,
+    timeoutPeticionMs: TIMEOUT_MISMO_ORIGEN_MS,
+    programar: opciones.programar,
+    cancelar: opciones.cancelar,
+  };
 
   const res = await pedir(unir(base, "api/descargar?url=" + encodeURIComponent(url)), { signal: opciones.signal, cache: "no-store" }, ctx);
   const creado = await leerJson(res);
@@ -303,9 +379,10 @@ export async function bajarVideo(backend, url, opciones = {}) {
   }
 }
 
-export async function materializarVideo(videoUrl, { fetch: fetchFn = globalThis.fetch, headers = {} } = {}) {
-  if (!headers || !Object.keys(headers).length) return videoUrl;
+export async function materializarVideo(videoUrl, { fetch: fetchFn = globalThis.fetch, headers = {}, comoBlob = false } = {}) {
+  if (!comoBlob && !Object.keys(headers).length) return videoUrl;
   const res = await fetchFn(videoUrl, { headers });
+  if (res.status === 503) throw new ErrorYoutube(mensaje503(await leerJson(res)), "cuota");
   if (!res.ok) {
     const datos = await leerJson(res);
     throw new ErrorYoutube(datos.error || `No se pudo leer el video (${res.status}).`, "http");

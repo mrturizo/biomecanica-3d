@@ -430,10 +430,14 @@ Detalles en `docs/prueba_desde_video_v10_*.json` y `docs/prueba_retarget_v10.txt
 
 `src/youtube_panel.js` decide de dónde bajar el enlace, en este orden:
 
-1. `?api=` en la dirección de la página (y `?token=` si el servicio lo pide).
-2. `/api/health` en el mismo sitio. Si responde `{"ok": true}`, el video se pide ahí.
-3. La URL de `src/youtube_config.js` (`YOUTUBE_API_REMOTA`), o la variable `window.BIO3D_YOUTUBE = { api, token, tokenHeader }` si se define antes.
-4. Si nada de eso responde y la página la abrió `servidor.py`, sigue el servidor local de siempre (`/api/estado`).
+1. `?api=` en la dirección de la página (y `?token=` si el servicio lo pide). Si esa URL no responde, no se prueba otra.
+2. `/api/health` en el mismo sitio, con espera corta (4 s). Si responde `{"ok": true}`, el video se pide ahí.
+3. Si la página la abrió `servidor.py`, el servidor local de siempre: `GET api/estado` y, al bajar, `GET api/descargar?url=` y `GET api/trabajo?id=`.
+4. La URL de `src/youtube_config.js` (`YOUTUBE_API_REMOTA`), o la variable `window.BIO3D_YOUTUBE = { api, token, tokenHeader }` si se define antes.
+
+El primer `/api/health` o `POST` contra una URL remota puede tardar cerca de un minuto si el hosting está dormido. Esa espera es de 60 s y la página muestra «Despertando el servicio…». El mismo origen sigue en 4 s, así que `servidor.py` no se queda esperando el remoto.
+
+Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió (el proceso se reinició). El cliente lo reenvía solo, como máximo 2 veces, y después explica el fallo. Un 503 —servicio apagado o cuota del día agotada— se muestra tal cual y sugiere «Archivo local», sin probar otro backend.
 
 El servicio nuevo vive en **mrturizo/tenis-vision** y todavía no está desplegado, así que `YOUTUBE_API_REMOTA` va vacío. Cuando exista, hay que poner aquí la misma base, sin barra final:
 

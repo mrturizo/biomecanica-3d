@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  MENSAJE_DESPERTAR,
+  TIMEOUT_MISMO_ORIGEN_MS,
+  TIMEOUT_REMOTO_ARRANQUE_MS,
+  TIMEOUT_REMOTO_SONDEO_MS,
   bajarNuevo,
   bajarVideo,
   configEfectiva,
@@ -197,6 +201,7 @@ test("progreso: hace polling y devuelve la URL del MP4", async () => {
     onProgress: (p) => vistos.push(p),
   });
   assert.deepEqual(vistos.map((p) => [p.status, p.progress]), [
+    ["despertando", 0],
     ["queued", 0],
     ["downloading", 40],
     ["done", 100],
@@ -237,6 +242,231 @@ test("timeout: deja de consultar si el trabajo no termina", async () => {
     (e) => e.codigo === "timeout",
   );
   assert.equal(llamadas.filter((c) => c.method === "GET").length, 3);
+});
+
+function relojQueNoDispara() {
+  const programados = [];
+  return {
+    programados,
+    programar(_fn, ms) {
+      programados.push(ms);
+      return programados.length;
+    },
+    cancelar() {},
+  };
+}
+
+test("404: si el trabajo desaparece se reenvía y el segundo intento puede terminar", async () => {
+  let n = 0;
+  const { fetch, llamadas } = mockFetch([
+    {
+      method: "POST",
+      url: "https://remoto.example/api/youtube",
+      responder() {
+        n += 1;
+        return respuesta(200, { job_id: n === 1 ? "perdido" : "vivo" });
+      },
+    },
+    { method: "GET", url: "https://remoto.example/api/youtube/perdido", status: 404, json: { error: "no está" } },
+    { method: "GET", url: "https://remoto.example/api/youtube/vivo", json: { status: "done", progress: 100, error: null } },
+  ]);
+  const vistos = [];
+  const resultado = await bajarNuevo("https://remoto.example", "https://youtu.be/abc", {
+    fetch,
+    timeoutMs: 10000,
+    intervaloMs: 1,
+    ...relojVirtual(),
+    onProgress: (p) => vistos.push(p),
+  });
+  assert.equal(resultado.jobId, "vivo");
+  assert.equal(resultado.videoUrl, "https://remoto.example/api/youtube/vivo/video");
+  assert.equal(llamadas.filter((c) => c.method === "POST").length, 2);
+  assert.deepEqual(
+    vistos.filter((p) => p.status === "reintento").map((p) => [p.intento, p.max]),
+    [[1, 2]],
+  );
+  assert.equal(vistos.filter((p) => p.status === "despertando").length, 1);
+});
+
+test("404: al tercer 404, tras 2 reenvíos, el error dice que el servicio perdió la descarga", async () => {
+  let n = 0;
+  const { fetch, llamadas } = mockFetch([
+    {
+      method: "POST",
+      url: "https://host.example/api/youtube",
+      responder() {
+        n += 1;
+        return respuesta(200, { job_id: "j" + n });
+      },
+    },
+  ]);
+  const vistos = [];
+  await assert.rejects(
+    () => bajarNuevo("https://host.example", "https://youtu.be/abc", {
+      fetch,
+      timeoutMs: 10000,
+      intervaloMs: 1,
+      ...relojVirtual(),
+      onProgress: (p) => vistos.push(p),
+    }),
+    (e) => e.codigo === "perdido" && /2 veces/.test(e.message) && /Archivo local/.test(e.message),
+  );
+  assert.equal(llamadas.filter((c) => c.method === "POST").length, 3);
+  assert.equal(llamadas.filter((c) => c.method === "GET").length, 3);
+  assert.deepEqual(vistos.filter((p) => p.status === "reintento").map((p) => p.intento), [1, 2]);
+});
+
+test("arranque en frío: la URL remota espera 60 s y avisa; el mismo origen, 4 s", async () => {
+  const reloj = relojQueNoDispara();
+  const avisos = [];
+  const { fetch } = mockFetch([
+    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "9" } },
+  ]);
+  const backend = await resolverBackend({
+    pageProtocol: "https:",
+    archivo: { api: "https://remoto.example" },
+    fetch,
+    programar: reloj.programar,
+    cancelar: reloj.cancelar,
+    onEspera: (texto) => avisos.push(texto),
+  });
+  assert.equal(backend.origen, "remoto");
+  assert.deepEqual(reloj.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_REMOTO_ARRANQUE_MS]);
+  assert.deepEqual(avisos, [MENSAJE_DESPERTAR]);
+
+  const remoto = relojQueNoDispara();
+  await bajarNuevo("https://remoto.example", "https://youtu.be/abc", {
+    fetch: mockFetch([
+      { method: "POST", url: "https://remoto.example/api/youtube", json: { job_id: "j" } },
+      { method: "GET", url: "https://remoto.example/api/youtube/j", json: { status: "done", progress: 100, error: null } },
+    ]).fetch,
+    timeoutMs: 180000,
+    ...relojVirtual(),
+    programar: remoto.programar,
+    cancelar: remoto.cancelar,
+  });
+  assert.deepEqual(remoto.programados, [TIMEOUT_REMOTO_ARRANQUE_MS, TIMEOUT_REMOTO_SONDEO_MS]);
+
+  const local = relojQueNoDispara();
+  await bajarNuevo("", "https://youtu.be/abc", {
+    fetch: mockFetch([
+      { method: "POST", url: "api/youtube", json: { job_id: "j" } },
+      { method: "GET", url: "api/youtube/j", json: { status: "done", progress: 100, error: null } },
+    ]).fetch,
+    timeoutMs: 180000,
+    ...relojVirtual(),
+    programar: local.programar,
+    cancelar: local.cancelar,
+  });
+  assert.deepEqual(local.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS]);
+});
+
+test("503: servicio apagado o sin cuota, en salud, alta y consulta, y no se prueba otro backend", async () => {
+  const { fetch, llamadas } = mockFetch([
+    { method: "GET", url: "api/health", status: 503, json: { error: "servicio desactivado" } },
+    { method: "GET", url: "api/estado", json: { servidor: true, ytdlp: "2026.11.23" } },
+    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "no-debe" } },
+  ]);
+  const salud = await resolverBackend({
+    pageProtocol: "https:",
+    archivo: { api: "https://remoto.example" },
+    fetch,
+  });
+  assert.equal(salud.modo, "ninguno");
+  assert.match(salud.mensaje, /servicio desactivado/);
+  assert.match(salud.mensaje, /Archivo local/);
+  assert.deepEqual(llamadas.map((c) => c.url), ["api/health"]);
+
+  await assert.rejects(
+    () => bajarNuevo("https://remoto.example", "https://youtu.be/abc", {
+      fetch: mockFetch([
+        { method: "POST", url: "https://remoto.example/api/youtube", status: 503, json: {} },
+      ]).fetch,
+      timeoutMs: 10000,
+      ...relojVirtual(),
+    }),
+    (e) => e.codigo === "cuota" && /desactivado o se agotó la cuota del día/.test(e.message) && /Archivo local/.test(e.message),
+  );
+
+  const consulta = mockFetch([
+    { method: "POST", url: "api/youtube", json: { job_id: "q" } },
+    { method: "GET", url: "api/youtube/q", status: 503, json: { error: "cuota diaria agotada" } },
+  ]);
+  await assert.rejects(
+    () => bajarNuevo("", "https://youtu.be/abc", {
+      fetch: consulta.fetch,
+      timeoutMs: 10000,
+      ...relojVirtual(),
+    }),
+    (e) => e.codigo === "cuota" && /cuota diaria agotada/.test(e.message) && /Archivo local/.test(e.message),
+  );
+  assert.equal(consulta.llamadas.filter((c) => c.method === "POST").length, 1);
+});
+
+test("servidor.py: si /api/estado tiene yt-dlp no se espera el arranque remoto", async () => {
+  const reloj = relojQueNoDispara();
+  const avisos = [];
+  const { fetch, llamadas } = mockFetch([
+    { method: "GET", url: "api/estado", json: { servidor: true, ytdlp: "2026.11.23" } },
+    { method: "GET", url: "https://remoto.example/api/health", json: { ok: true, version: "lento" } },
+  ]);
+  const backend = await resolverBackend({
+    pageProtocol: "http:",
+    archivo: { api: "https://remoto.example" },
+    fetch,
+    programar: reloj.programar,
+    cancelar: reloj.cancelar,
+    onEspera: (texto) => avisos.push(texto),
+  });
+  assert.equal(backend.modo, "legacy");
+  assert.equal(backend.version, "2026.11.23");
+  assert.deepEqual(reloj.programados, [TIMEOUT_MISMO_ORIGEN_MS, TIMEOUT_MISMO_ORIGEN_MS]);
+  assert.deepEqual(avisos, []);
+  assert.equal(llamadas.some((c) => String(c.url).includes("remoto.example")), false);
+});
+
+test("servidor.py: la descarga sigue en api/descargar y api/trabajo", async () => {
+  const url = "https://youtu.be/abc";
+  const { fetch, llamadas } = mockFetch([
+    {
+      method: "GET",
+      url: "api/descargar?url=" + encodeURIComponent(url),
+      json: { id: "t1", estado: "iniciando", progreso: 0 },
+    },
+    {
+      method: "GET",
+      url: "api/trabajo?id=t1",
+      json: { id: "t1", estado: "listo", progreso: 100, video: "/videos_temporales/t1.mp4", titulo: "Drive" },
+    },
+  ]);
+  const resultado = await bajarVideo({ modo: "legacy", base: "" }, url, {
+    fetch,
+    timeoutMs: 5000,
+    intervaloMs: 1,
+    ...relojVirtual(),
+  });
+  assert.equal(resultado.videoUrl, "/videos_temporales/t1.mp4");
+  assert.equal(resultado.titulo, "Drive");
+  assert.deepEqual(llamadas.map((c) => [c.method, c.url]), [
+    ["GET", "api/descargar?url=" + encodeURIComponent(url)],
+    ["GET", "api/trabajo?id=t1"],
+  ]);
+});
+
+test("servidor.py: un 503 por falta de yt-dlp conserva el texto del servidor", async () => {
+  const url = "https://youtu.be/abc";
+  const { fetch } = mockFetch([
+    {
+      method: "GET",
+      url: "api/descargar?url=" + encodeURIComponent(url),
+      status: 503,
+      json: { error: "Falta yt-dlp en el servidor." },
+    },
+  ]);
+  await assert.rejects(
+    () => bajarVideo({ modo: "legacy", base: "" }, url, { fetch, timeoutMs: 5000, ...relojVirtual() }),
+    (e) => e.codigo === "http" && e.message === "Falta yt-dlp en el servidor.",
+  );
 });
 
 test("bajarVideo sin backend rechaza con el mensaje", async () => {
