@@ -37,6 +37,10 @@ Todo funciona **sin internet** y sin instalar nada. Nada se publicó ni se despl
 2. Abre `index.html` con doble clic en **Chrome o Edge** (golpes con fuente). Para el modo «Desde video» usa
    `iniciar_windows.bat` (ver «Desde video (v1.0)» al final).
 
+## Fútbol
+
+`futbol.html` es el simulador de los diez gestos de fútbol (pase, despeje, centros, saque de banda, remate, tiro libre, penal y los dos cabeceos). Se abre igual: doble clic en Chrome o Edge, o `python3 -m http.server` en la carpeta. No usa el motor del drive: la huella de las 96 combinaciones no cambia. Cómo está armado, qué número es de un artículo y qué quedó aproximado: [docs/FUTBOL.md](docs/FUTBOL.md) y [docs/fuentes_futbol.md](docs/fuentes_futbol.md).
+
 Atajos: `espacio` play/pausa · `←/→` cuadro a cuadro · `Shift+←/→` ±50 ms · `1`–`5` saltar a cada fase · ratón: arrastrar = rotar,
 rueda = zoom, clic derecho = desplazar.
 
