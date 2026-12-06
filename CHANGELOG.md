@@ -1,5 +1,16 @@
 # Cambios
 
+## v1.0 · 06-12-2026 — YouTube en la versión web, sin servidor: captura de pestaña
+
+En GitHub Pages no hay `servidor.py` ni yt-dlp, así que un enlace de YouTube no se podía analizar. Ahora, en el computador:
+
+1. Pegas el enlace y **Abrir en otra pestaña** (un iframe de YouTube no sirve: es de otro origen y el canvas quedaría manchado, y capturar esta misma pestaña se espeja con la vista previa).
+2. **Compartir pestaña** (`getDisplayMedia`) y eliges la del video.
+3. Arrastras el recuadro hasta dejar solo la imagen.
+4. **Iniciar captura** / **Detener**: MediaPipe lee los cuadros en vivo y `MediaRecorder` guarda el recorte en el navegador. Al soltar, los tiempos de la pose se ajustan al largo del clip (el detector frena el hilo y la grabación queda más corta que el reloj de pared) y el modelo repite el movimiento como con un archivo local.
+
+Nada se sube a un servidor. Con el servidor local, **Bajar** (yt-dlp) y el archivo local siguen igual. En el celular, si el navegador no puede compartir la pantalla, la página lo dice y pide subir el video desde la galería (en Android, grabarlo antes con la grabación de pantalla del sistema). Prueba: `python3 herramientas/prueba_captura_pestana.py` (Chrome headless, pestaña simulada con `--auto-select-tab-capture-source-by-title`). La huella del drive no cambia.
+
 ## v1.0 · 04-12-2026 — modo «Desde video»: el modelo repite el movimiento de un video (YouTube, Instagram o archivo)
 Pedido de Martín: «me gustaria que le pudiese añadir enlaces de videos de youtube o instagram para que haga que el modelo haga el
 movimiento que se detecta en el video». La v0.9 no cambia: `index.html` sigue igual (solo un enlace nuevo «🎥 Desde video» en la
