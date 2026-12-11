@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador 3D · Multiángulo (prototipo)</title>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/desde_video.css">
+<link rel="icon" href="data:,">
+<style>
+  .maVista { border: 1px solid #2b3b63; border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+  .maVista h4 { margin: 2px 0 4px; font-size: 13px; color: #e4f53b; }
+  #maVideos { display: grid; grid-template-columns: 1fr; gap: 6px; overflow: auto; }
+  #maVideos.dos { grid-template-columns: 1fr 1fr; }
+  .maCaja { position: relative; background: #000; border-radius: 6px; overflow: hidden; }
+  .maCaja video { width: 100%; display: block; }
+  .maCaja canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .maCaja .etq { position: absolute; left: 6px; top: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 1px 6px; border-radius: 4px; }
+  table.maTabla { border-collapse: collapse; font-size: 12px; width: 100%; } .maTabla td, .maTabla th { border-bottom: 1px solid #2b3b63; padding: 2px 4px; text-align: left; }
+  input.maImp { width: 70px; }
+</style>
+</head>
+<body class="dv">
+<header>
+  <div class="marca">Biomecánica 3D <span>· multiángulo (prototipo)</span></div>
+  <a class="boton" href="desde_video.html">← Desde video (una cámara)</a>
+  <a class="boton" href="index.html">Golpes con fuente</a>
+</header>
+<div id="dvAviso"><b>Prototipo.</b> Junta 2 a 4 videos del <b>mismo golpe</b> grabados desde ángulos distintos. Cada video pasa por
+  MediaPipe Pose; los videos se sincronizan por el impacto (pico de velocidad de la muñeca, afinado con la correlación de las curvas),
+  cada vista se gira a los ejes de la vista 1 y los puntos se promedian dando menos peso a la profundidad de cada cámara.
+  Sin cámaras calibradas no hay medida absoluta: la «consistencia» dice cuánto coinciden las vistas entre sí, <b>no</b> la exactitud.
+  Todo corre en tu equipo; ningún video se sube.</div>
+<main class="dvMain">
+  <aside id="dvPanel">
+    <h3>1 · Videos del mismo golpe</h3>
+    <div id="maListaVistas"></div>
+    <div class="fila"><button id="maAgregar">+ Otra vista</button></div>
+    <div class="fila"><label>Mano de la raqueta <select id="maLado"><option value="derecho">derecha</option><option value="izquierdo">izquierda</option></select></label></div>
+    <div class="fila"><label>Cuadros por segundo para detectar <select id="maFps"><option value="30" selected>30</option><option value="60">60</option></select></label></div>
+    <button id="maDetectar" class="principal">Detectar pose en todas</button>
+    <div id="dvProgreso" hidden><progress max="1" value="0"></progress> <span></span></div>
+    <h3>2 · Sincronizar y fusionar</h3>
+    <div id="maImpactos" class="nota">Primero detecta la pose.</div>
+    <div class="fila"><label title="Cuánto peor ve cada cámara la profundidad que lo lateral. Es un parámetro, no una medida.">Peso de la profundidad: k = <input id="maK" type="number" min="1" max="10" step="0.5" value="3"></label></div>
+    <button id="maFusionar" class="principal" disabled>Fusionar y replicar en el modelo</button>
+    <h3>3 · Reproducción</h3>
+    <div class="fila"><button id="dvPlay" disabled>▶ Play</button><label>Velocidad <select id="dvVel"><option value="0.1">0,1×</option><option value="0.25" selected>0,25×</option><option value="0.5">0,5×</option><option value="1">1×</option></select></label></div>
+    <div class="fila capas">
+      <label><input type="checkbox" id="dc_maniqui" checked> Maniquí</label>
+      <label><input type="checkbox" id="dc_jugador"> Jugador vestido</label>
+      <label><input type="checkbox" id="dc_raqueta" checked> Raqueta (sigue a la mano)</label>
+      <label><input type="checkbox" id="dc_puntos" checked> Puntos fusionados (naranja)</label>
+    </div>
+    <div class="fila vistas"><button data-vista="lateral">Lateral</button><button data-vista="frontal">Frontal</button><button data-vista="atras">Atrás</button><button data-vista="tres_cuartos">3/4</button><button data-vista="superior">Superior</button></div>
+    <h3>Calidad</h3>
+    <div id="dvCalidad" class="nota">—</div>
+    <div class="fila"><button id="dvExportar" disabled title="Formato bio3d-captura/1: se carga en la pestaña Comparar de index.html">Exportar captura fusionada (.json)</button></div>
+  </aside>
+  <section id="dvVideoCol"><div id="maVideos"></div></section>
+  <section id="dvModeloCol"><div id="vista3d"></div><div id="dvInfo3d"></div></section>
+</main>
+<footer class="dvPie">
+  <input type="range" id="dvTiempo" min="0" max="1" step="0.001" value="0" disabled>
+  <span id="dvLblTiempo">t = —</span>
+</footer>
+<script src="multiangulo.bundle.js"></script>
+</body>
+</html>

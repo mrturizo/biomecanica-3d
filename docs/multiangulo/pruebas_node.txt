@@ -1,0 +1,6 @@
+  sintético · pico de la muñeca -60 ms respecto al impacto del modelo
+  sintético · error medio 3D: solo vista A 5.7 cm · fusión A+B 2.8 cm · desfase 0.1542 s (real 0,137) · giro 90.9° (real 90°)
+  sintético · DLT 2 cámaras a ~5 m, ruido 1 px: error medio 7.5 mm
+✔ fusionarVistas: sincroniza por el impacto, alinea y mejora a una sola vista (datos sintéticos) (24.78669ms)
+ℹ pass 8
+ℹ fail 0
