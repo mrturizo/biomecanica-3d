@@ -1,0 +1,109 @@
+/* Analizador de fútbol: mismo estudio oscuro que futbol.html, usable en PC y celular. */
+body.af {
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+}
+.afHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+}
+.afHead .marca span { letter-spacing: 0.06em; }
+.volver {
+  color: var(--muted); text-decoration: none; font-size: 13px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px;
+}
+.volver:hover { color: var(--text); border-color: #444; }
+.avisoPag {
+  margin: 0; padding: 8px 18px; background: #2a2208; color: #ffe08a;
+  font-size: 12.5px; line-height: 1.4; border-bottom: 1px solid #6a5410;
+}
+.afMain {
+  display: grid; grid-template-columns: minmax(280px, 340px) 1fr;
+  min-height: calc(100vh - 92px);
+}
+.afPanel {
+  padding: 16px 16px 28px; border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 12px; overflow: auto;
+}
+.afPanel h2 {
+  margin: 8px 0 0; font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); font-weight: 500;
+}
+.afPanel h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.bloque {
+  background: #1c1c1c; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px;
+}
+.guia { margin: 0 0 10px; padding-left: 18px; color: #cfcfcf; font-size: 13px; line-height: 1.45; }
+.nota { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.alerta { color: #ffb4b4; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.afPanel button, .controles button, .capasAf button, .fileBtn {
+  background: #222; border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 12px; font-size: 13px;
+}
+.afPanel button.principal, .principal {
+  background: var(--red); border-color: var(--red); color: #fff; font-weight: 600;
+}
+.afPanel button:disabled, .controles button:disabled { opacity: 0.45; cursor: default; }
+.ancho { width: 100%; }
+.drop {
+  border: 1px dashed #444; border-radius: 12px; padding: 14px; text-align: center;
+  color: #cfcfcf; font-size: 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.drop p { margin: 0; line-height: 1.4; }
+.drop.activa { border-color: var(--red); background: #241414; }
+.fileBtn { display: inline-block; cursor: pointer; align-self: center; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.campo select, .campo input, .recorte input {
+  background: #222; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+  font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--text);
+}
+.recorte label { color: var(--muted); font-size: 12px; display: flex; gap: 6px; align-items: center; }
+.recorte input { width: 78px; }
+.crono { margin: 8px 0 0; font-variant-numeric: tabular-nums; color: var(--red); font-weight: 600; }
+.estado { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #ddd; }
+.estado[data-tipo="error"] { color: #ff8a8a; }
+progress { width: 100%; height: 8px; accent-color: var(--red); }
+
+.afVista { padding: 14px 16px 28px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.escenaAf {
+  position: relative; background: #0d0d0d; border: 1px solid var(--line);
+  border-radius: var(--radius); min-height: 280px; height: min(56vh, 560px); overflow: hidden;
+}
+.escenaAf video, .escenaAf canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+}
+.escenaAf canvas { pointer-events: none; }
+.escenaAf.en-vivo { outline: 1px solid var(--red); }
+.lecturaAf {
+  position: absolute; left: 14px; bottom: 12px; pointer-events: none;
+  background: rgba(0,0,0,0.45); border-radius: 12px; padding: 8px 12px;
+}
+.lecturaAf small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.lecturaAf span, .lecturaAf div { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; }
+.lecturaAf em { font-style: normal; font-size: 13px; color: #ccc; }
+.controles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.controles button.activa, .capasAf button.activa { border-color: var(--red); color: #fff; }
+#tAhora { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; margin-left: auto; }
+#barraTiempo { width: 100%; accent-color: var(--red); }
+.capasAf { display: flex; flex-wrap: wrap; gap: 6px; }
+.atajos { margin: 0; color: var(--muted); font-size: 12px; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.tarjeta {
+  background: #1c1c1c; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+}
+.tarjeta small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.tarjeta b { display: block; margin-top: 4px; font-size: 20px; font-weight: 500; }
+.tarjeta span { display: block; margin-top: 2px; color: #9a9a9a; font-size: 12px; }
+.grafCaja { margin-top: 10px; background: #141414; border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 4px; }
+.grafCaja h3 { margin: 0 0 4px 6px; font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.grafCaja canvas { width: 100%; height: 140px; display: block; cursor: crosshair; }
+
+@media (max-width: 900px) {
+  .afMain { grid-template-columns: 1fr; }
+  .afPanel { border-right: 0; border-bottom: 1px solid var(--line); }
+  .escenaAf { height: 42vh; min-height: 220px; }
+  .lecturaAf span, .lecturaAf div { font-size: 22px; }
+}
