@@ -4,14 +4,13 @@ Estudio personal. Diez gestos, del arquero al delantero, con un maniquí 3D en e
 
 ## Cómo abrirlo
 
-1. Abre `futbol.html` con doble clic en **Chrome o Edge**.
-2. Si el navegador bloquea el archivo local, en la carpeta del proyecto:
+El cuerpo y la luz se cargan como archivos aparte, así que la página se abre por un servidor estático. En la carpeta del proyecto:
 
 ```bash
 python3 -m http.server 8765
 ```
 
-y entra a `http://localhost:8765/futbol.html`.
+y entra a `http://localhost:8765/futbol.html`. El doble clic en `futbol.html` no alcanza: el navegador bloquea la lectura de `assets/modelos/UAL1_Standard.glb` y del HDR cuando la dirección es `file://`.
 
 El simulador de tenis sigue en `index.html`. Desde su cabecera hay un enlace «Fútbol».
 
@@ -23,7 +22,7 @@ A la izquierda, en una barra de un cuarto del ancho, está el movimiento y la li
 
 El número grande flota en el lienzo, siempre de frente, y sale de los huesos del maniquí, no de la curva de prueba. El texto chico dice de qué artículo sale la referencia, cuando la hay. «0,35×» baja la velocidad; la barra de tiempo recorre el gesto a mano. Bajo el menú, una línea dice la toma (por ejemplo «CMU 11_01») o «aproximado» cuando el gesto se armó a mano.
 
-El cuerpo es el maniquí Standard de Quaternius (CC0, `assets/modelos/UAL1_Standard.glb`), gris mate `#BDBDBD`, con las zapatillas un poco más oscuras. En rayos X la misma malla se vuelve vidrio y dentro hay esferas blancas en las articulaciones y cilindros blancos entre ellas, sacados de los huesos `DEF-*`. El segmento que se mide es un tubo rojo #FF3B3B y la articulación activa, una esfera roja. El arco del ángulo es un sector rojo semitransparente que se abre en medio segundo. El suelo es una cuadrícula que se apaga hacia el fondo #111, con sombra de contacto y oclusión suave. No hay bloom. El GLB pesa unos 6,4 MB y el bundle lo trae dentro, así que `futbol.html` sigue abriéndose con doble clic.
+El cuerpo es el maniquí Standard de Quaternius (CC0, `assets/modelos/UAL1_Standard.glb`), gris mate `#BDBDBD`, con las zapatillas un poco más oscuras. En rayos X la misma malla se vuelve vidrio y dentro hay esferas blancas en las articulaciones y cilindros blancos entre ellas, sacados de los huesos `DEF-*`. El segmento que se mide es un tubo rojo #FF3B3B y la articulación activa, una esfera roja. El arco del ángulo es un sector rojo semitransparente que se abre en medio segundo. El suelo es una cuadrícula que se apaga hacia el fondo #111, con sombra de contacto y oclusión suave. No hay bloom. El GLB pesa unos 1,1 MB: solo quedan `Idle_Loop`, `Walk_Loop`, `Jog_Fwd_Loop` y `Sprint_Loop`. El bundle pesa unos 846 KB y pide el GLB y el HDR por su ruta. La cuadrícula se apaga en círculo alrededor del jugador hasta el fondo #111.
 
 «Video al lado» abre un archivo de tu equipo o un enlace directo a un video (no un enlace de YouTube: eso sigue en el modo de tenis). Se sincroniza con t = 0 en el impacto.
 
@@ -59,7 +58,7 @@ No está el analizador de video. Sí está el sitio donde se enchufa:
 
 La marcha, el trote y el sprint son clips del GLB de Quaternius. El pie de apoyo se clava en el suelo y, si aún resbala, un IK de dos eslabones lo acerca al punto clavado.
 
-Siete gestos salen de captura de CMU, retargeteada por delta de cuaterniones en el mundo y horneada. Los dos centros son la misma patada espejada. El saque de banda y los dos cabezazos no tienen toma libre: se arman a mano encima de la marcha y el menú los marca con «aproximado». Créditos en `CREDITS.md`.
+Seis gestos salen de captura de CMU, retargeteada por delta de cuaterniones en el mundo y horneada. Los dos centros son la misma patada espejada. En CMU no hay un pase con el borde interno, ni un saque de banda, ni un cabezazo: esos cuatro se arman sobre el maniquí y el menú los marca como aproximados. La toma 10_04 era un disparo de potencia con el empeine, no un pase con el borde interno, y ya no está en el repo. Créditos en `CREDITS.md`.
 
 El número del lienzo es el del hueso en ese instante. La frase de debajo sigue citando el artículo. No se fuerza la rodilla a 45° ni el balón a 28 m/s: eso era el modelo de prueba, que `motor.js` conserva para `prueba_futbol.mjs` y que ya no dibuja el cuerpo.
 
@@ -67,11 +66,11 @@ El número del lienzo es el del hueso en ese instante. La frase de debajo sigue 
 
 Está detallado en `docs/fuentes_futbol.md` para el modelo de prueba. En el cuerpo que se ve:
 
-- El saque de banda y los dos cabezazos son poses de mano. El saque sostiene el balón sobre la cabeza. El cabezazo lo pone en la frente, con los brazos cerca de la carrera.
+- El pase con el borde interno, el saque de banda y los dos cabezazos son poses armadas. El pase abre la cadera y gira el pie hacia fuera, con el apoyo clavado; la cámara de ese gesto se eleva a 46° para que se vea la cara interna y el balón salir recto. El saque lleva el balón detrás de la cabeza y lo suelta con los dos pies en el suelo. El cabezazo salta, encuentra el balón en la frente y cae con las rodillas flexionadas, sin cruzar las piernas.
 - Los centros son patadas espejadas, no una toma del otro perfil.
-- La velocidad del balón en pantalla es la del pie de la toma (cerca de 9–11 m/s en las patadas), no los 28 m/s de Nunome ni los 25 m/s de Scurr. La cita del artículo se queda en el texto.
+- La velocidad del balón en pantalla ya no sale del pie lento de la toma. En el instante del golpe: pase 14,0 m/s, despeje 28,0, centro natural 20,0, centro cambiado 21,0, remate 28,0, tiro libre 27,0, penal 20,0, saque 15,0, cabezazo defensivo 4,92 y ofensivo 8,30. El texto de cada métrica sigue citando el artículo, aunque la cifra del penal en pantalla (20 m/s) queda por debajo de los 25,15 m/s de Scurr.
 - El maniquí es de juego, no un escaneo. Las manos tienen dedos de maniquí y la cabeza no tiene cara.
-- `09_01` y `35_01` están en el repo y no se reproducen: la marcha usa los loops de Quaternius.
-- El sprint todavía deja unos centímetros de desliz del tobillo en el apoyo. La caminata y el trote quedan más quietos.
+- En el apoyo del sprint, con el tobillo a 19 cm del suelo o menos, el pie se mueve 0,005 cm por fotograma de media y 0,009 cm en el peor fotograma, medido a 30 fotogramas por segundo durante tres segundos.
 - No hay foto de cancha. El fondo es el estudio #111.
-- El bundle pesa unos 11 MB porque el GLB va dentro. En el render por software la página va lenta.
+- El bundle pesa unos 846 KB y el GLB unos 1,1 MB. En el render por software la página va lenta.
+- Si la página se abre en pausa, el primer fotograma espera a que cargue el maniquí y recién entonces planta el gesto. Antes se quedaba la pose del archivo.

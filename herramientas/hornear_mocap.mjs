@@ -41,7 +41,6 @@ const ESCALA = 0.0543;
 const FPS = 30;
 
 const GESTOS = [
-  { id: "pase_interior", archivo: "10_04", contacto: 1.82, espejo: false, loco: "Jog_Fwd_Loop", golpeo: "R" },
   { id: "despeje", archivo: "10_06", contacto: 3.42, espejo: false, loco: "Sprint_Loop", golpeo: "R" },
   { id: "centro_natural", archivo: "10_05", contacto: 2.52, espejo: true, loco: "Jog_Fwd_Loop", golpeo: "L" },
   { id: "centro_cambiado", archivo: "10_03", contacto: 1.15, espejo: true, loco: "Sprint_Loop", golpeo: "L" },
