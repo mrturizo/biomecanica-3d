@@ -1,5 +1,11 @@
 # Cambios
 
+## Fútbol · simulador de diez gestos, aparte del drive
+
+Página `futbol.html` (`src/futbol/` → `futbol.bundle.js`). No entra en el JSON del tenis y no reconstruye `app.bundle.js` ni `video.bundle.js`. La huella md5 de las 96 combinaciones del drive sigue siendo la de `docs/huella_drive_v10.txt`.
+
+Maniquí de plata sobre lienzo negro, uniforme, rayos X, mitad esqueleto, métricas con la fase congelada y la cámara en medio segundo, fantasma de la línea base y video local sincronizado. Los números y lo que quedó aproximado están en `docs/fuentes_futbol.md`. Prueba: `node herramientas/prueba_futbol.mjs`.
+
 ## v1.0 · 06-12-2026 — YouTube en la versión web, sin servidor: captura de pestaña
 
 En GitHub Pages no hay `servidor.py` ni yt-dlp, así que un enlace de YouTube no se podía analizar. Ahora, en el computador:
