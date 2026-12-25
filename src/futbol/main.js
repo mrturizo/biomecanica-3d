@@ -101,7 +101,7 @@ function refrescar(forzarCamara) {
     fant = muestra(otro, Math.max(otro.t0, Math.min(otro.t1, estado.t)));
   }
   escena.setFantasma(fant);
-  if (!estado.playing || estado._gesto !== mov.id) {
+  if (escena.listo() && (!estado.playing || estado._gesto !== mov.id)) {
     escena.ponerTiempo(mov, estado.t);
     estado._gesto = mov.id;
   }
@@ -194,7 +194,9 @@ function sincronizarVideo() {
 function loop(ahora) {
   const dt = Math.min(0.05, (ahora - ultimo) / 1000);
   ultimo = ahora;
-  if (estado.playing && escena.listo()) {
+  if (escena.listo() && estado._gesto !== estado.mov.id) {
+    refrescar(false);
+  } else if (estado.playing && escena.listo()) {
     estado.t = escena.avanzar(estado.mov, dt * estado.vel);
     estado._gesto = estado.mov.id;
     if (estado.t > estado.mov.t1) {
@@ -205,6 +207,14 @@ function loop(ahora) {
   }
   escena.frame(ahora);
   requestAnimationFrame(loop);
+}
+
+function camaraDelGesto() {
+  if (estado.metrica) return;
+  if (estado.mov.id === "pase_interior") escena.setCam(-22, 46, 4.8);
+  else if (estado.mov.id === "saque_banda") escena.setCam(-78, 8, 5.3);
+  else if (estado.mov.id === "cabezazo_defensivo" || estado.mov.id === "cabezazo_ofensivo") escena.setCam(-72, 8, 5.8);
+  else escena.setCam(-68, 8, 7.35);
 }
 
 function aplicarQuery() {
@@ -225,6 +235,7 @@ function aplicarQuery() {
   else {
     estado.playing = q.get("play") !== "0";
     $("play").textContent = estado.playing ? "Pausa" : "Reproducir";
+    camaraDelGesto();
     refrescar(false);
   }
   $("resumen").textContent = (esAproximado(estado.mov.id) ? "Aproximado, no hay mocap libre de este gesto. " : "") + estado.mov.resumen;
@@ -242,6 +253,7 @@ $("mov").addEventListener("change", () => {
   cintas();
   estado.playing = true;
   $("play").textContent = "Pausa";
+  camaraDelGesto();
   refrescar(false);
 });
 $("play").addEventListener("click", () => {
@@ -312,6 +324,8 @@ window.__futbol = {
     escena.frame(performance.now());
   },
   medir(id) { return escena.medir(id); },
+  punto(nombre) { return escena.punto(nombre); },
+  balon() { return escena.balon(); },
 };
 
 aplicarQuery();

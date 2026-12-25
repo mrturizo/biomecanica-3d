@@ -18,7 +18,6 @@ Tomas usadas en el visor:
 
 | Gesto | Toma |
 | --- | --- |
-| Pase con el borde interno | 10_04 |
 | Despeje / balón largo | 10_06 |
 | Remate al arco | 11_01 |
 | Tiro libre | 10_01 |
@@ -26,7 +25,7 @@ Tomas usadas en el visor:
 | Centro, perfil natural | 10_05, espejada |
 | Centro, perfil cambiado | 10_03, espejada |
 
-`09_01` (carrera) y `35_01` (caminar) están en `datos/futbol/cmu/` y no mueven al maniquí: la marcha sale de los clips de Quaternius.
-El saque de banda y los dos cabezazos no tienen una toma libre. Están armados a mano encima de la marcha y el visor los marca como aproximados.
+La marcha sale de los clips de Quaternius. `09_01`, `35_01` y `10_04` ya no están en el repo: las dos primeras no movían al maniquí, y `10_04` es un remate de empeine, no un pase con el borde interno.
+El pase con el borde interno, el saque de banda y los dos cabezazos no tienen una toma libre que encaje. Están armados sobre el maniquí y el visor los marca como aproximados. Se revisaron tomas de CMU de patada, salto y lanzamiento, y ninguna quedó como pase de borde interno, saque de banda o cabezazo.
 
 No hay archivos de Mixamo ni de Bandai.

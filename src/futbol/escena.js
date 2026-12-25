@@ -16,10 +16,11 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CSS2DRenderer, CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
-import bytesCuerpo from "../../assets/modelos/UAL1_Standard.glb";
-import bytesHdr from "../../datos/futbol/studio_small_08_1k.hdr";
 import { RADIO_BALON } from "./motor.js";
 import { crearReproductor } from "./mocap.js";
+
+const RUTA_CUERPO = "assets/modelos/UAL1_Standard.glb";
+const RUTA_HDR = "datos/futbol/studio_small_08_1k.hdr";
 
 const ROJO = 0xff3b3b;
 const Y = new Vector3(0, 1, 0);
@@ -47,9 +48,6 @@ const ESFERAS = [
   "DEF-thighR", "DEF-shinR", "DEF-footR", "DEF-toeR",
 ];
 
-function bufferDe(bytes) {
-  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-}
 function suave(u) {
   const x = Math.min(1, Math.max(0, u));
   return x * x * (3 - 2 * x);
@@ -123,11 +121,12 @@ function colocar(mesh, a, b, radio) {
 }
 
 function rejilla() {
-  const geo = new PlaneGeometry(36, 36);
+  const geo = new PlaneGeometry(28, 28);
   geo.rotateX(-Math.PI / 2);
   const mat = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
+    uniforms: { uCentro: { value: new Vector3() } },
     vertexShader: `
       varying vec3 vW;
       void main() {
@@ -138,14 +137,16 @@ function rejilla() {
     `,
     fragmentShader: `
       varying vec3 vW;
+      uniform vec3 uCentro;
       void main() {
         vec2 p = vW.xz;
-        vec2 g = abs(fract(p * 1.35) - 0.5);
-        float line = 1.0 - smoothstep(0.0, 0.035, min(g.x, g.y));
-        float fade = 1.0 - smoothstep(2.2, 9.2, length(p));
-        float a = line * fade * 0.5;
-        if (a < 0.02) discard;
-        gl_FragColor = vec4(vec3(0.55), a);
+        vec2 g = abs(fract(p * 1.15) - 0.5);
+        float line = 1.0 - smoothstep(0.0, 0.034, min(g.x, g.y));
+        float d = length(p - uCentro.xz);
+        float fade = 1.0 - smoothstep(0.55, 3.15, d);
+        fade *= fade;
+        float a = line * fade * 0.10;
+        gl_FragColor = vec4(vec3(0.20), a);
       }
     `,
   });
@@ -182,7 +183,7 @@ function sector(centro, puntos) {
 export function crearEscena(contenedor) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setPixelRatio(1);
-  renderer.setClearColor(0x111111, 1);
+  renderer.setClearColor(0x313131, 1);
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.shadowMap.enabled = true;
@@ -195,22 +196,26 @@ export function crearEscena(contenedor) {
   contenedor.appendChild(css2d.domElement);
 
   const scene = new Scene();
-  scene.background = new Color(0x111111);
+  scene.background = new Color(0x313131);
   const camara = new PerspectiveCamera(32, 1, 0.08, 80);
   const pmrem = new PMREMGenerator(renderer);
-  const texData = new RGBELoader().parse(bufferDe(bytesHdr));
-  const hdr = new DataTexture(texData.data, texData.width, texData.height);
-  hdr.type = texData.type;
-  hdr.colorSpace = LinearSRGBColorSpace;
-  hdr.minFilter = LinearFilter;
-  hdr.magFilter = LinearFilter;
-  hdr.generateMipmaps = false;
-  hdr.flipY = true;
-  hdr.mapping = EquirectangularReflectionMapping;
-  hdr.needsUpdate = true;
-  scene.environment = pmrem.fromEquirectangular(hdr).texture;
-  hdr.dispose();
-  pmrem.dispose();
+  fetch(RUTA_HDR).then((r) => {
+    if (!r.ok) throw new Error("hdr " + r.status);
+    return r.arrayBuffer();
+  }).then((buf) => {
+    const texData = new RGBELoader().parse(buf);
+    const hdr = new DataTexture(texData.data, texData.width, texData.height);
+    hdr.type = texData.type;
+    hdr.colorSpace = LinearSRGBColorSpace;
+    hdr.minFilter = LinearFilter;
+    hdr.magFilter = LinearFilter;
+    hdr.generateMipmaps = false;
+    hdr.flipY = true;
+    hdr.mapping = EquirectangularReflectionMapping;
+    hdr.needsUpdate = true;
+    scene.environment = pmrem.fromEquirectangular(hdr).texture;
+    hdr.dispose();
+  }).catch((err) => console.error(err));
 
   scene.add(new AmbientLight(0xffffff, 0.46));
   const key = new DirectionalLight(0xffffff, 0.7);
@@ -241,7 +246,8 @@ export function crearEscena(contenedor) {
   suelo.rotation.x = -Math.PI / 2;
   suelo.receiveShadow = true;
   scene.add(suelo);
-  scene.add(rejilla());
+  const sueloRejilla = rejilla();
+  scene.add(sueloRejilla);
   const sombra = new Mesh(new CircleGeometry(0.42, 32), new MeshBasicMaterial({
     map: texturaSombra(), transparent: true, depthWrite: false, opacity: 0.8,
   }));
@@ -317,7 +323,7 @@ export function crearEscena(contenedor) {
   scene.add(arco);
 
   const balon = new Mesh(new SphereGeometry(RADIO_BALON, 36, 24), new MeshStandardMaterial({
-    color: 0xe6e6e6, roughness: 0.62, metalness: 0,
+    color: 0x8c8c8c, roughness: 0.62, metalness: 0,
   }));
   balon.castShadow = true;
   scene.add(balon);
@@ -341,7 +347,7 @@ export function crearEscena(contenedor) {
   const composer = new EffectComposer(renderer, rt);
   composer.addPass(new RenderPass(scene, camara));
   const gtao = new GTAOPass(scene, camara, 480, 270, undefined, undefined, { samples: 4, rings: 2 });
-  gtao.blendIntensity = 0.18;
+  gtao.blendIntensity = 0.08;
   composer.addPass(gtao);
   composer.addPass(new OutputPass());
 
@@ -377,8 +383,17 @@ export function crearEscena(contenedor) {
   }
 
   const loader = new GLTFLoader();
-  loader.parse(bufferDe(bytesCuerpo), "", alCargar, (err) => {
+  fetch(RUTA_CUERPO).then((r) => {
+    if (!r.ok) throw new Error("glb " + r.status);
+    return r.arrayBuffer();
+  }).then((buf) => {
+    loader.parse(buf, "", alCargar, (err) => console.error(err));
+  }).catch((err) => {
     console.error(err);
+    const aviso = document.createElement("p");
+    aviso.textContent = "No se pudo cargar el maniquí. Abre futbol.html desde un servidor local, por ejemplo python3 -m http.server.";
+    aviso.style.cssText = "position:absolute;left:16px;bottom:16px;color:#ddd;font:14px sans-serif";
+    contenedor.appendChild(aviso);
   });
 
   function dibujarEsqueleto() {
@@ -443,7 +458,10 @@ export function crearEscena(contenedor) {
     balon.position.copy(repro.balon);
     sombra.position.x = repro.raiz.x;
     sombra.position.z = repro.raiz.z;
-    focoCuerpo.set(repro.raiz.x, 0.92, repro.raiz.z + 0.15);
+    focoCuerpo.set(repro.raiz.x, 0.92 + repro.raiz.y * 0.28, repro.raiz.z + 0.15);
+    sueloRejilla.position.x = repro.raiz.x;
+    sueloRejilla.position.z = repro.raiz.z;
+    sueloRejilla.material.uniforms.uCentro.value.set(repro.raiz.x, 0, repro.raiz.z);
     key.position.set(repro.raiz.x - 2.4, 5.4, repro.raiz.z + 2.8);
     key.target.position.set(repro.raiz.x, 0.9, repro.raiz.z);
     cara.position.set(repro.raiz.x + 0.4, 2.2, repro.raiz.z + 4.2);
@@ -581,6 +599,15 @@ export function crearEscena(contenedor) {
     foco(met) {
       if (!repro || !met) return focoCuerpo.clone();
       return repro.punto(met.articulacion);
+    },
+    punto(nombre) {
+      if (!repro) return null;
+      const p = nombre === "balon" ? repro.balon : repro.punto(nombre);
+      return p ? { x: p.x, y: p.y, z: p.z } : null;
+    },
+    balon() {
+      if (!repro) return null;
+      return { x: repro.balon.x, y: repro.balon.y, z: repro.balon.z };
     },
     origen: () => (repro ? repro.origen() : ""),
     aproximado: () => (repro ? repro.aproximado() : false),
