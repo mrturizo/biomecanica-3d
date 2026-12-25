@@ -1,5 +1,9 @@
 # Cambios
 
+## Marcha y carrera · curvas articulares en los tres planos
+
+Página `marcha.html` (`src/marcha/` → `marcha.bundle.js`). No entra en el JSON del tenis ni reconstruye `app.bundle.js`. La huella md5 de las 96 combinaciones del drive sigue igual. Demostración con curvas de referencia (Winter / Perry; Novacheck) y modo desde video local con MediaPipe vendorizado. Prueba: `tests/marcha.test.mjs`.
+
 ## Fútbol · simulador de diez gestos, aparte del drive
 
 Página `futbol.html` (`src/futbol/` → `futbol.bundle.js`). No entra en el JSON del tenis y no reconstruye `app.bundle.js` ni `video.bundle.js`. La huella md5 de las 96 combinaciones del drive sigue siendo la de `docs/huella_drive_v10.txt`.

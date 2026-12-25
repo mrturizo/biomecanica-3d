@@ -1,0 +1,40 @@
+/* Módulo de marcha y carrera: estudio oscuro, curvas clínicas. */
+body.marcha { display: grid; grid-template-rows: auto auto 1fr auto; height: 100vh; overflow: hidden; }
+body.marcha header { gap: 8px; }
+body.marcha .modos { display: flex; gap: 4px; margin-left: auto; }
+body.marcha .modos button.activa, body.marcha .planos button.activa { background: #2a4180; border-color: #5b7bd0; }
+#avisoMarcha { background: #3a2a05; color: #ffe08a; border-bottom: 1px solid #a07a1a; padding: 6px 12px; font-size: 12.5px; line-height: 1.35; }
+.mMain { display: grid; grid-template-columns: minmax(320px, 42%) 1fr; min-height: 0; }
+.mVisorCol { position: relative; min-height: 0; background: #081226; }
+#vista3d { position: absolute; inset: 0; }
+#vista3d canvas { display: block; width: 100%; height: 100%; }
+#sobreVisor { position: absolute; top: 10px; right: 10px; left: auto; transform: none; text-align: right; pointer-events: none; max-width: 46%; z-index: 1; }
+#lblFase { display: inline-block; padding: 3px 14px; border-radius: 14px; color: #0b1630; font-weight: 700; background: #e4f53b; }
+#lblFuente { display: none; }
+.panelLado { position: absolute; left: 10px; top: 10px; width: 248px; background: rgba(13,26,56,.9); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+body.marcha input[type=number], body.marcha input[type=file] { background: #16264d; color: var(--texto); border: 1px solid var(--borde); border-radius: 6px; padding: 3px 6px; }
+.panelLado label { display: flex; flex-direction: column; gap: 3px; color: var(--texto); font-size: 12.5px; }
+.panelLado .fila { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+.panelLado input[type=number] { width: 64px; }
+#cajaVideo { position: absolute; right: 10px; bottom: 10px; width: 220px; background: #000; border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; z-index: 2; }
+#cajaVideo video { width: 100%; display: block; }
+.mGrafCol { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-left: 1px solid var(--borde); }
+.planos { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid var(--borde); }
+.barraGraf { display: flex; gap: 10px; align-items: center; padding: 6px 10px; }
+.avisoPrec { margin: 0 10px 6px; background: #3a2a05; color: #ffe08a; border: 1px solid #a07a1a; border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+#graficas { overflow: auto; padding: 4px 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+#graficas.tres { display: grid; grid-template-columns: 1fr 1fr; }
+.graf { border: 1px solid var(--borde); border-radius: 8px; background: #0d1a38; padding: 6px 8px 4px; }
+.graf header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.graf header b { color: #e8eefc; }
+.graf .conv { color: var(--tenue); font-size: 11px; }
+.graf svg { width: 100%; height: auto; display: block; }
+.graf footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--tenue); }
+.graf .ahora { color: var(--acento); font-weight: 700; font-variant-numeric: tabular-nums; }
+button.principal { background: #e4f53b; color: #10203f; font-weight: 600; }
+@media (max-width: 1100px) {
+  body.marcha { height: auto; overflow: auto; }
+  .mMain { grid-template-columns: 1fr; grid-template-rows: 58vh auto; }
+  .mGrafCol { border-left: 0; border-top: 1px solid var(--borde); }
+  #graficas.tres { grid-template-columns: 1fr; }
+}

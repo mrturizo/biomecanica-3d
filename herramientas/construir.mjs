@@ -18,5 +18,8 @@ await build({ entryPoints: ["src/desde_video.js"], bundle: true, format: "iife",
 // prototipo multiángulo: multiangulo.html → multiangulo.bundle.js
 await build({ entryPoints: ["src/multiangulo_app.js"], bundle: true, format: "iife", minify: true, sourcemap: false, outfile: "multiangulo.bundle.js", target: "es2020", legalComments: "eof" });
 console.log("ok: multiangulo.bundle.js", (fs.statSync("multiangulo.bundle.js").size / 1024).toFixed(0), "KB");
+// marcha y carrera: marcha.html → marcha.bundle.js (MediaPipe se carga aparte, vendor/)
+await build({ entryPoints: ["src/marcha/app.js"], bundle: true, format: "iife", minify: true, sourcemap: false, outfile: "marcha.bundle.js", target: "es2020", legalComments: "eof" });
+console.log("ok: marcha.bundle.js", (fs.statSync("marcha.bundle.js").size / 1024).toFixed(0), "KB");
 console.log("ok: video.bundle.js", (fs.statSync("video.bundle.js").size / 1024).toFixed(0), "KB");
 console.log("ok: app.bundle.js", (fs.statSync("app.bundle.js").size / 1024).toFixed(0), "KB · datos", (fs.statSync("datos/datos_embebidos.js").size / 1024).toFixed(0), "KB");

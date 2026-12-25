@@ -37,6 +37,10 @@ Todo funciona **sin internet** y sin instalar nada. Nada se publicó ni se despl
 2. Abre `index.html` con doble clic en **Chrome o Edge** (golpes con fuente). Para el modo «Desde video» usa
    `iniciar_windows.bat` (ver «Desde video (v1.0)» al final).
 
+## Marcha y carrera
+
+`marcha.html` es el módulo de locomoción: marcha normal y carrera, con curvas articulares en los tres planos y énfasis en el sagital de la marcha. El modo demostración arranca solo, con curvas de referencia (Winter / Perry; Novacheck) y un maniquí sincronizado. El modo «Desde video» abre un MP4 o WebM local, detecta la pose con el MediaPipe ya vendorizado y superpone los ángulos medidos sobre las bandas normativas. Todo corre en el navegador. Detalle: [docs/MARCHA.md](docs/MARCHA.md). Prueba: `node --test tests/marcha.test.mjs`.
+
 ## Fútbol
 
 `futbol.html` es el simulador de los diez gestos de fútbol (pase, despeje, centros, saque de banda, remate, tiro libre, penal y los dos cabeceos). Se abre igual: doble clic en Chrome o Edge, o `python3 -m http.server` en la carpeta. No usa el motor del drive: la huella de las 96 combinaciones no cambia. Cómo está armado, qué número es de un artículo y qué quedó aproximado: [docs/FUTBOL.md](docs/FUTBOL.md) y [docs/fuentes_futbol.md](docs/fuentes_futbol.md).
