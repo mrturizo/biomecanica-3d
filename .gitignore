@@ -2,3 +2,4 @@ node_modules/
 __pycache__/
 *.pyc
 bio3d_videos_*/
+_prueba_cg/

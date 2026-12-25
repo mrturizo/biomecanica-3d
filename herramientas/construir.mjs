@@ -15,5 +15,8 @@ fs.writeFileSync("datos/datos_embebidos.js", "// GENERADO por herramientas/const
 await build({ entryPoints: ["src/main.js"], bundle: true, format: "iife", minify: true, sourcemap: false, outfile: "app.bundle.js", target: "es2020", legalComments: "eof" });
 // v1.0: página «Desde video» (desde_video.html → video.bundle.js). MediaPipe se carga aparte (vendor/), no va en el bundle.
 await build({ entryPoints: ["src/desde_video.js"], bundle: true, format: "iife", minify: true, sourcemap: false, outfile: "video.bundle.js", target: "es2020", legalComments: "eof" });
+// prototipo multiángulo: multiangulo.html → multiangulo.bundle.js
+await build({ entryPoints: ["src/multiangulo_app.js"], bundle: true, format: "iife", minify: true, sourcemap: false, outfile: "multiangulo.bundle.js", target: "es2020", legalComments: "eof" });
+console.log("ok: multiangulo.bundle.js", (fs.statSync("multiangulo.bundle.js").size / 1024).toFixed(0), "KB");
 console.log("ok: video.bundle.js", (fs.statSync("video.bundle.js").size / 1024).toFixed(0), "KB");
 console.log("ok: app.bundle.js", (fs.statSync("app.bundle.js").size / 1024).toFixed(0), "KB · datos", (fs.statSync("datos/datos_embebidos.js").size / 1024).toFixed(0), "KB");
