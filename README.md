@@ -409,8 +409,10 @@ En https://mrturizo.github.io/biomecanica-3d/ no existe el servidor ni yt-dlp. E
 4. En el paso 2 elige desde dónde se ve al jugador. **Iniciar captura**, deja pasar el golpe y pulsa **Detener**.
 
 Mientras grabas, MediaPipe marca la pose en vivo. Al detener, el recorte queda como clip en el navegador (no se sube a ningún
-lado) y el modelo 3D repite ese movimiento, igual que con un archivo. **Bajar** con yt-dlp solo aparece si abriste la app con
-`iniciar_windows.bat` o `iniciar_mac_linux.sh`. **Archivo local…** sigue aparte.
+lado) y el modelo 3D repite ese movimiento, igual que con un archivo. **Bajar** usa yt-dlp si abriste la app con
+`iniciar_windows.bat` o `iniciar_mac_linux.sh`, o el servicio de YouTube de tenis-vision si pegaste su URL en el panel
+(túnel `trycloudflare.com`, `localhost` o `127.0.0.1`). La captura de pestaña sigue al lado, en el mismo paso 1.
+**Archivo local…** sigue aparte.
 
 En el celular el navegador casi nunca deja compartir la pestaña. La página lo detecta y explica la alternativa: graba el golpe
 con la grabación de pantalla (en Android, la del sistema; en el iPhone, el Centro de control) o guarda el video, y súbelo con
@@ -447,6 +449,27 @@ Detalles en `docs/prueba_desde_video_v10_*.json` y `docs/prueba_retarget_v10.txt
 - Ida y vuelta con poses del propio modelo (drive, revés a dos manos, saque × 3 cámaras × zurdo): mediana < 1 cm.
 - **No probado**: Windows real (el .bat se escribió y revisó pero no se ejecutó en Windows), GPU real, Instagram con cuenta.
   En el box la detección va a ~1–2 cuadros/s (GPU por software); en un PC con GPU debería ir más rápido (no medido).
+
+### Enlaces cuando no está el servidor local
+
+El servicio corre en el PC, publicado con un túnel de Cloudflare cuya URL cambia en cada arranque. `iniciar.bat` de tenis-vision abre esta página con `?api=https://….trycloudflare.com`. Esa dirección se guarda en el navegador y sale de la barra. El token no va en la dirección: se escribe en el campo del panel; si aun así llega `?token=`, se guarda y se borra igual.
+
+Solo se aceptan `https://<subdominio>.trycloudflare.com`, `http://localhost` y `http://127.0.0.1`, con cualquier puerto. Otra dirección se rechaza y no se guarda.
+
+`src/youtube_panel.js` decide de dónde bajar el enlace, en este orden:
+
+1. `/api/health` en el mismo sitio (4 s). Si responde `{"ok": true}`, el video se pide ahí.
+2. Si la página la abrió `servidor.py`, el servidor local de siempre: `GET api/estado` y, al bajar, `GET api/descargar?url=` y `GET api/trabajo?id=`.
+3. La URL guardada (la de `?api=` o la pegada en el panel). La espera es de 8 s.
+4. Si no hay servicio, el aviso lo dice y sigue valiendo «Archivo local».
+
+`YOUTUBE_API_REMOTA` queda vacía: no hace falta una URL fija. `window.BIO3D_YOUTUBE` sigue siendo opcional y pasa por el mismo filtro.
+
+Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió. El cliente lo reenvía solo, como máximo 2 veces, y después explica el fallo. Un 503 —servicio apagado o cuota del día agotada— se muestra tal cual y sugiere «Archivo local», sin probar otro backend.
+
+El token es opcional: si `tokenHeader` es `Authorization` y el valor no trae esquema, se envía `Bearer …`.
+
+Prueba del cliente: `npm test` (incluye `tests/youtube_cliente.test.mjs` y `tests/multiangulo.test.mjs`).
 
 Para desarrollo: `node herramientas/construir.mjs` (genera también `video.bundle.js`), `node herramientas/prueba_retarget_v10.mjs`,
 `python3 herramientas/prueba_desde_video_v10.py enlace URL INI FIN CAMARA NOMBRE` (o `archivo RUTA …`, `instagram URL`),

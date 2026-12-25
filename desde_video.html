@@ -21,25 +21,41 @@
 <main class="dvMain">
   <aside id="dvPanel">
     <h3>1 · Video</h3>
-    <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube" inputmode="url" autocomplete="off"><button id="dvBajar" hidden>Bajar</button><button type="button" id="dvAbrir">Abrir en otra pestaña</button></div>
-    <div id="dvCaptura">
-      <ol class="guia" id="dvGuia">
-        <li>Pega el enlace de YouTube y pulsa <b>Abrir en otra pestaña</b>. Dale a play.</li>
-        <li><b>Compartir pestaña</b> y elige esa pestaña (no esta).</li>
-        <li>Arrastra el recuadro amarillo hasta dejar solo el video.</li>
-        <li><b>Iniciar captura</b>, deja pasar el golpe y pulsa <b>Detener</b>. En el paso 2 elige desde dónde se ve al jugador.</li>
-      </ol>
-      <div class="fila">
-        <button type="button" id="dvCompartir">Compartir pestaña</button>
-        <button type="button" id="dvIniciarCap" disabled>Iniciar captura</button>
-        <button type="button" id="dvDetenerCap" disabled>Detener</button>
+    <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube" inputmode="url" autocomplete="off"></div>
+    <div class="fila"><button id="dvBajar">Bajar</button><button type="button" id="dvAbrir">Abrir en otra pestaña</button></div>
+    <!-- Cliente del servicio de YouTube (mrturizo/tenis-vision). La captura de pestaña vive en #dvFuenteAlterna. -->
+    <div id="dvYoutubeApi">
+      <div class="fila" id="dvYtApiFila">
+        <input id="dvYtApi" type="url" placeholder="https://….trycloudflare.com" autocomplete="off" spellcheck="false" title="URL del servicio de YouTube">
       </div>
-      <div class="fila"><button type="button" id="dvRecorteTodo" disabled>Recorte completo</button></div>
-      <p id="dvEstadoCap" class="nota">Nada se descarga ni se sube: la pose se detecta aquí y el clip se queda en el navegador.</p>
-      <p id="dvNotaAndroid" class="nota" hidden>Si compartir la pantalla no aparece o falla, graba el golpe con la grabación de pantalla de Android y súbelo con «Archivo local…».</p>
+      <div class="fila">
+        <input id="dvYtToken" type="password" placeholder="Token, si lo pide" autocomplete="off" spellcheck="false" title="Token del servicio. No se escribe en la barra de direcciones.">
+        <button type="button" id="dvYtApiUsar">Usar</button>
+        <button type="button" id="dvYtApiBorrar">Borrar</button>
+      </div>
+      <p id="dvYtEstado" class="nota" role="status"></p>
+      <progress id="dvYtProgreso" max="100" value="0" hidden></progress>
     </div>
-    <div id="dvAlternativa" hidden>
-      <p id="dvTextoAlternativa"></p>
+    <div id="dvFuenteAlterna">
+      <div id="dvCaptura">
+        <ol class="guia" id="dvGuia">
+          <li>Pega el enlace de YouTube y pulsa <b>Abrir en otra pestaña</b>. Dale a play.</li>
+          <li><b>Compartir pestaña</b> y elige esa pestaña (no esta).</li>
+          <li>Arrastra el recuadro amarillo hasta dejar solo el video.</li>
+          <li><b>Iniciar captura</b>, deja pasar el golpe y pulsa <b>Detener</b>. En el paso 2 elige desde dónde se ve al jugador.</li>
+        </ol>
+        <div class="fila">
+          <button type="button" id="dvCompartir">Compartir pestaña</button>
+          <button type="button" id="dvIniciarCap" disabled>Iniciar captura</button>
+          <button type="button" id="dvDetenerCap" disabled>Detener</button>
+        </div>
+        <div class="fila"><button type="button" id="dvRecorteTodo" disabled>Recorte completo</button></div>
+        <p id="dvEstadoCap" class="nota">Nada se descarga ni se sube: la pose se detecta aquí y el clip se queda en el navegador.</p>
+        <p id="dvNotaAndroid" class="nota" hidden>Si compartir la pantalla no aparece o falla, graba el golpe con la grabación de pantalla de Android y súbelo con «Archivo local…».</p>
+      </div>
+      <div id="dvAlternativa" hidden>
+        <p id="dvTextoAlternativa"></p>
+      </div>
     </div>
     <div class="fila">
       <label class="boton" title="Un video de tu equipo o de la galería: no se sube a ningún lado">Archivo local…<input type="file" id="dvArchivo" accept="video/*" hidden></label>
@@ -99,5 +115,6 @@
   <span id="dvLblTiempo">t = —</span>
 </footer>
 <script src="video.bundle.js"></script>
+<script type="module" src="src/youtube_panel.js"></script>
 </body>
 </html>
