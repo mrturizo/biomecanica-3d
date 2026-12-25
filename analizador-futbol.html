@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomecánica 3D · Analizador de fútbol</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/futbol.css">
+<link rel="stylesheet" href="css/analizador-futbol.css">
+</head>
+<body class="af">
+<header class="afHead">
+  <div class="marca">FITWISE <span>estudio personal · analizador de fútbol</span></div>
+  <a class="volver" href="futbol.html">← Simulador 3D</a>
+</header>
+<p class="avisoPag">Pose aproximada con una sola cámara (MediaPipe). Los ángulos son 2D en la imagen. La velocidad en m/s es una estimación con la altura declarada, sin calibrar la cancha. El video no sale de este navegador.</p>
+
+<main class="afMain">
+  <aside class="afPanel">
+    <h2>1 · Entrada</h2>
+    <section class="bloque">
+      <h3>Capturar pestaña de YouTube</h3>
+      <ol class="guia">
+        <li>Abre YouTube en otra pestaña, ponlo en buena calidad y dale Play mientras grabas.</li>
+        <li>Pulsa <b>Compartir pestaña</b> y elige esa pestaña (no esta).</li>
+        <li><b>Grabar jugada</b> (máx. 30 s) y luego <b>Detener y analizar</b>.</li>
+      </ol>
+      <p id="avisoCaptura" class="nota alerta" hidden></p>
+      <div class="fila">
+        <button type="button" id="btnCompartir" class="principal">Compartir pestaña</button>
+      </div>
+      <div class="fila">
+        <button type="button" id="btnGrabar" disabled>Grabar jugada</button>
+        <button type="button" id="btnDetenerCap" disabled>Detener y analizar</button>
+      </div>
+      <p id="cronometro" class="crono" hidden>0,0 s</p>
+    </section>
+
+    <section class="bloque">
+      <h3>Subir archivo de video</h3>
+      <div id="zonaDrop" class="drop">
+        <p>Arrastra un archivo <b>.mp4</b>, <b>.mov</b> o <b>.webm</b></p>
+        <label class="fileBtn">Elegir archivo…<input id="arch" type="file" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm" hidden></label>
+      </div>
+      <div class="fila recorte">
+        <label>Inicio <input id="ini" type="number" min="0" step="0.05" value="0"> s</label>
+        <label>Fin <input id="fin" type="number" min="0" step="0.05" value="0"> s</label>
+      </div>
+      <p class="nota">Recorte opcional. Tope de análisis: 45 s.</p>
+    </section>
+
+    <section class="bloque">
+      <button type="button" id="btnDemo" class="principal ancho">Probar con clip de demostración</button>
+      <p class="nota">Genera al vuelo una silueta que patea, para recorrer el flujo sin YouTube.</p>
+    </section>
+
+    <h2>2 · Pose y gesto</h2>
+    <label class="campo">Gesto
+      <select id="gesto"></select>
+    </label>
+    <label class="campo">Modelo
+      <select id="modelo">
+        <option value="lite" selected>pose_landmarker_lite (rápido)</option>
+        <option value="full">pose_landmarker_full (más preciso)</option>
+      </select>
+    </label>
+    <div class="fila">
+      <label class="campo">Cuadros/s
+        <select id="fps">
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="22" selected>22</option>
+          <option value="24">24</option>
+          <option value="30">30</option>
+        </select>
+      </label>
+      <label class="campo">Altura (m)
+        <input id="altura" type="number" min="1.2" max="2.2" step="0.01" value="1.75">
+      </label>
+    </div>
+    <p class="nota">La altura solo escala px → m de forma aproximada.</p>
+    <div class="fila">
+      <button type="button" id="btnAnalizar" class="principal" disabled>Analizar</button>
+      <button type="button" id="btnCancelar" hidden>Cancelar</button>
+    </div>
+    <progress id="barraCarga" max="1" value="0" hidden></progress>
+    <p id="txtCarga" class="nota"></p>
+    <progress id="barraAnalisis" max="1" value="0" hidden></progress>
+    <p id="txtAnalisis" class="nota"></p>
+    <p id="estado" class="estado" role="status">Sin video. Comparte una pestaña, sube un archivo o prueba el clip demo.</p>
+    <p id="infoVideo" class="nota"></p>
+
+    <h2>3 · Exportar</h2>
+    <div class="fila">
+      <button type="button" id="btnCsv" disabled>CSV</button>
+      <button type="button" id="btnJson" disabled>JSON</button>
+    </div>
+  </aside>
+
+  <section class="afVista">
+    <div id="escena" class="escenaAf">
+      <video id="video" playsinline muted preload="auto"></video>
+      <canvas id="overlay"></canvas>
+      <div id="lectura" class="lecturaAf" hidden>
+        <small>Vel. pie golpeo</small>
+        <div><span id="lecVel">—</span> <em>px/s</em></div>
+        <small>Rodilla der.</small>
+        <div id="lecAng">—</div>
+      </div>
+    </div>
+    <div class="controles">
+      <button type="button" id="btnPlay" disabled>Play</button>
+      <button type="button" id="btnMenos" title="Cuadro anterior (←)">−1</button>
+      <button type="button" id="btnMas" title="Cuadro siguiente (→)">+1</button>
+      <button type="button" data-vel="0.25">0,25×</button>
+      <button type="button" data-vel="0.5">0,5×</button>
+      <button type="button" data-vel="1" class="activa">1×</button>
+      <span id="tAhora">0,00 s</span>
+    </div>
+    <input id="barraTiempo" type="range" min="0" max="0" value="0">
+    <div class="capasAf">
+      <button type="button" data-capa="esqueleto" class="activa">Esqueleto</button>
+      <button type="button" data-capa="angulos" class="activa">Ángulos</button>
+      <button type="button" data-capa="trayectoria" class="activa">Trayectoria del pie</button>
+    </div>
+    <p class="atajos">Atajos: Espacio play/pausa · ← → cuadro a cuadro</p>
+
+    <div id="panelResultado" hidden>
+      <div id="tarjetas" class="tarjetas"></div>
+      <div class="grafCaja">
+        <h3>Ángulos de rodilla, cadera y tronco</h3>
+        <canvas id="gAngulos"></canvas>
+      </div>
+      <div class="grafCaja">
+        <h3>Velocidad del pie de golpeo</h3>
+        <canvas id="gVel"></canvas>
+      </div>
+      <p class="nota">Clic en un gráfico salta a ese cuadro. m/s ×100 solo para ver la curva en la misma escala.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/analizador-futbol/app.js"></script>
+</body>
+</html>
