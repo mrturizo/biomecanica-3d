@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomecánica 3D · Marcha y carrera</title>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/marcha.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="marcha">
+<header>
+  <div class="marca">Biomecánica 3D <span>· marcha y carrera</span></div>
+  <a class="boton" href="index.html">Tenis</a>
+  <a class="boton" href="futbol.html">Fútbol</a>
+  <a class="boton" href="multiangulo.html">Multiángulo</a>
+  <a class="boton" href="desde_video.html">Desde video</a>
+  <div class="modos">
+    <button type="button" id="btnModoDemo" class="activa">Demostración</button>
+    <button type="button" id="btnModoVideo">Desde video</button>
+  </div>
+</header>
+<div id="avisoMarcha"><b>Módulo docente.</b> Las curvas de demostración son de referencia (Winter / Perry en marcha; Novacheck en carrera), no una norma de tu laboratorio. El modo video usa MediaPipe en tu equipo: la pose es aproximada y una sola cámara no sustituye un análisis 3D.</div>
+<main class="mMain">
+  <section class="mVisorCol">
+    <div id="vista3d"></div>
+    <div id="sobreVisor">
+      <div id="lblFase">Contacto inicial · 0 %</div>
+      <div id="lblFuente" class="nota"></div>
+    </div>
+    <div id="cajaVideo" hidden>
+      <video id="vidMarcha" playsinline muted preload="auto"></video>
+    </div>
+    <div id="panelDemo" class="panelLado">
+      <label>Movimiento
+        <select id="selMov">
+          <option value="marcha" selected>Marcha normal</option>
+          <option value="carrera">Carrera</option>
+        </select>
+      </label>
+      <p class="nota">Al cargar se muestra la referencia sagital, sin subir nada. Pulsa Play para animar el ciclo.</p>
+    </div>
+    <div id="panelVideo" class="panelLado" hidden>
+      <label class="boton">Abrir MP4 / WebM…<input type="file" id="archVideo" accept="video/mp4,video/webm,video/*" hidden></label>
+      <label>Plano de la cámara
+        <select id="selCamara">
+          <option value="sagital_derecha">Sagital derecha</option>
+          <option value="sagital_izquierda">Sagital izquierda</option>
+          <option value="frontal_anterior">Frontal anterior</option>
+          <option value="frontal_posterior">Frontal posterior</option>
+          <option value="transversal">Transversal / superior</option>
+        </select>
+      </label>
+      <label>Movimiento
+        <select id="selMovVideo">
+          <option value="marcha" selected>Marcha</option>
+          <option value="carrera">Carrera</option>
+        </select>
+      </label>
+      <label>Cuadros/s <select id="selFps"><option>15</option><option selected>30</option><option>60</option></select></label>
+      <button type="button" id="btnAnalizar" class="principal" disabled>Detectar pose y ciclos</button>
+      <progress id="progVideo" max="1" value="0" hidden></progress>
+      <p id="estadoVideo" class="nota">El video no sale de este navegador.</p>
+      <label><input type="checkbox" id="chkManual"> Recorte manual del ciclo (índice de cuadro)</label>
+      <div class="fila">
+        <label>Inicio <input type="number" id="manIni" min="0" value="0"></label>
+        <label>Fin <input type="number" id="manFin" min="1" value="30"></label>
+        <button type="button" id="btnReanalizar">Aplicar recorte</button>
+      </div>
+    </div>
+  </section>
+  <section class="mGrafCol">
+    <nav class="planos">
+      <button type="button" data-plano="sagital" class="activa">Plano sagital (principal)</button>
+      <button type="button" data-plano="frontal">Plano frontal</button>
+      <button type="button" data-plano="transversal">Plano transversal</button>
+      <button type="button" data-plano="tres">Los 3 planos</button>
+    </nav>
+    <div class="barraGraf">
+      <label><input type="checkbox" id="chkBanda" checked> Banda normativa ±1 DE</label>
+      <button type="button" id="btnCsv">Exportar CSV</button>
+    </div>
+    <p id="avisoPrecision" class="avisoPrec" hidden></p>
+    <div id="graficas"></div>
+  </section>
+</main>
+<footer>
+  <div id="pistaFases"></div>
+  <input type="range" id="barra" min="0" max="100" step="0.1" value="0">
+  <div class="controles">
+    <button type="button" id="btnPlay" class="play">▶ Play</button>
+    <label>Velocidad
+      <select id="selVel">
+        <option value="0.25">0,25×</option>
+        <option value="0.5" selected>0,5×</option>
+        <option value="1">1×</option>
+      </select>
+    </label>
+    <span id="lblTiempo"></span>
+  </div>
+</footer>
+<script src="marcha.bundle.js"></script>
+</body>
+</html>
