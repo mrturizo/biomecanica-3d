@@ -223,18 +223,23 @@ function borrarCampos() {
 
 function habilitarBoton() {
   const boton = $("#dvBajar");
-  if (boton && !ocupado) boton.disabled = false;
+  if (!boton || ocupado) return;
+  // revisarServidor() oculta Bajar en la versión web; el cliente remoto y la captura de pestaña conviven.
+  boton.hidden = false;
+  boton.disabled = false;
 }
 
 function vigilarBoton() {
   const boton = $("#dvBajar");
   if (!boton || boton.dataset.ytVigilado) return;
   boton.dataset.ytVigilado = "1";
-  // revisarServidor() apaga el botón si no hay yt-dlp local; el cliente remoto igual tiene que poder pulsarse.
+  // revisarServidor() apaga u oculta el botón si no hay yt-dlp local; el cliente remoto igual tiene que poder pulsarse.
   const obs = new MutationObserver(() => {
-    if (!ocupado && boton.disabled) boton.disabled = false;
+    if (ocupado) return;
+    if (boton.hidden) boton.hidden = false;
+    if (boton.disabled) boton.disabled = false;
   });
-  obs.observe(boton, { attributes: true, attributeFilter: ["disabled"] });
+  obs.observe(boton, { attributes: true, attributeFilter: ["disabled", "hidden"] });
   habilitarBoton();
 }
 

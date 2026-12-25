@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BIO3D Captura Simulada</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+</style>
+</head>
+<body>
+<video id="v" src="../datos/video/evd_derecha_ejemplo.webm" muted playsinline autoplay loop></video>
+<script>
+const v = document.getElementById("v");
+const play = () => { v.play().catch(() => {}); };
+v.addEventListener("loadedmetadata", () => { try { v.currentTime = 2.2; } catch (e) { play(); } });
+v.addEventListener("seeked", play);
+document.addEventListener("visibilitychange", play);
+setInterval(play, 400);
+</script>
+</body>
+</html>

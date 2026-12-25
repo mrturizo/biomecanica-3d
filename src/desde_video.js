@@ -1,4 +1,5 @@
-// v1.0 · modo «Desde video»: un video (enlace de YouTube/Instagram bajado por el servidor local, o archivo local) → MediaPipe Pose
+// v1.0 · modo «Desde video»: un video (enlace bajado con yt-dlp en el servidor local, archivo local, o captura de
+// pestaña en la versión web) → MediaPipe Pose
 // (worldLandmarks 3D) → retargeting a los grados de libertad del simulador → maniquí, anatomía y jugador vestido, lado a lado con el
 // video. TODO ES APROXIMADO (pose monocular); ver el aviso de la página y src/retarget.js.
 import * as THREE from "three";
@@ -8,6 +9,7 @@ import { Jugador } from "./jugador.js";
 import { HUESOS, MP } from "./esqueleto.js";
 import { EJEMPLO } from "./video.js";
 import { retargetear, poseEn, puntosEnModelo, candidatosGolpe } from "./retarget.js";
+import { entornoCaptura, enlaceYouTube, abrirEnPestana, mensajeErrorMedios, crearRecorte, marcoVideo, dibujarEsqueleto, crearGrabador } from "./captura_pestana.js";
 
 const $ = (s) => document.querySelector(s);
 const fmt = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "—");
@@ -17,9 +19,9 @@ const CDN = { lib: `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER_M
 const LOCAL = { lib: "vendor/tasks-vision/vision_bundle.mjs", wasm: "vendor/tasks-vision/wasm", modelo: "modelos/pose_landmarker_full.task" };
 const CONEX_2D = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28], [27, 29], [29, 31], [27, 31], [28, 30], [30, 32], [28, 32], [16, 20], [16, 18], [18, 20], [15, 19], [15, 17], [17, 19]];
 
-const st = { servidor: false, ytdlp: null, video: null, origen: null, crudo: null, anim: null, play: false, golpes: [], pose: null, anatomia: null, jugador: null };
+const st = { servidor: false, ytdlp: null, video: null, origen: null, crudo: null, anim: null, play: false, golpes: [], pose: null, anatomia: null, jugador: null, grabando: false, muestrasPose: 0, intentosPose: 0, cuadrosCap: [], errorCaptura: null, entorno: null, grabador: null, recorte: null, urlCaptura: null, youtubeId: null };
 let E, lineasPuntos;
-window.__dv = { st, listo: false };
+window.__dv = { st, listo: false, estadoCaptura, dofEn, movimiento };
 
 async function iniciar() {
   E = new Escena($("#vista3d")); window.__dv.E = E; window.__dv.centroModelo = () => centroModelo();
@@ -37,7 +39,7 @@ async function iniciar() {
   aplicarCapas();
   const q = new URLSearchParams(location.search);
   if (q.get("ejemplo")) await cargarEjemplo();
-  if (q.get("enlace")) { $("#dvEnlace").value = q.get("enlace"); await bajarEnlace(); }
+  if (q.get("enlace")) { $("#dvEnlace").value = q.get("enlace"); if (st.servidor) await bajarEnlace(); else $("#dvEstadoCap").textContent = "Enlace listo. Pulsa «Abrir en otra pestaña» y, cuando se vea el video, «Compartir pestaña»."; }
   if (st.video?.src && !(st.video.readyState >= 1)) await new Promise((ok) => st.video.addEventListener("loadedmetadata", () => setTimeout(ok, 0), { once: true })); // que «loadedmetadata» no pise ini/fin de la URL
   for (const [k, id] of [["camara", "#dvCamara"], ["fps", "#dvFps"], ["ini", "#dvIni"], ["fin", "#dvFin"]]) if (q.get(k)) $(id).value = q.get(k);
   if (q.get("zurdo")) $("#dvZurdo").checked = true;
@@ -71,11 +73,49 @@ function verVista(nombre, animar = true) {
   paso();
 }
 
+const LEGAL_PAGINA = "En esta página el enlace de YouTube no se baja: se abre en otra pestaña y compartes esa pestaña. Uso personal: respeta los términos de YouTube y los derechos del autor; no publiques el video ni el resultado sin permiso.";
+const LEGAL_SERVIDOR = "Los enlaces se bajan con yt-dlp a una carpeta temporal de tu computador (≤720p, sin audio) y se borran al cerrar la ventana del servidor. Uso personal: respeta los términos de YouTube/Instagram y los derechos del autor; no publiques el video ni el resultado sin permiso. Instagram suele pedir sesión: si falla, guarda el video y usa «Archivo local». También puedes capturar la pestaña sin bajar el video.";
+
+function textoAlternativa(e) {
+  if (!e.seguro) return "Para compartir la pestaña la página tiene que abrirse por https o con el servidor local. Con doble clic usa «Archivo local…».";
+  if (e.ios) return "<b>En el iPhone no se puede compartir la pestaña</b> desde el navegador. Abre YouTube, graba el golpe con la grabación de pantalla del Centro de control (o guarda el video) y pulsa <b>Archivo local…</b> para elegirlo en Fotos.";
+  if (!e.api) return "<b>Este navegador no puede compartir la pestaña.</b> Abre YouTube y, si el teléfono lo permite, graba la pantalla (en Android, la grabación de pantalla del sistema). Luego pulsa <b>Archivo local…</b> y elige el clip en la galería. También vale un video que ya tengas guardado.";
+  return "";
+}
+
+function aplicarEntorno() {
+  const e = entornoCaptura();
+  st.entorno = e;
+  const alt = textoAlternativa(e);
+  const muestra = e.seguro && e.api && !e.ios;
+  const cap = $("#dvCaptura"), altBox = $("#dvAlternativa");
+  if (cap) cap.hidden = !muestra;
+  if (altBox) { altBox.hidden = !alt; if (alt) $("#dvTextoAlternativa").innerHTML = alt; }
+  const nota = $("#dvNotaAndroid");
+  if (nota) nota.hidden = !(muestra && e.android);
+  const abrir = $("#dvAbrir");
+  if (abrir) abrir.hidden = !muestra;
+}
+
 async function revisarServidor() {
-  if (!location.protocol.startsWith("http")) { $("#dvServidor").textContent = "Abierto con doble clic (file://): sin enlaces; el detector se baja de internet. Mejor abre iniciar_windows.bat."; return; }
+  aplicarEntorno();
+  if (!location.protocol.startsWith("http")) {
+    $("#dvServidor").textContent = "Abierto con doble clic (file://): sin enlaces ni captura de pestaña. Usa «Archivo local» o abre la versión web.";
+    $("#dvBajar").hidden = true;
+    $("#dvLegal").textContent = "Con doble clic solo se abren archivos de tu equipo. La captura de pestaña necesita https (GitHub Pages) o el servidor local.";
+    return;
+  }
   try { const r = await (await fetch("api/estado")).json(); st.servidor = !!r.servidor; st.ytdlp = r.ytdlp; } catch { st.servidor = false; }
-  $("#dvServidor").textContent = st.servidor ? `Servidor local listo · enlaces ${st.ytdlp ? "con yt-dlp " + st.ytdlp : "NO disponibles (falta yt-dlp)"}` : "Sin servidor local: solo archivos locales.";
+  $("#dvBajar").hidden = !st.servidor;
   $("#dvBajar").disabled = !(st.servidor && st.ytdlp);
+  $("#dvEnlace").placeholder = st.servidor ? "Enlace de YouTube o Instagram" : "Enlace de YouTube";
+  if (st.servidor) {
+    $("#dvServidor").textContent = `Servidor local listo · enlaces ${st.ytdlp ? "con yt-dlp " + st.ytdlp : "NO disponibles (falta yt-dlp)"}`;
+    $("#dvLegal").textContent = LEGAL_SERVIDOR;
+  } else {
+    $("#dvServidor").textContent = "Versión web: YouTube se abre en otra pestaña y se comparte. El archivo local también sirve.";
+    $("#dvLegal").textContent = LEGAL_PAGINA;
+  }
 }
 
 function conectar() {
@@ -83,7 +123,17 @@ function conectar() {
   $("#dvArchivo").onchange = (e) => { const f = e.target.files[0]; if (f) usarVideo(URL.createObjectURL(f), { nombre: f.name, tipo: "archivo local" }); };
   $("#dvEjemplo").onclick = cargarEjemplo;
   $("#dvBajar").onclick = bajarEnlace;
-  $("#dvEnlace").onkeydown = (e) => { if (e.key === "Enter") bajarEnlace(); };
+  $("#dvEnlace").onkeydown = (e) => { if (e.key === "Enter") { if (st.servidor && st.ytdlp) bajarEnlace(); else abrirVideo(); } };
+  st.grabador = crearGrabador($("#dvPrevia"));
+  st.recorte = crearRecorte($("#dvCajaCaptura"), $("#dvPrevia"), $("#dvRecorte"));
+  $("#dvAbrir").onclick = abrirVideo;
+  $("#dvCompartir").onclick = compartirPestaña;
+  $("#dvIniciarCap").onclick = () => { iniciarCaptura().catch((e) => { st.errorCaptura = e.message; $("#dvEstadoCap").innerHTML = `<span class="error-dv">${e.message}</span>`; }); };
+  $("#dvDetenerCap").onclick = () => st.grabador?.parar(false);
+  $("#dvRecorteTodo").onclick = () => st.recorte?.reset();
+  const previa = $("#dvPrevia");
+  previa.addEventListener("loadeddata", previaLista);
+  previa.addEventListener("resize", previaLista);
   $("#dvMarcarIni").onclick = () => ($("#dvIni").value = st.video.currentTime.toFixed(2));
   $("#dvMarcarFin").onclick = () => ($("#dvFin").value = st.video.currentTime.toFixed(2));
   $("#dvDetectar").onclick = detectar;
@@ -99,11 +149,15 @@ function conectar() {
   for (const b of document.querySelectorAll("[data-vista]")) b.onclick = () => verVista(b.dataset.vista);
   $("#dvExportar").onclick = exportar;
   st.video.addEventListener("loadedmetadata", () => {
-    const v = st.video; $("#dvFin").value = Math.min(v.duration, 6).toFixed(2); $("#dvIni").value = "0"; $("#dvDetectar").disabled = false;
-    $("#dvEstadoVideo").textContent = `${st.origen.nombre} (${st.origen.tipo}) · ${fmt(v.duration)} s · ${v.videoWidth}×${v.videoHeight}`; ajustarLienzo();
+    const v = st.video;
+    const dur = v.duration;
+    if (!st.origen?.captura && Number.isFinite(dur)) { $("#dvFin").value = Math.min(dur, 6).toFixed(2); $("#dvIni").value = "0"; }
+    $("#dvDetectar").disabled = false;
+    const durTxt = Number.isFinite(dur) && dur < 1e5 ? `${fmt(dur)} s` : "duración por confirmar";
+    $("#dvEstadoVideo").textContent = `${st.origen.nombre} (${st.origen.tipo}) · ${durTxt} · ${v.videoWidth}×${v.videoHeight}`; ajustarLienzo();
   });
   st.video.addEventListener("seeked", () => { if (!st.play && !st.detectando) dibujar(st.video.currentTime); });
-  new ResizeObserver(ajustarLienzo).observe($(".dvCaja"));
+  new ResizeObserver(() => { ajustarLienzo(); st.recorte?.colocar(); }).observe($("#dvVideoCol"));
 }
 
 function usarVideo(src, origen) {
@@ -120,7 +174,7 @@ async function cargarEjemplo() {
 async function bajarEnlace() {
   const url = $("#dvEnlace").value.trim(); const out = $("#dvEstadoVideo");
   if (!url) return;
-  if (!st.servidor) { out.innerHTML = `<span class="error-dv">Para bajar enlaces abre la app con iniciar_windows.bat (servidor local). Mientras tanto usa «Archivo local».</span>`; return; }
+  if (!st.servidor) { out.innerHTML = `<span class="error-dv">Aquí el enlace no se descarga. Pulsa «Abrir en otra pestaña» y luego «Compartir pestaña». En el celular, sube el video con «Archivo local».</span>`; return; }
   out.textContent = "Pidiendo el video…";
   try {
     let r = await (await fetch("api/descargar?url=" + encodeURIComponent(url))).json();
@@ -257,7 +311,8 @@ function dibujar2D(t) {
   const c = $("#dvLienzo"), g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
   if (!st.crudo || !$("#dc_esq2d").checked) return;
   const C = st.crudo.cuadros; let best = null, dm = Infinity; for (const q of C) { const dd = Math.abs(q.t - t); if (dd < dm) { dm = dd; best = q; } }
-  if (!best || dm > 1.5 / st.crudo.fps) return;
+  const fpsRef = st.crudo.fpsReal || st.crudo.fps;
+  if (!best || dm > 1.5 / fpsRef) return;
   const P = best.img.map((p) => [p[0] * c.width, p[1] * c.height, p[2]]);
   g.lineWidth = 2.5; g.strokeStyle = "#ff9800";
   for (const [a, b] of CONEX_2D) { if (P[a][2] < 0.3 || P[b][2] < 0.3) continue; g.beginPath(); g.moveTo(P[a][0], P[a][1]); g.lineTo(P[b][0], P[b][1]); g.stroke(); }
@@ -272,6 +327,214 @@ function exportar() {
     t_impacto: st.golpes?.length ? +st.golpes.reduce((a, b) => (b.v > a.v ? b : a)).t.toFixed(4) : null, t_impacto_estimado: true,
     cuadros: c.cuadros.map((q) => ({ t: +q.t.toFixed(4), lm: q.lm.map((p) => p.map((x) => +x.toFixed(4))) })) };
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: "application/json" })); a.download = "captura_desde_video.json"; a.click();
+}
+
+function estadoCaptura() {
+  return { conPose: st.muestrasPose || 0, grabando: !!st.grabando, error: st.errorCaptura || null, entorno: st.entorno, muestras: st.muestrasPose || 0, porTope: !!st.grabador?.porTope };
+}
+function dofEn(t) {
+  if (!st.anim) return null;
+  const f = poseEn(st.anim, t);
+  if (!f) return null;
+  const p = f.kin?.P?.muneca_der;
+  return { t: f.t, codo: f.dof.codo_der_flex, yaw: f.dof.tronco_yaw, muneca: p ? [p.x, p.y, p.z] : null };
+}
+function movimiento() {
+  const C = st.anim?.cuadros;
+  if (!C?.length) return null;
+  const p0 = C[0].kin?.P?.muneca_der, c0 = C[0].dof.codo_der_flex;
+  let maxMun = 0, maxCodo = 0;
+  for (const f of C) {
+    const p = f.kin?.P?.muneca_der;
+    if (p && p0) maxMun = Math.max(maxMun, p.distanceTo(p0));
+    maxCodo = Math.max(maxCodo, Math.abs((f.dof.codo_der_flex ?? 0) - (c0 ?? 0)));
+  }
+  return { maxMun, maxCodo, n: C.length };
+}
+
+function mostrarPrevia(on) {
+  $("#dvCajaCaptura").hidden = !on;
+  $("#dvCajaVideo").hidden = on;
+  if (on) requestAnimationFrame(() => requestAnimationFrame(() => { st.recorte?.colocar(); previaLista(); }));
+  else ajustarLienzo();
+}
+function previaLista() {
+  const v = $("#dvPrevia");
+  const hay = v.videoWidth > 0;
+  $("#dvIniciarCap").disabled = !hay || st.grabando;
+  $("#dvRecorteTodo").disabled = !hay || st.grabando;
+  st.recorte?.colocar();
+}
+function nombreSuperficie(s) {
+  if (s === "browser") return "una pestaña";
+  if (s === "window") return "una ventana";
+  if (s === "monitor") return "la pantalla";
+  return "una fuente";
+}
+function abrirVideo() {
+  const yt = enlaceYouTube($("#dvEnlace").value);
+  const out = $("#dvEstadoCap");
+  if (!yt) {
+    out.innerHTML = `<span class="error-dv">Pega un enlace de YouTube (youtube.com/watch?v=…, youtu.be/… o /shorts/). ${st.servidor ? "Instagram se baja con «Bajar»." : "Instagram en la web: guarda el video y usa «Archivo local…»."}</span>`;
+    return;
+  }
+  if (!abrirEnPestana(yt.ver)) { out.innerHTML = `<span class="error-dv">El navegador bloqueó la pestaña. Permite ventanas emergentes para este sitio y vuelve a pulsar.</span>`; return; }
+  st.youtubeId = yt.id;
+  out.textContent = "Video abierto en otra pestaña. Dale a play, vuelve aquí y pulsa «Compartir pestaña». Elige la pestaña de YouTube, no esta.";
+}
+function compartirPestaña() {
+  const e = st.entorno || entornoCaptura();
+  if (!e.seguro || !e.api || e.ios) { aplicarEntorno(); $("#dvEstadoCap").textContent = "En este equipo no se puede compartir la pestaña. Usa «Archivo local…»."; return; }
+  st.errorCaptura = null;
+  $("#dvEstadoCap").textContent = "Elige la pestaña del video…";
+  $("#dvCompartir").disabled = true;
+  st.grabador.compartir().then((ajustes) => {
+    mostrarPrevia(true);
+    previaLista();
+    const sup = nombreSuperficie(ajustes.displaySurface);
+    $("#dvEstadoCap").textContent = `Compartiendo ${sup}${ajustes.width ? ` · ${ajustes.width}×${ajustes.height}` : ""}. Arrastra el recuadro hasta el video y pulsa «Iniciar captura».`;
+    if (ajustes.displaySurface && ajustes.displaySurface !== "browser") $("#dvEstadoCap").textContent += " Si puedes, comparte solo la pestaña del video.";
+    cargarPose(() => {}).catch(() => {});
+  }).catch((err) => {
+    st.errorCaptura = mensajeErrorMedios(err);
+    $("#dvEstadoCap").innerHTML = `<span class="error-dv">${st.errorCaptura}</span>`;
+    if (err?.name === "NotSupportedError" || err?.name === "SecurityError") {
+      $("#dvCaptura").hidden = true;
+      $("#dvAlternativa").hidden = false;
+      $("#dvTextoAlternativa").innerHTML = textoAlternativa({ ...entornoCaptura(), api: false, seguro: true, ios: false });
+    }
+  }).finally(() => { if (!st.grabando) $("#dvCompartir").disabled = false; });
+}
+function dibujarVivo(landmarks) {
+  const c = $("#dvPoseVivo"), caja = $("#dvCajaCaptura");
+  const r = caja.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, c.width, c.height);
+  if (!landmarks || !st.recorte) return;
+  const m = marcoVideo($("#dvPrevia"), caja);
+  if (!m) return;
+  const f = st.recorte.fraccion();
+  dibujarEsqueleto(g, landmarks.map((p) => [m.x + (f.x + p.x * f.w) * m.w, m.y + (f.y + p.y * f.h) * m.h, p.visibility ?? 1]));
+}
+function publicarCaptura() {
+  const cuadros = st.cuadrosCap || [];
+  if (cuadros.length < 5) return;
+  const dt = cuadros.length > 1 ? (cuadros[cuadros.length - 1].t - cuadros[0].t) / (cuadros.length - 1) : 1 / 15;
+  st.crudo = {
+    cuadros, sinPose: Math.max(0, (st.intentosPose || cuadros.length) - cuadros.length), total: Math.max(st.intentosPose || 0, cuadros.length),
+    fps: Number($("#dvFps").value) || 15, fpsReal: 1 / Math.max(dt, 1e-3), ini: 0, fin: cuadros[cuadros.length - 1].t,
+    delegado: st.delegadoCap || st.pose?.delegado || "GPU", origen: st.origenMp || st.pose?.origen || "local", segundos: cuadros[cuadros.length - 1].t,
+  };
+  rehacer();
+  if (st.grabando) { $("#dvPlay").disabled = true; $("#dvExportar").disabled = true; dibujar(cuadros[cuadros.length - 1].t); }
+}
+// La pose se marca con el reloj de pared. MediaRecorder deja un clip más corto:
+// detectar bloquea el hilo y el canvas no entrega un cuadro por cada instante.
+// Se estiran los tiempos al largo del clip para que, al reproducir, el esqueleto
+// y el modelo caigan en el mismo cuadro que se ve.
+function alinearTiemposAlClip(dur) {
+  const C = st.cuadrosCap;
+  if (!C?.length || !(dur > 0) || dur >= 1e5) return 0;
+  const t0 = C[0].t;
+  const span = Math.max(1e-3, C[C.length - 1].t - t0);
+  const escala = dur + 0.05 < span ? dur / span : 1;
+  for (const q of C) q.t = (q.t - t0) * escala;
+  return escala === 1 ? Math.max(dur, C[C.length - 1].t) : dur;
+}
+function fijarDuracion(v) {
+  if (Number.isFinite(v.duration) && v.duration > 0 && v.duration < 1e5) return Promise.resolve(v.duration);
+  const esperar = (accion) => new Promise((ok) => {
+    let listo = false;
+    const fin = () => { if (listo) return; listo = true; v.removeEventListener("seeked", fin); v.removeEventListener("durationchange", fin); ok(); };
+    v.addEventListener("seeked", fin); v.addEventListener("durationchange", fin); setTimeout(fin, 2000);
+    try { accion(); } catch { fin(); }
+  });
+  return esperar(() => { v.currentTime = 1e101; }).then(() => { const dur = v.duration; return esperar(() => { v.currentTime = 0; }).then(() => dur); });
+}
+async function iniciarCaptura() {
+  if (st.grabando || !$("#dvPrevia").videoWidth) return;
+  const out = $("#dvEstadoCap");
+  st.errorCaptura = null; st.muestrasPose = 0; st.intentosPose = 0; st.cuadrosCap = [];
+  out.textContent = "Cargando el detector de pose…";
+  $("#dvIniciarCap").disabled = true;
+  let det;
+  try {
+    det = await cargarPose((m) => { if (!st.grabando) out.textContent = m; });
+  } catch (e) {
+    previaLista();
+    throw e;
+  }
+  st.delegadoCap = det.delegado; st.origenMp = det.origen;
+  st.grabando = true;
+  st.recorte.fijar(false);
+  $("#dvDetenerCap").disabled = false; $("#dvCompartir").disabled = true; $("#dvDetectar").disabled = true;
+  const fps = Number($("#dvFps").value) || 15;
+  let publicado = 0;
+  try { st.grabador.iniciar({
+    fps,
+    recorte: () => st.recorte.fraccion(),
+    detectar: (lienzo, ts) => det.pose.detectForVideo(lienzo, ts),
+    onCuadro: (q) => {
+      st.intentosPose++;
+      if (q.error) { st.errorCaptura = q.error.message || String(q.error); return; }
+      const r = q.r;
+      if (r?.worldLandmarks?.[0]?.length === 33) {
+        st.cuadrosCap.push({ t: q.t, lm: r.worldLandmarks[0].map((p) => [p.x, p.y, p.z, p.visibility ?? 1]), img: (r.landmarks?.[0] || []).map((p) => [p.x, p.y, p.visibility ?? 1]) });
+        st.muestrasPose = st.cuadrosCap.length;
+        dibujarVivo(r.landmarks[0]);
+        if (st.cuadrosCap.length >= 5 && st.cuadrosCap.length - publicado >= 4) { publicado = st.cuadrosCap.length; publicarCaptura(); }
+      } else dibujarVivo(null);
+      out.textContent = `Capturando… ${fmt(q.t, 1)} s · pose en ${st.muestrasPose} cuadros`;
+    },
+    onFin: (blob) => { finalizarCaptura(blob).catch((e) => { st.grabando = false; st.errorCaptura = e.message; out.innerHTML = `<span class="error-dv">${e.message}</span>`; previaLista(); }); },
+  }); }
+  catch (e) {
+    st.grabando = false; st.recorte?.fijar(true);
+    $("#dvDetenerCap").disabled = true; $("#dvCompartir").disabled = false; $("#dvDetectar").disabled = !$("#dvVideo").src;
+    previaLista();
+    throw e;
+  }
+  out.textContent = "Capturando… deja correr el golpe y pulsa Detener.";
+}
+async function finalizarCaptura(blob) {
+  const porTope = !!st.grabador?.porTope;
+  $("#dvDetenerCap").disabled = true; $("#dvCompartir").disabled = false;
+  st.recorte?.fijar(true);
+  try { st.pose?.pose?.close?.(); } catch { /* el detector se vuelve a crear si hace falta */ }
+  st.pose = null;
+  const n = st.cuadrosCap?.length || 0;
+  const out = $("#dvEstadoCap");
+  if (!blob || blob.size < 80) {
+    st.grabando = false; st.errorCaptura = "grabación vacía";
+    out.innerHTML = `<span class="error-dv">No se grabó el clip. Vuelve a compartir la pestaña e inicia la captura.</span>`;
+    $("#dvDetectar").disabled = !$("#dvVideo").src;
+    previaLista();
+    return;
+  }
+  if (st.urlCaptura) URL.revokeObjectURL(st.urlCaptura);
+  st.urlCaptura = URL.createObjectURL(blob);
+  const id = st.youtubeId ? ` ${st.youtubeId}` : "";
+  usarVideo(st.urlCaptura, { nombre: "YouTube" + id + " (captura de pestaña)", tipo: "captura de pestaña", captura: true, credito: "Captura de la pestaña, solo en este navegador. No se subió a ningún servidor. Uso personal: no publiques el video ni el resultado sin permiso." });
+  mostrarPrevia(false);
+  if (st.video.readyState < 1) await new Promise((ok) => st.video.addEventListener("loadedmetadata", ok, { once: true }));
+  await fijarDuracion(st.video);
+  const durOk = Number.isFinite(st.video.duration) && st.video.duration > 0 && st.video.duration < 1e5;
+  const finClip = durOk ? alinearTiemposAlClip(st.video.duration) : (n ? st.cuadrosCap[n - 1].t : 0);
+  $("#dvIni").value = "0";
+  $("#dvFin").value = Math.max(0.01, finClip || 0).toFixed(2);
+  const durTxt = durOk ? `${fmt(st.video.duration)} s` : `${fmt(finClip, 1)} s`;
+  $("#dvEstadoVideo").textContent = `${st.origen.nombre} (${st.origen.tipo}) · ${durTxt} · ${st.video.videoWidth}×${st.video.videoHeight}`;
+  publicarCaptura();
+  const extra = porTope ? " Se detuvo sola a los 3 min." : "";
+  if (n >= 5) out.textContent = `Listo: clip de ${fmt(Number($("#dvFin").value), 1)} s con pose en ${n} cuadros. El modelo repite ese movimiento.${extra}`;
+  else { st.errorCaptura = "poca pose"; out.innerHTML = `<span class="error-dv">Casi no hubo pose (${n} cuadros). Recorta para que el jugador se vea entero y captura otra vez. Si el clip se ve bien, pulsa «Detectar pose y replicar».</span>`; }
+  st.grabando = false;
+  $("#dvDetectar").disabled = false;
+  if (n >= 5) { $("#dvPlay").disabled = false; $("#dvExportar").disabled = false; }
+  irA(0);
+  previaLista();
 }
 
 window.addEventListener("DOMContentLoaded", () => iniciar().catch((e) => { console.error(e); document.body.insertAdjacentHTML("afterbegin", `<div class="error">Error al iniciar: ${e.message}</div>`); }));

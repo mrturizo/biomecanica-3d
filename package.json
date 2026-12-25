@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/youtube_cliente.test.mjs"
+    "test": "node --test tests/youtube_cliente.test.mjs tests/multiangulo.test.mjs"
   },
   "keywords": [],
   "author": "",

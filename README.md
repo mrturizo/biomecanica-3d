@@ -37,6 +37,10 @@ Todo funciona **sin internet** y sin instalar nada. Nada se publicó ni se despl
 2. Abre `index.html` con doble clic en **Chrome o Edge** (golpes con fuente). Para el modo «Desde video» usa
    `iniciar_windows.bat` (ver «Desde video (v1.0)» al final).
 
+## Fútbol
+
+`futbol.html` es el simulador de los diez gestos de fútbol (pase, despeje, centros, saque de banda, remate, tiro libre, penal y los dos cabeceos). Se abre igual: doble clic en Chrome o Edge, o `python3 -m http.server` en la carpeta. No usa el motor del drive: la huella de las 96 combinaciones no cambia. Cómo está armado, qué número es de un artículo y qué quedó aproximado: [docs/FUTBOL.md](docs/FUTBOL.md) y [docs/fuentes_futbol.md](docs/fuentes_futbol.md).
+
 Atajos: `espacio` play/pausa · `←/→` cuadro a cuadro · `Shift+←/→` ±50 ms · `1`–`5` saltar a cada fase · ratón: arrastrar = rotar,
 rueda = zoom, clic derecho = desplazar.
 
@@ -396,8 +400,28 @@ en el zip van en JPG). Huella del drive: `node herramientas/huella_drive.mjs` �
 8. **Calidad**: % de cuadros con pose y cuánto se separa el modelo de los puntos detectados. **Exportar** guarda la captura en
    JSON (`bio3d-captura/1`).
 
+### YouTube en la página web (sin servidor)
+En https://mrturizo.github.io/biomecanica-3d/ no existe el servidor ni yt-dlp. En el computador:
+
+1. Pega el enlace y pulsa **Abrir en otra pestaña**. Dale a play en YouTube.
+2. Vuelve a la app y pulsa **Compartir pestaña**. En el cuadro del navegador elige la pestaña del video (no esta).
+3. Arrastra el recuadro amarillo hasta que cubra solo el video (las esquinas cambian el tamaño; «Recorte completo» lo deja entero).
+4. En el paso 2 elige desde dónde se ve al jugador. **Iniciar captura**, deja pasar el golpe y pulsa **Detener**.
+
+Mientras grabas, MediaPipe marca la pose en vivo. Al detener, el recorte queda como clip en el navegador (no se sube a ningún
+lado) y el modelo 3D repite ese movimiento, igual que con un archivo. **Bajar** usa yt-dlp si abriste la app con
+`iniciar_windows.bat` o `iniciar_mac_linux.sh`, o el servicio de YouTube de tenis-vision si pegaste su URL en el panel
+(túnel `trycloudflare.com`, `localhost` o `127.0.0.1`). La captura de pestaña sigue al lado, en el mismo paso 1.
+**Archivo local…** sigue aparte.
+
+En el celular el navegador casi nunca deja compartir la pestaña. La página lo detecta y explica la alternativa: graba el golpe
+con la grabación de pantalla (en Android, la del sistema; en el iPhone, el Centro de control) o guarda el video, y súbelo con
+**Archivo local…** desde la galería. Si Android sí ofrece compartir pantalla, también puedes probar el botón; si falla, queda
+el mismo camino del archivo.
+
+### Sin el servidor
 Sin Python también funciona con doble clic en `desde_video.html`, pero solo con **archivo local** o el clip de ejemplo (sin
-enlaces) y el detector se baja de internet (CDN). En Mac/Linux: `iniciar_mac_linux.sh`.
+enlaces ni captura de pestaña) y el detector se baja de internet (CDN). En Mac/Linux: `iniciar_mac_linux.sh`.
 
 ### Qué es y qué no es
 - La pose sale de **MediaPipe Pose Landmarker (full)** sobre el video, con una sola cámara. **Es aproximada**: la profundidad y
@@ -445,8 +469,9 @@ Si `GET /api/youtube/{job_id}` responde 404, el trabajo se perdió. El cliente l
 
 El token es opcional: si `tokenHeader` es `Authorization` y el valor no trae esquema, se envía `Bearer …`.
 
-Prueba del cliente: `npm test` (o `node --test tests/youtube_cliente.test.mjs`).
+Prueba del cliente: `npm test` (incluye `tests/youtube_cliente.test.mjs` y `tests/multiangulo.test.mjs`).
 
 Para desarrollo: `node herramientas/construir.mjs` (genera también `video.bundle.js`), `node herramientas/prueba_retarget_v10.mjs`,
 `python3 herramientas/prueba_desde_video_v10.py enlace URL INI FIN CAMARA NOMBRE` (o `archivo RUTA …`, `instagram URL`),
+`python3 herramientas/prueba_captura_pestana.py` (YouTube en la web: pestaña simulada, Chrome headless),
 `python3 herramientas/prueba_exportar_v10.py`. URL útil: `desde_video.html?ejemplo=1&ini=2.4&fin=5.6&camara=lateral_derecha&detectar=1`.

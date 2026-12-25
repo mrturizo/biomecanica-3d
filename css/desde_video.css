@@ -5,7 +5,8 @@ body.dv { display: flex; flex-direction: column; height: 100vh; overflow: hidden
 #dvPanel { overflow-y: auto; padding: 8px 10px; background: #0f1d3a; border-right: 1px solid #23365e; font-size: 13px; }
 #dvPanel h3 { margin: 10px 0 4px; font-size: 13px; color: #9fd3ff; }
 #dvPanel .fila { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
-#dvPanel input[type=url] { flex: 1; min-width: 0; }
+#dvPanel input[type=url], #dvPanel input[type=password] { flex: 1; min-width: 0; }
+#dvYtApi, #dvEnlace { width: 100%; }
 #dvPanel input[type=number] { width: 70px; }
 #dvPanel .capas label { display: block; width: 100%; }
 #dvPanel .nota, .nota { color: #9fb0cc; font-size: 11.5px; }
@@ -14,8 +15,23 @@ button.principal { background: #e4f53b; color: #10203f; font-weight: 600; width:
 #dvGolpes button { margin: 2px; font-size: 11.5px; }
 #dvVideoCol { position: relative; background: #000; display: flex; flex-direction: column; min-width: 0; }
 .dvCaja { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
-#dvVideo { max-width: 100%; max-height: 100%; }
+#dvVideo, #dvPrevia { max-width: 100%; max-height: 100%; }
+#dvCajaCaptura { overflow: hidden; background: #000; }
+#dvCajaCaptura[hidden], #dvCajaVideo[hidden] { display: none !important; }
+#dvPrevia { width: 100%; height: 100%; object-fit: contain; background: #000; }
 #dvLienzo { position: absolute; pointer-events: none; }
+#dvPoseVivo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#dvRecorte { position: absolute; border: 2px solid #e4f53b; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .5); cursor: move; touch-action: none; }
+#dvRecorte .asa { position: absolute; width: 16px; height: 16px; background: #e4f53b; border: 1px solid #10203f; touch-action: none; }
+#dvRecorte .asa[data-asa=nw] { left: 0; top: 0; cursor: nwse-resize; }
+#dvRecorte .asa[data-asa=ne] { right: 0; top: 0; cursor: nesw-resize; }
+#dvRecorte .asa[data-asa=sw] { left: 0; bottom: 0; cursor: nesw-resize; }
+#dvRecorte .asa[data-asa=se] { right: 0; bottom: 0; cursor: nwse-resize; }
+.guia { margin: 4px 0 6px 18px; padding: 0; color: #d5e4ff; font-size: 12px; }
+.guia li { margin: 2px 0; }
+#dvAlternativa { background: #10284a; border: 1px solid #3d5a8a; border-radius: 6px; padding: 6px 8px; margin: 6px 0; color: #d5e4ff; font-size: 12.5px; }
+#dvAlternativa b { color: #e4f53b; }
+button:disabled { opacity: .45; cursor: default; }
 #dvCredito { padding: 3px 6px; background: #0b1630; }
 #dvModeloCol { position: relative; min-width: 0; }
 #dvModeloCol #vista3d { position: absolute; inset: 0; }
@@ -23,3 +39,9 @@ button.principal { background: #e4f53b; color: #10203f; font-weight: 600; width:
 .dvPie { display: flex; gap: 10px; align-items: center; padding: 6px 12px; background: #0b1630; border-top: 1px solid #23365e; }
 .dvPie input { flex: 1; }
 .error-dv { color: #ff8a80; }
+@media (max-width: 900px) {
+  body.dv { height: auto; overflow: auto; }
+  .dvMain { display: flex; flex-direction: column; }
+  #dvPanel { overflow: visible; }
+  #dvVideoCol, #dvModeloCol { min-height: 52vh; }
+}
