@@ -21,15 +21,33 @@
 <main class="dvMain">
   <aside id="dvPanel">
     <h3>1 · Video</h3>
-    <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube o Instagram"><button id="dvBajar">Bajar</button></div>
+    <div class="fila"><input id="dvEnlace" type="url" placeholder="Enlace de YouTube" inputmode="url" autocomplete="off"><button id="dvBajar" hidden>Bajar</button><button type="button" id="dvAbrir">Abrir en otra pestaña</button></div>
+    <div id="dvCaptura">
+      <ol class="guia" id="dvGuia">
+        <li>Pega el enlace de YouTube y pulsa <b>Abrir en otra pestaña</b>. Dale a play.</li>
+        <li><b>Compartir pestaña</b> y elige esa pestaña (no esta).</li>
+        <li>Arrastra el recuadro amarillo hasta dejar solo el video.</li>
+        <li><b>Iniciar captura</b>, deja pasar el golpe y pulsa <b>Detener</b>. En el paso 2 elige desde dónde se ve al jugador.</li>
+      </ol>
+      <div class="fila">
+        <button type="button" id="dvCompartir">Compartir pestaña</button>
+        <button type="button" id="dvIniciarCap" disabled>Iniciar captura</button>
+        <button type="button" id="dvDetenerCap" disabled>Detener</button>
+      </div>
+      <div class="fila"><button type="button" id="dvRecorteTodo" disabled>Recorte completo</button></div>
+      <p id="dvEstadoCap" class="nota">Nada se descarga ni se sube: la pose se detecta aquí y el clip se queda en el navegador.</p>
+      <p id="dvNotaAndroid" class="nota" hidden>Si compartir la pantalla no aparece o falla, graba el golpe con la grabación de pantalla de Android y súbelo con «Archivo local…».</p>
+    </div>
+    <div id="dvAlternativa" hidden>
+      <p id="dvTextoAlternativa"></p>
+    </div>
     <div class="fila">
-      <label class="boton" title="Un video de tu equipo: no se sube a ningún lado">Archivo local…<input type="file" id="dvArchivo" accept="video/*" hidden></label>
+      <label class="boton" title="Un video de tu equipo o de la galería: no se sube a ningún lado">Archivo local…<input type="file" id="dvArchivo" accept="video/*" hidden></label>
       <button id="dvEjemplo" title="Clip con licencia libre (CC BY-SA 2.5 CO, Coldeportes)">Clip de ejemplo</button>
     </div>
     <p id="dvEstadoVideo" class="nota">Sin video.</p>
-    <p class="nota legal">Los enlaces se bajan con yt-dlp a una carpeta temporal de tu computador (≤720p, sin audio) y se borran al cerrar
-      la ventana del servidor. Uso personal: respeta los términos de YouTube/Instagram y los derechos del autor; no publiques el
-      video ni el resultado sin permiso. Instagram suele pedir sesión: si falla, guarda el video y usa «Archivo local».</p>
+    <p id="dvLegal" class="nota legal">En esta página el enlace de YouTube no se baja: se abre en otra pestaña y compartes esa pestaña.
+      Uso personal: respeta los términos de YouTube y los derechos del autor; no publiques el video ni el resultado sin permiso.</p>
     <h3>2 · Tramo y detección</h3>
     <div class="fila"><label>Inicio <input id="dvIni" type="number" step="0.01" min="0" value="0"> s</label><button id="dvMarcarIni" title="Usar el cuadro que se ve ahora">⇤ aquí</button></div>
     <div class="fila"><label>Fin <input id="dvFin" type="number" step="0.01" min="0" value="0"> s</label><button id="dvMarcarFin" title="Usar el cuadro que se ve ahora">aquí ⇥</button></div>
@@ -64,7 +82,14 @@
     <div class="fila"><button id="dvExportar" disabled title="Landmarks 3D por cuadro (formato bio3d-captura/1, ver docs/FORMATO_CAPTURA.md)">Exportar captura (.json)</button></div>
   </aside>
   <section id="dvVideoCol">
-    <div class="dvCaja"><video id="dvVideo" playsinline muted preload="auto"></video><canvas id="dvLienzo"></canvas></div>
+    <div class="dvCaja" id="dvCajaVideo"><video id="dvVideo" playsinline muted preload="auto"></video><canvas id="dvLienzo"></canvas></div>
+    <div class="dvCaja" id="dvCajaCaptura" hidden>
+      <video id="dvPrevia" playsinline muted autoplay></video>
+      <canvas id="dvPoseVivo"></canvas>
+      <div id="dvRecorte" title="Arrastra para mover el recorte. Las esquinas cambian el tamaño.">
+        <span class="asa" data-asa="nw"></span><span class="asa" data-asa="ne"></span><span class="asa" data-asa="sw"></span><span class="asa" data-asa="se"></span>
+      </div>
+    </div>
     <div id="dvCredito" class="nota"></div>
   </section>
   <section id="dvModeloCol"><div id="vista3d"></div><div id="dvInfo3d"></div></section>
